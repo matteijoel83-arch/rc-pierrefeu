@@ -53,6 +53,9 @@ header p{margin:4px 0 0;color:#d9cfcf;font-size:15px}
 .narrow{max-width:440px;margin:0 auto}
 .fld{margin-bottom:12px}.fld label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
 textarea,select,.in{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.pw{position:relative}
+.pw .in{padding-right:104px}
+.pw button{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
 .msg{margin:10px 0 0;font-weight:600;min-height:22px}
 .msg.err{color:#d92d20}.msg.ok{color:#16a34a}
 .stack2{display:grid;gap:8px;margin-top:6px}
@@ -181,7 +184,7 @@ input[type=range]:disabled{opacity:.85;cursor:default}
   <p class="mut" style="margin-top:0" id="lSub">Connecte-toi pour voir les évaluations.</p>
   <form id="fLogin">
     <div class="fld"><label for="lEmail">Adresse email</label><input class="in" id="lEmail" type="email" autocomplete="email" required></div>
-    <div class="fld"><label for="lPass">Mot de passe</label><input class="in" id="lPass" type="password" autocomplete="current-password" minlength="6" required></div>
+    <div class="fld"><label for="lPass">Mot de passe</label><div class="pw"><input class="in" id="lPass" type="password" autocomplete="current-password" minlength="6" required><button type="button" id="lEye" aria-controls="lPass" aria-pressed="false">Afficher</button></div></div>
     <div class="stack2">
       <button class="btn pri" type="submit" id="lGo">Se connecter</button>
       <button class="btn" type="button" id="lNew">Première fois ? Créer mon compte</button>
@@ -411,6 +414,8 @@ $("bShare").onclick=async()=>{
 const lMsg=(t,k)=>{$("lMsg").textContent=t;$("lMsg").className="msg "+(k||"")};
 const ERR={"auth/invalid-credential":"Email ou mot de passe incorrect.","auth/wrong-password":"Mot de passe incorrect.","auth/user-not-found":"Aucun compte avec cet email : crée ton compte.","auth/email-already-in-use":"Un compte existe déjà avec cet email : connecte-toi.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/invalid-email":"Adresse email invalide.","auth/too-many-requests":"Trop d'essais. Patiente quelques minutes.","auth/network-request-failed":"Pas de connexion internet."};
 const errTxt=e=>ERR[e?.code]||"Une erreur est survenue, réessaie.";
+function eye(show){$("lPass").type=show?"text":"password";$("lEye").textContent=show?"Masquer":"Afficher";$("lEye").setAttribute("aria-pressed",String(show))}
+$("lEye").onclick=()=>{eye($("lPass").type==="password");$("lPass").focus()};
 $("fLogin").addEventListener("submit",async e=>{e.preventDefault();lMsg("Connexion…");
   try{await signInWithEmailAndPassword(auth,lower($("lEmail").value),$("lPass").value);lMsg("")}catch(err){lMsg(errTxt(err),"err")}});
 $("lNew").onclick=async()=>{const em=lower($("lEmail").value),pw=$("lPass").value;
@@ -426,7 +431,7 @@ async function loadMember(){
 }
 if(CONFIGURED)onAuthStateChanged(auth,async u=>{
   user=u;member=undefined;leaveCat();
-  if(!u){member=null;$("lPass").value="";route();return}
+  if(!u){member=null;$("lPass").value="";eye(false);route();return}
   route();await loadMember();route();
 });
 else route();
