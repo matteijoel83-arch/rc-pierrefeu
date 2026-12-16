@@ -59,10 +59,23 @@ textarea,select,.in{width:100%;border:1px solid var(--line);background:var(--car
 
 #kids{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 #kids .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
-#chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
-#chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
-.chip[aria-pressed=true]{border-color:var(--pitch);background:light-dark(#fdecee,#3a1219)}
+#kids .sp{flex:1}
+.sort{display:flex;gap:6px;align-items:center}
+.sort span{font-weight:700;font-size:14px;color:var(--mut)}
+.sort .btn{min-height:40px;padding:0 12px;font-size:15px}
+.sort .btn[aria-pressed=true]{background:var(--pitch2);border-color:var(--pitch2);color:#fff}
+#list .thead{margin-bottom:4px}
+#list h2{font-size:26px}
+.krow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;min-height:68px}
+.krow:hover{background:light-dark(#f7f2f2,#231c1c)}
+.krow .av{width:44px;height:44px;font-size:16px}
+.krow strong{display:block;font-size:17px;line-height:1.2}
+.krow small{color:var(--mut);font-size:14px}
+.krow .tb{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.krow .tb i{display:block;height:100%;border-radius:999px}
+.krow .sc{font:800 28px/1 "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:10px;color:#fff;min-width:66px;text-align:center}
+.krow .rk{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--mut);width:1.4em;text-align:center}
+.krow.rank{grid-template-columns:auto auto minmax(0,1fr) auto}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:none}
 .chip small{font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;font-size:12px}
 #add{flex:none}
@@ -188,10 +201,16 @@ input[type=range]:disabled{opacity:.85;cursor:default}
 <!-- ÉVALUATION -->
 <div id="vApp" hidden>
 <nav id="kids" aria-label="Enfants"><div class="wrap">
-  <div id="chips"></div>
+  <button id="back" class="btn" type="button" hidden>← Liste des enfants</button>
+  <div id="sortBox" class="sort" hidden><span>Trier</span><button type="button" class="btn" data-sort="name" aria-pressed="true">A → Z</button><button type="button" class="btn" data-sort="score" aria-pressed="false">Note</button></div>
+  <span class="sp"></span>
   <button id="add" class="btn gold" type="button" hidden>+ Enfant</button>
 </div></nav>
 <main><div class="wrap">
+  <section id="list" class="card" hidden>
+    <div class="thead"><h2>Les enfants</h2><span class="mut" id="tAvg"></span></div>
+    <div id="tList"></div>
+  </section>
   <section id="empty" class="card" hidden>
     <h2 id="emptyT">Aucun enfant pour l'instant</h2>
     <p class="mut" id="emptyP"></p>
@@ -227,10 +246,6 @@ input[type=range]:disabled{opacity:.85;cursor:default}
       </div>
     </section>
   </div>
-  <section class="card" id="team" hidden>
-    <div class="thead"><h2>Vue d'équipe</h2><span class="mut" id="tAvg"></span></div>
-    <div id="tList"></div>
-  </section>
 </div></main>
 </div>
 
@@ -329,7 +344,7 @@ let auth=null,db=null;
 if(CONFIGURED){const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode="fr";db=getFirestore(app)}
 
 let user=null,member,cat=null,unsub=null,unsubM=null;
-let players=[],sel=null,canEdit=false;
+let players=[],sel=null,canEdit=false,loaded=false,sortBy="name";
 const timers={},queue={},pend={};
 
 const tier=g=>g<4?"À accompagner":g<6.5?"En progression":g<8.5?`Très bon niveau ${cat||""}`:"Remarquable";
@@ -361,9 +376,9 @@ $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if
   if(b.getAttribute("aria-disabled")==="true"){toast("Demande l'accès à l'administrateur du club");return}
   location.hash=b.dataset.cat});
 
-function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null}
+function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null;loaded=false}
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
+  const [h,pid]=decodeURIComponent(location.hash.slice(1)).split("/");
   if(h!=="acces"){unsubM?.();unsubM=null}
   if(!h){leaveCat();header();renderHome();show("vHome");return}
   if(!CONFIGURED){header();msgView("Site pas encore configuré","Colle la configuration Firebase en haut du code (fichier index.html), puis recharge la page.",[["Retour aux catégories","",()=>location.hash=""]]);return}
@@ -377,7 +392,7 @@ function route(){
   if(h==="acces"){if(member.role!=="admin"){location.hash="";return}leaveCat();header();openAccess();show("vAccess");return}
   if(!CATS[h]){location.hash="";return}
   if(!canRead(h)){leaveCat();header();msgView(`Pas d'accès à la catégorie ${h}`,"Demande à l'administrateur du club de t'ajouter cette catégorie.",[["Retour aux catégories","pri",()=>location.hash=""]]);return}
-  openCat(h);
+  openCat(h,pid||null);
 }
 const setM=(t,k)=>{$("mMsg").textContent=t;$("mMsg").className="msg "+(k||"")};
 addEventListener("hashchange",route);
@@ -420,10 +435,10 @@ function norm(id,r){
 const data=p=>{const{id,...rest}=p;return JSON.parse(JSON.stringify(rest))};
 const pRef=id=>doc(db,"categories",cat,"players",id);
 
-function openCat(c){
-  if(cat===c&&unsub){header();show("vApp");return}
-  leaveCat();cat=c;canEdit=canWriteCat(c);header();
-  $("sheet").hidden=true;$("empty").hidden=true;$("team").hidden=true;$("chips").innerHTML="";
+function openCat(c,pid){
+  if(cat===c&&unsub){const was=sel;sel=pid;if(was!==sel)$("sheet").dataset.id="";header();if($("vApp").hidden)show("vApp");render();if(was!==sel)window.scrollTo(0,0);return}
+  leaveCat();cat=c;sel=pid;canEdit=canWriteCat(c);header();
+  $("sheet").hidden=true;$("empty").hidden=true;$("list").hidden=true;
   $("fAge").innerHTML=CATS[c].ages.map(a=>`<option value="${a}">${a} ans</option>`).join("");
   show("vApp");
   let first=true;
@@ -433,7 +448,7 @@ function openCat(c){
     players=inc.map(n=>{const o=old.find(x=>x.id===n.id);return o&&(timers[n.id]||pend[n.id]>0)?o:n});
     players=players.concat(old.filter(o=>!inc.some(n=>n.id===o.id)&&(timers[o.id]||pend[o.id]>0)));
     if(first){first=false;$("sheet").dataset.id=""}
-    render();
+    loaded=true;render();
   },()=>toast("Accès refusé à cette catégorie"));
 }
 function write(p){
@@ -448,12 +463,14 @@ function later(p){clearTimeout(timers[p.id]);$("cState").textContent="Enregistre
 /* ---------- rendu ---------- */
 const cur=()=>players.find(p=>p.id===sel);
 function render(){
-  if(!players.some(p=>p.id===sel))sel=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b)))[0]?.id||null;
-  document.querySelectorAll("#add,#add2").forEach(b=>b.hidden=!canEdit);
-  renderChips();renderTeam();
-  const p=cur();
-  $("empty").hidden=!!p;$("sheet").hidden=!p;
-  if(!p){
+  const p=sel?cur():null;
+  if(sel&&!p){if(loaded)location.hash=cat;return}
+  const detail=!!p;
+  $("add2").hidden=!canEdit;$("add").hidden=!canEdit||detail;
+  $("back").hidden=!detail;$("sortBox").hidden=detail||players.length<2;
+  $("sheet").hidden=!detail;$("list").hidden=detail||!players.length;$("empty").hidden=detail||!loaded||players.length>0;
+  if(!detail){
+    renderList();
     $("emptyT").textContent=canEdit?"Aucun enfant pour l'instant":"Pas encore d'évaluation";
     $("emptyP").textContent=canEdit?`Ajoute les enfants du groupe ${cat} pour commencer à les évaluer.`:"Le coach n'a encore ajouté aucun enfant dans cette catégorie.";
     return;
@@ -462,26 +479,25 @@ function render(){
   if(busy&&$("sheet").dataset.id===p.id){paintGlobal(p);return}
   renderSheet(p);
 }
-function renderChips(){
-  const list=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b)));
-  $("chips").innerHTML=list.map(p=>{const g=avg(p.scores);return`<button type="button" class="chip" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}"><span class="av" style="background:${p.color}">${esc(ini(p))}</span>${esc(p.firstName)}<small style="background:${col(g)}">${fr(g)}</small></button>`}).join("");
-}
-function renderTeam(){
-  $("team").hidden=players.length<2;
-  if(players.length<2)return;
-  const list=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b)));
+function renderList(){
+  if(!players.length)return;
+  const byScore=sortBy==="score";
+  const list=players.slice().sort((a,b)=>byScore?(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b)):nm(a).localeCompare(nm(b)));
   const t=list.reduce((a,p)=>a+avg(p.scores),0)/list.length;
-  $("tAvg").textContent=`Moyenne du groupe : ${fr(t)} / 10 · ${list.length} enfants`;
-  $("tList").innerHTML=list.map(p=>{const g=avg(p.scores);return`<button type="button" class="trow" data-id="${esc(p.id)}"><span>${esc(nm(p))}</span><span class="tb"><i style="width:${g*10}%;background:${col(g)}"></i></span><b>${fr(g)}</b></button>`}).join("");
+  $("tAvg").textContent=`${list.length} enfant${list.length>1?"s":""} · moyenne du groupe ${fr(t)} / 10`;
+  $("tList").innerHTML=list.map((p,i)=>{const g=avg(p.scores);
+    return`<button type="button" class="krow${byScore?" rank":""}" data-id="${esc(p.id)}">${byScore?`<span class="rk">${i+1}</span>`:""}<span class="av" style="background:${p.color}">${esc(ini(p))}</span><span><strong>${esc(nm(p))}</strong><small>${p.age} ans${p.number?" · n°"+esc(p.number):""}${p.history.length?" · "+p.history.length+" séance"+(p.history.length>1?"s":""):""}</small><span class="tb"><i style="width:${g*10}%;background:${col(g)}"></i></span></span><span class="sc" style="background:${col(g)}">${fr(g)}</span></button>`}).join("");
+  document.querySelectorAll("#sortBox [data-sort]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sort===sortBy)));
 }
 function paintGlobal(p){
   const g=avg(p.scores);
   $("gNum").textContent=fr(g)+" / 10";$("gTier").textContent=tier(g);
   $("gBox").style.background=col(g);$("gDot").style.left=g*10+"%";
   const s=C.map(c=>({c,v:p.scores[c.id]}));
-  const hi=s.slice().sort((a,b)=>b.v-a.v).slice(0,2),lo=s.slice().sort((a,b)=>a.v-b.v).slice(0,2);
-  $("pStrong").textContent=hi.map(x=>`${x.c.l} (${x.v})`).join(", ");
-  $("pWeak").textContent=lo.map(x=>`${x.c.l} (${x.v})`).join(", ");
+  const mx=Math.max(...s.map(x=>x.v)),mn=Math.min(...s.map(x=>x.v));
+  const hi=s.filter(x=>x.v>mn).sort((a,b)=>b.v-a.v).slice(0,2),lo=s.filter(x=>x.v<mx).sort((a,b)=>a.v-b.v).slice(0,2);
+  $("pStrong").textContent=hi.length?hi.map(x=>`${x.c.l} (${x.v})`).join(", "):"Toutes les notes sont au même niveau";
+  $("pWeak").textContent=lo.length?lo.map(x=>`${x.c.l} (${x.v})`).join(", "):"Toutes les notes sont au même niveau";
 }
 function renderSheet(p){
   $("sheet").dataset.id=p.id;
@@ -512,13 +528,14 @@ function renderHist(p){
 }
 
 /* ---------- événements évaluation ---------- */
-const pick=e=>{const b=e.target.closest("[data-id]");if(!b)return;sel=b.dataset.id;$("sheet").dataset.id="";render();if(e.currentTarget.id==="tList")window.scrollTo({top:0,behavior:"smooth"})};
-$("chips").addEventListener("click",pick);$("tList").addEventListener("click",pick);
+$("tList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)location.hash=`${cat}/${b.dataset.id}`});
+$("back").onclick=()=>location.hash=cat;
+$("sortBox").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sortBy=b.dataset.sort;renderList()});
 $("crits").addEventListener("input",e=>{
   const s=e.target.closest("input[type=range]");const p=cur();if(!s||!p||!canEdit)return;
   const c=C.find(x=>x.id===s.dataset.c),v=+s.value;p.scores[c.id]=v;
   const box=$("cc-"+c.id);box.style.setProperty("--c",col(v));box.querySelector(".ct span").textContent=v;box.querySelector(".cf").textContent=fb(c,v);
-  paintGlobal(p);renderChips();renderTeam();later(p);
+  paintGlobal(p);later(p);
 });
 $("comment").addEventListener("input",e=>{const p=cur();if(!p||!canEdit)return;p.comment=e.target.value.slice(0,1500);later(p)});
 
@@ -545,7 +562,8 @@ $("fPlayer").addEventListener("submit",e=>{
   let p;
   if(editId){p=players.find(x=>x.id===editId);if(!p)return;Object.assign(p,norm(p.id,{...data(p),...vals}))}
   else{p=norm("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),vals);players.push(p)}
-  sel=p.id;write(p);close("mPlayer");$("sheet").dataset.id="";render();
+  write(p);close("mPlayer");$("sheet").dataset.id="";
+  if(sel===p.id)render();else location.hash=`${cat}/${p.id}`;
   toast(editId?"Profil mis à jour":`${f} ajouté au groupe ${cat}`);
 });
 $("bSave").onclick=()=>{if(!canEdit)return;$("sDate").value=today();open("mSave")};
@@ -562,7 +580,7 @@ function ask(t,msg,fn,label){$("mcT").textContent=t;$("mcP").textContent=msg;$("
 $("mcOk").onclick=()=>{close("mConf");const f=confirmFn;confirmFn=null;f&&f()};
 $("bReset").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask("Tout remettre à 5/10 ?",`Les 8 notes de ${p.firstName} reviennent au milieu de la jauge. La progression archivée n'est pas touchée.`,()=>{C.forEach(c=>p.scores[c.id]=5);write(p);$("sheet").dataset.id="";render()})};
 $("bDel").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask(`Supprimer ${nm(p)} ?`,"Ses notes et toute sa progression seront effacées. Cette action est définitive.",()=>{
-  players=players.filter(x=>x.id!==p.id);deleteDoc(pRef(p.id)).catch(()=>toast("Suppression refusée"));sel=null;render();toast("Enfant supprimé")},"Supprimer")};
+  players=players.filter(x=>x.id!==p.id);deleteDoc(pRef(p.id)).catch(()=>toast("Suppression refusée"));sel=null;location.hash=cat;toast("Enfant supprimé")},"Supprimer")};
 $("bCopy").onclick=async()=>{
   const p=cur();if(!p)return;const g=avg(p.scores);
   const t=[`🏉 RC Pierrefeu · Bilan ${cat} — ${nm(p)} (${p.age} ans)`,`Note globale : ${fr(g)}/10 — ${tier(g)}`,"",...C.map(c=>`• ${c.l} : ${p.scores[c.id]}/10`),p.comment?`\nMot du coach : ${p.comment}`:""].join("\n");
