@@ -63,15 +63,15 @@ textarea,select,.in{width:100%;border:1px solid var(--line);background:var(--car
 .sort{display:flex;gap:6px;align-items:center}
 .sort span{font-weight:700;font-size:14px;color:var(--mut)}
 .sort .btn{min-height:40px;padding:0 12px;font-size:15px}
-.sort .btn[aria-pressed=true]{background:var(--pitch2);border-color:var(--pitch2);color:#fff}
+.sort .btn[aria-pressed=true]{background:light-dark(#111,#fff);border-color:light-dark(#111,#fff);color:light-dark(#fff,#111)}
 #list .thead{margin-bottom:4px}
 #list h2{font-size:26px}
 .krow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;min-height:68px}
 .krow:hover{background:light-dark(#f7f2f2,#231c1c)}
 .krow .av{width:44px;height:44px;font-size:16px}
 .krow strong{display:block;font-size:17px;line-height:1.2}
-.krow small{color:var(--mut);font-size:14px}
-.krow .tb{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.krow small{display:block;color:var(--mut);font-size:14px}
+.krow .tb{display:block;height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
 .krow .tb i{display:block;height:100%;border-radius:999px}
 .krow .sc{font:800 28px/1 "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:10px;color:#fff;min-width:66px;text-align:center}
 .krow .rk{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--mut);width:1.4em;text-align:center}
@@ -270,7 +270,7 @@ input[type=range]:disabled{opacity:.85;cursor:default}
   <div class="fld"><label for="fLast">Nom</label><input class="in" id="fLast" autocomplete="off"></div>
   <div class="fld"><label for="fAge">Âge</label><select id="fAge"></select></div>
   <div class="fld"><label for="fNum">Numéro de maillot</label><input class="in" id="fNum" inputmode="numeric" autocomplete="off"></div>
-  <div class="fld"><label>Couleur du badge</label><div class="colors" id="fColors"></div></div>
+  <div class="fld"><label>Couleur du badge <span class="mut" style="font-weight:500">(choisie au hasard)</span></label><div class="colors" id="fColors"></div></div>
   <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div>
 </form></div>
 
@@ -545,10 +545,11 @@ document.querySelectorAll(".mb").forEach(m=>{m.addEventListener("click",e=>{if(e
 addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mb.open").forEach(m=>close(m.id))});
 
 let editId=null,color=COLORS[0];
+function randColor(){const used=players.map(x=>x.color);const free=COLORS.filter(c=>!used.includes(c));const pool=free.length?free:COLORS.filter(c=>c!==color);return pool[Math.floor(Math.random()*pool.length)]}
 function paintColors(){$("fColors").innerHTML=COLORS.map(c=>`<button type="button" data-col="${c}" aria-label="Couleur ${c}" aria-pressed="${c===color}" style="background:${c}"></button>`).join("")}
 $("fColors").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(b){color=b.dataset.col;paintColors()}});
 function openPlayer(p){
-  editId=p?.id||null;color=p?.color||COLORS[players.length%COLORS.length];
+  editId=p?.id||null;color=p?.color||randColor();
   $("mpT").textContent=p?"Modifier le profil":`Ajouter un enfant (${cat})`;
   $("fFirst").value=p?.firstName||"";$("fLast").value=p?.lastName||"";$("fAge").value=String(p?.age||CATS[cat].ages[0]);$("fNum").value=p?.number||"";
   paintColors();open("mPlayer");
