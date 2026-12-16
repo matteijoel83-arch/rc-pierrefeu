@@ -159,7 +159,8 @@ input[type=range]:disabled{opacity:.85;cursor:default}
   <a class="brand" href="#"><img src="1797458196552.png" alt="Logo du RC Pierrefeu" width="403" height="176"><div><h1 id="hTitle">École de rugby</h1><p id="hSub">RC Pierrefeu · évaluation des enfants</p></div></a>
   <div class="hr">
     <span id="mode" hidden><i></i><span id="modeTxt"></span></span>
-    <div class="ub" id="ub" hidden>
+    <div class="ub" id="ub">
+      <button class="btn" type="button" id="bShare">Partager le lien</button>
       <button class="btn" type="button" id="bCats">Catégories</button>
       <button class="btn" type="button" id="bAccess" hidden>Accès</button>
       <button class="btn" type="button" id="bOut">Déconnexion</button>
@@ -358,7 +359,7 @@ function header(){
   $("hTitle").textContent=cat?`Évaluation ${cat}`:"École de rugby";
   $("hSub").textContent=cat?`RC Pierrefeu · école de rugby · ${CATS[cat].sub}`:"RC Pierrefeu · évaluation des enfants";
   const ok=!!(user&&member);
-  $("ub").hidden=!user;$("bAccess").hidden=!(member?.role==="admin");$("bCats").hidden=!ok;
+  $("bOut").hidden=!user;$("bAccess").hidden=!(member?.role==="admin");$("bCats").hidden=!ok;
   $("mode").hidden=!(ok&&cat);
   if(ok&&cat)$("modeTxt").textContent=member.role==="admin"?"Administrateur · modifications en direct":canEdit?"Coach · modifications en direct":"Parent · consultation seule";
 }
@@ -399,6 +400,12 @@ addEventListener("hashchange",route);
 $("bCats").onclick=()=>location.hash="";
 $("bAccess").onclick=()=>location.hash="acces";
 $("bOut").onclick=()=>signOut(auth);
+$("bShare").onclick=async()=>{
+  const url=location.origin+location.pathname+(cat?"#"+cat:"");
+  const text=cat?`Évaluations ${cat} du RC Pierrefeu :`:"Évaluations de l'école de rugby du RC Pierrefeu :";
+  if(navigator.share){try{await navigator.share({title:"RC Pierrefeu · École de rugby",text,url});return}catch(e){if(e?.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast("Lien copié : "+url)}catch{toast(url)}
+};
 
 /* ---------- connexion ---------- */
 const lMsg=(t,k)=>{$("lMsg").textContent=t;$("lMsg").className="msg "+(k||"")};
