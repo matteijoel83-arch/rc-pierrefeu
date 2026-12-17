@@ -1205,6 +1205,26 @@ function paintMembers(list){
     return`<div class="mrow"><span><strong style="overflow-wrap:anywhere">${esc(m.email)}</strong><br><span class="tag ${m.role==="coach"?"c":m.role==="admin"?"a":""}">${esc(ROLES[m.role]||m.role)}</span><span class="mut">${esc(what)}</span></span>
       <span style="display:flex;gap:6px"><button class="btn" type="button" data-edit="${esc(m.email)}">Modifier</button>${lower(m.email)===lower(user.email)?"":`<button class="btn bad" type="button" data-del="${esc(m.email)}">Retirer</button>`}</span></div>`}).join(""):`<p class="mut" style="margin:0">Aucun membre.</p>`;
 }
+/* retrouver l'enfant à partir du nom tapé par le parent */
+const normName=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]+/g," ").trim();
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const m=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+const tokEq=(a,b)=>a===b||(a.length>=4&&b.length>=4&&lev(a,b)<=1);
+function matchKids(text,prefCat){
+  const found=[],missed=[];
+  const parts=String(text||"").split(/,|;|\/|&|\+|\bet\b|\n/i).map(x=>x.trim()).filter(Boolean);
+  const all=Object.entries(allKids).flatMap(([c,l])=>l.map(k=>({key:c+"/"+k.id,cat:c,name:k.name,toks:normName(k.name).split(" ")})));
+  for(const part of parts){
+    const toks=normName(part).split(" ").filter(t=>t.length>=2);if(!toks.length)continue;
+    let best=[],top=0;
+    for(const k of all){const sc=toks.filter(t=>k.toks.some(u=>tokEq(t,u))).length;
+      if(sc<Math.min(2,toks.length))continue;
+      if(sc>top){top=sc;best=[k]}else if(sc===top)best.push(k)}
+    if(best.length>1){const inCat=best.filter(k=>k.cat===prefCat);if(inCat.length)best=inCat}
+    if(best.length===1&&!found.some(f=>f.key===best[0].key))found.push(best[0]);else missed.push(part);
+  }
+  return{found,missed};
+}
 $("reqList").addEventListener("click",e=>{
   const ok=e.target.closest("[data-rok]"),no=e.target.closest("[data-rno]");
   if(no){const em=no.dataset.rno;ask(`Refuser ${em} ?`,"La demande est supprimée. Cette personne pourra en refaire une.",()=>deleteDoc(doc(db,"requests",em)).then(()=>toast("Demande refusée"),()=>toast("Action refusée")),"Supprimer");return}
@@ -1212,7 +1232,12 @@ $("reqList").addEventListener("click",e=>{
   $("aEmail").value=r.email;$("aRole").value=r.role==="coach"?"coach":"parent";roleUI();
   $("aCats").querySelectorAll("input").forEach(i=>i.checked=i.value===r.cat);
   $("aKids").querySelectorAll("input").forEach(i=>i.checked=false);
-  toast(r.role==="coach"?"Vérifie la catégorie puis touche « Ajouter »":`Coche l'enfant (${r.kids||"?"}) puis touche « Ajouter »`);
+  if(r.role==="coach")toast("Vérifie la catégorie puis touche « Ajouter / mettre à jour »");
+  else{const{found,missed}=matchKids(r.kids,r.cat);
+    found.forEach(f=>{const i=$("aKids").querySelector(`input[value="${f.key}"]`);if(i)i.checked=true});
+    toast(found.length&&!missed.length?`Coché : ${found.map(f=>f.name).join(", ")}. Vérifie puis touche « Ajouter / mettre à jour »`
+      :found.length?`Coché : ${found.map(f=>f.name).join(", ")}. Pas trouvé : ${missed.join(", ")}, coche-le à la main`
+      :`Enfant « ${r.kids||"?"} » non trouvé : coche-le à la main`)}
   $("fMember").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("mList").addEventListener("click",e=>{
@@ -1277,4 +1302,11 @@ $("bSeason").onclick=async()=>{
   let last=0;try{last=+localStorage.getItem("rcp_saison")||0}catch{}
   const recent=last&&Date.now()-last<1000*60*60*24*60?` ⚠️ Attention : un passage de saison a déjà été fait depuis ce téléphone le ${new Date(last).toLocaleDateString("fr-FR")}. Le refaire ajouterait encore un an à chaque enfant.`:"";
   ask("Passer à la saison suivante ?",`${up} enfant${up>1?"s":""} monte${up>1?"nt":""} dans la catégorie suivante, ${stay} reste${stay>1?"nt":""} dans leur catégorie avec un an de plus.${left.length?` ${left.length} enfant${left.length>1?"s":""} de M12 termine${left.length>1?"nt":""} l'école de rugby et reste${left.length>1?"nt":""} en M12 : supprime ${left.length>1?"leur fiche":"sa fiche"} à la main si besoin (${left.join(", ")}).`:""} Fais d'abord une sauvegarde : cette action ne s'annule pas.${recent}`,async()=>{
-    try{await commitOps(ops);try{localStorage.setItem("rcp_saison",String(Date.now()))}catch{};toast("Nouvelle saison en place")}
+    try{await commitOps(ops);try{localStorage.setItem("rcp_saison",String(Date.now()))}catch{};toast("Nouvelle saison en place")}catch{toast("Passage de saison interrompu : restaure ta sauvegarde")}
+  },"Confirmer");
+};
+
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2600)}
+</script>
+</body>
+</html>
