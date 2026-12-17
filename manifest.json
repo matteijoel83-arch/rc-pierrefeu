@@ -1,0 +1,16 @@
+{
+  "name": "Évaluation École de Rugby · RC Pierrefeu",
+  "short_name": "RC Pierrefeu",
+  "description": "Suivi et évaluation des enfants de l'école de rugby du RC Pierrefeu.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
