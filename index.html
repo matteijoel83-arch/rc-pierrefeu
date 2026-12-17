@@ -125,6 +125,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #12201a}
 input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
 @media(max-width:700px){.cc input[type=range]{width:calc(100% - 56px)}.cc .ticks{margin-right:56px}}
+.about{margin-top:20px;border-left:8px solid var(--pitch)}
+.about h2{font-size:28px!important;margin-bottom:10px!important}
+.about p{margin:0 0 10px;max-width:70ch}.about p:last-child{margin:0}
+.kids-f h4{margin:10px 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.kids-f .cks label{min-height:40px}
+.tset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(min-width:820px){.tset{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.team{border:1px solid var(--line);border-top:6px solid var(--pitch);border-radius:14px;padding:12px}
+.team.res{border-top-color:var(--mut)}
+.team h3{font-size:22px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.team h3 small{font:600 14px Barlow,sans-serif;color:var(--mut)}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:10px;background:none;text-align:left}
+.tk .av{width:30px;height:30px;font-size:12px}
+.tk{grid-template-columns:auto minmax(0,1fr) auto auto}
+.tk .ab{min-height:36px;padding:0 10px;font-size:13px;border-radius:9px}
+.team.abs{border-top-color:#555}
+.team.abs .tk span:nth-child(2){text-decoration:line-through;color:var(--mut)}
+.tk b{font:800 18px "Barlow Condensed",sans-serif;padding:2px 8px;border-radius:8px;color:#fff}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .chead h2{margin:0!important}
 #bLock[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
@@ -133,11 +153,6 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
 #cState{font-size:13px;margin-top:6px;min-height:18px}
 #team{margin-top:16px}
 .thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.trow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;width:100%;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;min-height:44px}
-.trow:hover{background:light-dark(#f7f2f2,#231c1c)}
-.trow .tb{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
-.trow .tb i{display:block;height:100%;border-radius:999px}
-.trow b{font-family:"Barlow Condensed",sans-serif;font-size:20px;text-align:right}
 
 /* accès */
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -181,6 +196,14 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
   <h2>Choisis ta catégorie</h2>
   <p class="mut" style="margin:0">Coachs et parents : sélectionne l'équipe qui te concerne.</p>
   <div class="cats" id="cats"></div>
+  <section class="card about">
+    <h2>Pourquoi ces évaluations ?</h2>
+    <p>À l'école de rugby du RC Pierrefeu, chaque enfant progresse à son rythme. Ces évaluations ne sont pas un classement et ne servent pas à comparer les enfants entre eux.</p>
+    <p>Elles sont un <strong>point de repère pour chaque enfant</strong> : voir où il en est, ce qu'il réussit déjà bien, et ce qu'on va travailler ensemble aux prochains entraînements. Une note basse n'est pas un reproche, c'est simplement le prochain objectif.</p>
+    <p>Les éducateurs s'en servent aussi pour <strong>organiser les groupes et composer les équipes</strong> lors des ateliers et des plateaux, afin que chaque enfant joue à un niveau où il progresse et prend du plaisir.</p>
+    <p>Les critères portent autant sur l'attitude (comportement, écoute, engagement, jeu collectif) que sur la technique. À cet âge, l'envie et le respect comptent autant que le reste.</p>
+    <p>En tant que parent, vous voyez uniquement la fiche de votre enfant. Une question ? N'hésitez pas à en parler avec l'éducateur au bord du terrain.</p>
+  </section>
 </div></main>
 
 <!-- CONNEXION -->
@@ -213,12 +236,23 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
   <button id="back" class="btn" type="button" hidden>← Liste des enfants</button>
   <div id="sortBox" class="sort" hidden><span>Trier</span><button type="button" class="btn" data-sort="name" aria-pressed="true">A → Z</button><button type="button" class="btn" data-sort="score" aria-pressed="false">Note</button></div>
   <span class="sp"></span>
+  <button id="bTeams" class="btn" type="button" hidden>Composer les équipes</button>
   <button id="add" class="btn gold" type="button" hidden>+ Enfant</button>
 </div></nav>
 <main><div class="wrap">
   <section id="list" class="card" hidden>
-    <div class="thead"><h2>Les enfants</h2><span class="mut" id="tAvg"></span></div>
+    <div class="thead"><h2 id="listT">Les enfants</h2><span class="mut" id="tAvg"></span></div>
     <div id="tList"></div>
+  </section>
+  <section id="teams" class="card" hidden>
+    <h2 style="font-size:28px;margin-bottom:6px">Composer les équipes</h2>
+    <p class="mut" style="margin-top:0">Les équipes se font automatiquement selon la note globale : les mieux notés en équipe 1, les suivants en équipe 2… Les enfants en trop vont en réserve. Touche « Absent » : l'enfant sort des équipes et tout le monde remonte d'une place, toujours selon les notes.</p>
+    <div class="tset">
+      <div class="fld"><label for="tN">Nombre d'équipes</label><input class="in" id="tN" type="number" min="1" max="8" inputmode="numeric"></div>
+      <div class="fld"><label for="tS">Enfants par équipe</label><input class="in" id="tS" type="number" min="1" max="40" inputmode="numeric"></div>
+    </div>
+    <div class="tacts"><button class="btn" type="button" id="tCopy">Copier les équipes</button></div>
+    <div class="tgrid" id="tOut"></div>
   </section>
   <section id="empty" class="card" hidden>
     <h2 id="emptyT">Aucun enfant pour l'instant</h2>
@@ -261,12 +295,13 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
 <!-- GESTION DES ACCÈS (administrateur) -->
 <main id="vAccess" hidden><div class="wrap">
   <h2>Gestion des accès</h2>
-  <p class="mut" style="margin-top:0">Ajoute l'email de chaque coach et de chaque parent. Ils créent ensuite leur compte avec ce même email.</p>
+  <p class="mut" style="margin-top:0">Ajoute l'email de chaque coach et de chaque parent. Ils créent ensuite leur compte avec ce même email. Un parent ne voit que la fiche des enfants que tu lui associes.</p>
   <div class="card" style="margin-bottom:16px">
     <form id="fMember">
       <div class="fld"><label for="aEmail">Email</label><input class="in" id="aEmail" type="email" required autocomplete="off"></div>
       <div class="fld"><label for="aRole">Rôle</label><select id="aRole"><option value="parent">Parent · consultation seule</option><option value="coach">Coach · peut noter</option><option value="admin">Administrateur · toutes catégories + accès</option></select></div>
       <div class="fld" id="aCatsF"><label>Catégories</label><div class="cks" id="aCats"></div></div>
+      <div class="fld kids-f" id="aKidsF"><label>Enfant(s) de ce parent</label><div id="aKids" class="mut">Chargement des enfants…</div></div>
       <button class="btn gold" type="submit">Ajouter / mettre à jour</button>
     </form>
   </div>
@@ -357,7 +392,9 @@ let players=[],sel=null,canEdit=false,loaded=false,sortBy="name",unlocked=false;
 const timers={},queue={},pend={};
 
 const tier=g=>g<4?"À accompagner":g<6.5?"En progression":g<8.5?`Très bon niveau ${cat||""}`:"Remarquable";
-const canRead=c=>member&&(member.role==="admin"||(member.cats||[]).includes(c));
+const isParent=()=>member?.role==="parent";
+const kidsOf=(m,c)=>(m?.kids||[]).filter(k=>String(k).split("/")[0]===c).map(k=>String(k).split("/")[1]);
+const canRead=c=>member&&(member.role==="admin"||(isParent()?kidsOf(member,c).length>0:(member.cats||[]).includes(c)));
 const canWriteCat=c=>member&&(member.role==="admin"||(member.role==="coach"&&(member.cats||[]).includes(c)));
 
 /* ---------- vues ---------- */
@@ -385,10 +422,10 @@ $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if
   if(b.getAttribute("aria-disabled")==="true"){toast("Demande l'accès à l'administrateur du club");return}
   location.hash=b.dataset.cat});
 
-function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null;loaded=false;unlocked=false}
+function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null;loaded=false;unlocked=false;$("teams").dataset.cat=""}
 function route(){
   const [h,pid]=decodeURIComponent(location.hash.slice(1)).split("/");
-  if(h!=="acces"){unsubM?.();unsubM=null}
+  if(h!=="acces"){unsubM?.();unsubM=null;unsubK.forEach(f=>f());unsubK=[]}
   if(!h){leaveCat();header();renderHome();show("vHome");return}
   if(!CONFIGURED){header();msgView("Site pas encore configuré","Colle la configuration Firebase en haut du code (fichier index.html), puis recharge la page.",[["Retour aux catégories","",()=>location.hash=""]]);return}
   if(!user){if(CATS[h]){$("lTitle").textContent=`Connexion · ${h}`}else $("lTitle").textContent="Connexion";header();show("vLogin");return}
@@ -400,7 +437,7 @@ function route(){
   if(member===null){header();msgView("Compte pas encore autorisé",`Ton compte (${user.email}) existe, mais l'administrateur du club ne t'a pas encore donné accès. Envoie-lui cette adresse email.`,[["Réessayer","pri",async()=>{member=undefined;route();await loadMember();route()}],["Se déconnecter","",()=>signOut(auth)]]);return}
   if(h==="acces"){if(member.role!=="admin"){location.hash="";return}leaveCat();header();openAccess();show("vAccess");return}
   if(!CATS[h]){location.hash="";return}
-  if(!canRead(h)){leaveCat();header();msgView(`Pas d'accès à la catégorie ${h}`,"Demande à l'administrateur du club de t'ajouter cette catégorie.",[["Retour aux catégories","pri",()=>location.hash=""]]);return}
+  if(!canRead(h)){leaveCat();header();msgView(`Pas d'accès à la catégorie ${h}`,isParent()?"Aucun enfant de cette catégorie n'est associé à ton compte. Demande au coach de l'ajouter.":"Demande à l'administrateur du club de t'ajouter cette catégorie.",[["Retour aux catégories","pri",()=>location.hash=""]]);return}
   openCat(h,pid||null);
 }
 const setM=(t,k)=>{$("mMsg").textContent=t;$("mMsg").className="msg "+(k||"")};
@@ -458,6 +495,18 @@ function openCat(c,pid){
   $("sheet").hidden=true;$("empty").hidden=true;$("list").hidden=true;
   $("fAge").innerHTML=CATS[c].ages.map(a=>`<option value="${a}">${a} ans</option>`).join("");
   show("vApp");
+  if(isParent()){
+    const ids=[...new Set(kidsOf(member,c))],got={},seen=new Set();
+    if(!ids.length){loaded=true;unsub=()=>{};render();return}
+    const subs=ids.map(id=>onSnapshot(doc(db,"categories",c,"players",id),d=>{
+      if(cat!==c)return;seen.add(id);
+      if(d.exists())got[id]=norm(id,d.data());else delete got[id];
+      players=ids.filter(x=>got[x]).map(x=>got[x]);
+      if(seen.size>=ids.length){loaded=true;render()}
+    },()=>{seen.add(id);if(seen.size>=ids.length){loaded=true;render()}}));
+    unsub=()=>subs.forEach(f=>f());
+    return;
+  }
   let first=true;
   unsub=onSnapshot(collection(db,"categories",c,"players"),s=>{
     if(cat!==c)return;
@@ -468,40 +517,48 @@ function openCat(c,pid){
     loaded=true;render();
   },()=>toast("Accès refusé à cette catégorie"));
 }
-function write(p){
-  p.updatedAt=Date.now();pend[p.id]=(pend[p.id]||0)+1;const d=data(p),ref=pRef(p.id);
-  queue[p.id]=(queue[p.id]||Promise.resolve()).then(()=>setDoc(ref,d))
+const F_PROFILE=["firstName","lastName","age","number","color"],F_NOTES=["scores","comment"],F_HIST=["history"];
+function write(p,fields){
+  p.updatedAt=Date.now();pend[p.id]=(pend[p.id]||0)+1;const all=data(p),ref=pRef(p.id);
+  const d=fields?Object.fromEntries([...fields,"updatedAt"].map(k=>[k,all[k]])):all;
+  queue[p.id]=(queue[p.id]||Promise.resolve()).then(()=>setDoc(ref,d,{merge:true}))
     .then(()=>{const e=$("cState");if(e)e.textContent="✓ Enregistré et partagé"},()=>toast("Échec de l'enregistrement, réessaie"))
     .finally(()=>{pend[p.id]--});
   return queue[p.id];
 }
-function later(p){clearTimeout(timers[p.id]);$("cState").textContent="Enregistrement…";timers[p.id]=setTimeout(()=>{delete timers[p.id];write(p)},700)}
+function later(p){clearTimeout(timers[p.id]);$("cState").textContent="Enregistrement…";timers[p.id]=setTimeout(()=>{delete timers[p.id];write(p,F_NOTES)},700)}
 
 /* ---------- rendu ---------- */
 const cur=()=>players.find(p=>p.id===sel);
 function render(){
+  if(sel==="equipes"){if(!canEdit){location.hash=cat;return}renderTeams();return}
+  $("teams").hidden=true;
+  if(isParent()&&!sel&&loaded&&players.length===1)sel=players[0].id;
   const p=sel?cur():null;
   if(sel&&!p){if(loaded)location.hash=cat;return}
   const detail=!!p;
-  $("add2").hidden=!canEdit;$("add").hidden=!canEdit||detail;
-  $("back").hidden=!detail;$("sortBox").hidden=detail||players.length<2;
+  $("add2").hidden=!canEdit;$("add").hidden=!canEdit||detail;$("bTeams").hidden=!canEdit||detail||players.length<2;
+  $("back").hidden=!detail||(isParent()&&players.length<=1);$("sortBox").hidden=detail||players.length<2||isParent();
   $("sheet").hidden=!detail;$("list").hidden=detail||!players.length;$("empty").hidden=detail||!loaded||players.length>0;
+  navUI();
   if(!detail){
     renderList();
-    $("emptyT").textContent=canEdit?"Aucun enfant pour l'instant":"Pas encore d'évaluation";
-    $("emptyP").textContent=canEdit?`Ajoute les enfants du groupe ${cat} pour commencer à les évaluer.`:"Le coach n'a encore ajouté aucun enfant dans cette catégorie.";
+    $("emptyT").textContent=canEdit?"Aucun enfant pour l'instant":isParent()?"Aucune fiche disponible":"Pas encore d'évaluation";
+    $("emptyP").textContent=canEdit?`Ajoute les enfants du groupe ${cat} pour commencer à les évaluer.`:isParent()?"Aucun enfant de cette catégorie n'est associé à ton compte. Demande au coach.":"Le coach n'a encore ajouté aucun enfant dans cette catégorie.";
     return;
   }
   const busy=timers[p.id]||pend[p.id]>0||document.activeElement?.closest?.("#sheet");
   if(busy&&$("sheet").dataset.id===p.id){paintGlobal(p);return}
   renderSheet(p);
 }
+function navUI(){$("kids").hidden=["back","sortBox","bTeams","add"].every(i=>$(i).hidden)}
 function renderList(){
   if(!players.length)return;
-  const byScore=sortBy==="score";
+  $("listT").textContent=isParent()?(players.length>1?"Mes enfants":"Mon enfant"):"Les enfants";
+  const byScore=sortBy==="score"&&!isParent();
   const list=players.slice().sort((a,b)=>byScore?(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b)):nm(a).localeCompare(nm(b)));
   const t=list.reduce((a,p)=>a+avg(p.scores),0)/list.length;
-  $("tAvg").textContent=`${list.length} enfant${list.length>1?"s":""} · moyenne du groupe ${fr(t)} / 10`;
+  $("tAvg").textContent=isParent()?"":`${list.length} enfant${list.length>1?"s":""} · moyenne du groupe ${fr(t)} / 10`;
   $("tList").innerHTML=list.map((p,i)=>{const g=avg(p.scores);
     return`<button type="button" class="krow${byScore?" rank":""}" data-id="${esc(p.id)}">${byScore?`<span class="rk">${i+1}</span>`:""}<span class="av" style="background:${p.color}">${esc(ini(p))}</span><span><strong>${esc(nm(p))}</strong><small>${p.age} ans${p.number?" · n°"+esc(p.number):""}${p.history.length?" · "+p.history.length+" séance"+(p.history.length>1?"s":""):""}</small><span class="tb"><i style="width:${g*10}%;background:${col(g)}"></i></span></span><span class="sc" style="background:${col(g)}">${fr(g)}</span></button>`}).join("");
   document.querySelectorAll("#sortBox [data-sort]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sort===sortBy)));
@@ -548,6 +605,7 @@ function renderHist(p){
 /* ---------- événements évaluation ---------- */
 $("tList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)location.hash=`${cat}/${b.dataset.id}`});
 $("back").onclick=()=>location.hash=cat;
+$("bTeams").onclick=()=>location.hash=`${cat}/equipes`;
 $("sortBox").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sortBy=b.dataset.sort;renderList()});
 $("crits").addEventListener("input",e=>{
   const s=e.target.closest("input[type=range]");const p=cur();if(!s||!p||!canEdit||!unlocked)return;
@@ -588,7 +646,7 @@ $("fPlayer").addEventListener("submit",e=>{
   let p;
   if(editId){p=players.find(x=>x.id===editId);if(!p)return;Object.assign(p,norm(p.id,{...data(p),...vals}))}
   else{p=norm("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),vals);players.push(p)}
-  write(p);close("mPlayer");$("sheet").dataset.id="";
+  write(p,editId?F_PROFILE:null);close("mPlayer");$("sheet").dataset.id="";
   if(sel===p.id)render();else location.hash=`${cat}/${p.id}`;
   toast(editId?"Profil mis à jour":`${f} ajouté au groupe ${cat}`);
 });
@@ -598,14 +656,15 @@ $("sOk").onclick=()=>{
   p.history.unshift({date:$("sDate").value||today(),type:$("sType").value,g:avg(p.scores),scores:{...p.scores},comment:p.comment});
   p.history.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   p.history=p.history.slice(0,30);
-  clearTimeout(timers[p.id]);delete timers[p.id];
-  write(p);close("mSave");renderHist(p);unlocked=false;paintLock();toast("Séance archivée");
+  const hadNotes=!!timers[p.id];clearTimeout(timers[p.id]);delete timers[p.id];
+  write(p,hadNotes?[...F_NOTES,...F_HIST]:F_HIST);close("mSave");renderHist(p);unlocked=false;paintLock();toast("Séance archivée");
 };
 let confirmFn=null;
 function ask(t,msg,fn,label){$("mcT").textContent=t;$("mcP").textContent=msg;$("mcOk").textContent=label||"Confirmer";$("mcOk").className="btn "+(label==="Supprimer"?"bad":"pri");confirmFn=fn;open("mConf")}
 $("mcOk").onclick=()=>{close("mConf");const f=confirmFn;confirmFn=null;f&&f()};
-$("bReset").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask("Tout remettre à 5/10 ?",`Les 8 notes de ${p.firstName} reviennent au milieu de la jauge. La progression archivée n'est pas touchée.`,()=>{C.forEach(c=>p.scores[c.id]=5);write(p);$("sheet").dataset.id="";render()})};
+$("bReset").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask("Tout remettre à 5/10 ?",`Les 8 notes de ${p.firstName} reviennent au milieu de la jauge. La progression archivée n'est pas touchée.`,()=>{C.forEach(c=>p.scores[c.id]=5);clearTimeout(timers[p.id]);delete timers[p.id];write(p,F_NOTES);$("sheet").dataset.id="";render()})};
 $("bDel").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask(`Supprimer ${nm(p)} ?`,"Ses notes et toute sa progression seront effacées. Cette action est définitive.",()=>{
+  clearTimeout(timers[p.id]);delete timers[p.id];
   players=players.filter(x=>x.id!==p.id);deleteDoc(pRef(p.id)).catch(()=>toast("Suppression refusée"));sel=null;location.hash=cat;toast("Enfant supprimé")},"Supprimer")};
 $("bCopy").onclick=async()=>{
   const p=cur();if(!p)return;const g=avg(p.scores);
@@ -613,30 +672,93 @@ $("bCopy").onclick=async()=>{
   try{await navigator.clipboard.writeText(t);toast("Bilan copié, colle-le dans un message")}catch{toast("Copie impossible sur cet appareil")}
 };
 
+/* ---------- composer les équipes ---------- */
+const tKey=()=>`rcp_equipes_${lower(user?.email)}_${cat}`;
+function tCfg(){let c={};try{c=JSON.parse(localStorage.getItem(tKey())||"{}")}catch{}
+  return{n:Math.min(8,Math.max(1,+c.n||2)),s:Math.min(40,Math.max(1,+c.s||9))}}
+function tSave(){const n=+$("tN").value,sz=+$("tS").value;if(n>0&&sz>0){try{localStorage.setItem(tKey(),JSON.stringify({n,s:sz}))}catch{}}}
+const aKey=()=>`rcp_absents_${cat}_${today()}`;
+function getAbs(){try{return new Set(JSON.parse(localStorage.getItem(aKey())||"[]"))}catch{return new Set()}}
+function setAbs(a){try{localStorage.setItem(aKey(),JSON.stringify([...a]))}catch{}}
+let absMem=null;
+const absents=()=>absMem&&absMem.cat===cat&&absMem.day===today()?absMem.set:(absMem={cat,day:today(),set:getAbs()}).set;
+function tGroups(){
+  const cfg=tCfg(),g=Array.from({length:cfg.n+1},()=>[]),abs=absents();
+  players.filter(p=>!abs.has(p.id)).sort((a,b)=>(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b)))
+    .forEach((p,i)=>g[Math.min(Math.floor(i/cfg.s),cfg.n)].push(p));
+  return{cfg,g};
+}
+function paintTeams(){
+  const{cfg,g}=tGroups(),abs=absents(),absL=players.filter(p=>abs.has(p.id)).sort((a,b)=>nm(a).localeCompare(nm(b)));
+  $("tOut").innerHTML=g.map((t,i)=>{
+    if(i===cfg.n&&!t.length)return"";
+    const m=t.length?t.reduce((a,p)=>a+avg(p.scores),0)/t.length:0;
+    return`<div class="team${i===cfg.n?" res":""}"><h3>${i===cfg.n?"Réserve":"Équipe "+(i+1)}<small>${t.length} enfant${t.length>1?"s":""}${t.length?" · moy. "+fr(m):""}</small></h3>${t.map(p=>{const v=avg(p.scores);return`<div class="tk"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><span>${esc(nm(p))}</span><b style="background:${col(v)}">${fr(v)}</b><button type="button" class="btn ab" data-abs="${esc(p.id)}">Absent</button></div>`}).join("")||`<p class="mut" style="margin:0">Personne</p>`}</div>`}).join("")
+   +(absL.length?`<div class="team abs"><h3>Absents<small>${absL.length} enfant${absL.length>1?"s":""}</small></h3>${absL.map(p=>`<div class="tk"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><span>${esc(nm(p))}</span><span></span><button type="button" class="btn ab" data-pres="${esc(p.id)}">Présent</button></div>`).join("")}</div>`:"");
+}
+$("tOut").addEventListener("click",e=>{const a=e.target.closest("[data-abs]"),b=e.target.closest("[data-pres]");if(!a&&!b)return;
+  const s=absents();if(a)s.add(a.dataset.abs);else s.delete(b.dataset.pres);setAbs(s);paintTeams();
+  if(a){const p=players.find(x=>x.id===a.dataset.abs);if(p)toast(`${p.firstName} absent : les équipes sont recalculées`)}});
+function renderTeams(){
+  ["list","sheet","empty"].forEach(i=>$(i).hidden=true);
+  $("teams").hidden=false;$("back").hidden=false;$("sortBox").hidden=true;$("add").hidden=true;$("bTeams").hidden=true;navUI();
+  if(!loaded)return;
+  if($("teams").dataset.cat!==cat){const c=tCfg();$("tN").value=c.n;$("tS").value=c.s;$("teams").dataset.cat=cat}
+  paintTeams();
+}
+["tN","tS"].forEach(i=>$(i).addEventListener("input",()=>{tSave();paintTeams()}));
+$("tCopy").onclick=async()=>{
+  const{cfg,g}=tGroups();
+  const abs=absents(),absN=players.filter(p=>abs.has(p.id)).map(nm).sort((a,b)=>a.localeCompare(b));
+  const t=[`🏉 RC Pierrefeu · Équipes ${cat}`,...g.map((x,i)=>x.length||i<cfg.n?`\n${i===cfg.n?"Réserve":"Équipe "+(i+1)} (${x.length}) :\n${x.map(p=>"• "+nm(p)).sort((a,b)=>a.localeCompare(b)).join("\n")}`:""),absN.length?`\nAbsents : ${absN.join(", ")}`:""].join("\n").trim();
+  try{await navigator.clipboard.writeText(t);toast("Équipes copiées")}catch{toast("Copie impossible sur cet appareil")}
+};
+
 /* ---------- gestion des accès ---------- */
 $("aCats").innerHTML=Object.keys(CATS).map(k=>`<label><input type="checkbox" value="${k}">${k}</label>`).join("");
-$("aRole").addEventListener("change",()=>$("aCatsF").hidden=$("aRole").value==="admin");
+let unsubK=[],allKids={};
+function roleUI(){const r=$("aRole").value;$("aCatsF").hidden=r!=="coach";$("aKidsF").hidden=r!=="parent"}
+$("aRole").addEventListener("change",roleUI);roleUI();
+const kidName=k=>{const[c,id]=String(k).split("/");const p=(allKids[c]||[]).find(x=>x.id===id);return p?`${p.name} (${c})`:`Enfant supprimé (${c})`};
+function paintKids(){
+  const checked=new Set([...$("aKids").querySelectorAll("input:checked")].map(i=>i.value));
+  const cats=Object.keys(CATS).filter(c=>(allKids[c]||[]).length);
+  $("aKids").innerHTML=cats.length?cats.map(c=>`<h4>${c}</h4><div class="cks">${allKids[c].map(p=>`<label><input type="checkbox" value="${c}/${esc(p.id)}" ${checked.has(c+"/"+p.id)?"checked":""}>${esc(p.name)}</label>`).join("")}</div>`).join(""):"Aucun enfant enregistré pour l'instant.";
+}
 function openAccess(){
+  if(!unsubK.length)unsubK=Object.keys(CATS).map(c=>onSnapshot(collection(db,"categories",c,"players"),s=>{
+    allKids[c]=s.docs.map(d=>({id:d.id,name:[d.data().firstName,d.data().lastName].filter(Boolean).join(" ")||"Enfant"})).sort((a,b)=>a.name.localeCompare(b.name));
+    paintKids();if($("mList")._list)paintMembers($("mList")._list);
+  },()=>{}));
   if(unsubM)return;
   unsubM=onSnapshot(collection(db,"members"),s=>{
-    const list=s.docs.map(d=>({email:d.id,...d.data()})).sort((a,b)=>a.email.localeCompare(b.email));
-    $("mList").innerHTML=list.length?list.map(m=>`<div class="mrow"><span><strong style="overflow-wrap:anywhere">${esc(m.email)}</strong><br><span class="tag ${m.role==="coach"?"c":m.role==="admin"?"a":""}">${esc(ROLES[m.role]||m.role)}</span><span class="mut">${m.role==="admin"?"Toutes les catégories":esc((m.cats||[]).join(", ")||"Aucune catégorie")}</span></span>
-      <span style="display:flex;gap:6px"><button class="btn" type="button" data-edit="${esc(m.email)}">Modifier</button>${lower(m.email)===lower(user.email)?"":`<button class="btn bad" type="button" data-del="${esc(m.email)}">Retirer</button>`}</span></div>`).join(""):`<p class="mut" style="margin:0">Aucun membre.</p>`;
-    $("mList")._list=list;
+    paintMembers(s.docs.map(d=>({email:d.id,...d.data()})).sort((a,b)=>a.email.localeCompare(b.email)));
   },()=>toast("Lecture des accès refusée"));
+}
+function paintMembers(list){
+  $("mList")._list=list;
+  $("mList").innerHTML=list.length?list.map(m=>{
+    const what=m.role==="admin"?"Toutes les catégories":m.role==="parent"?((m.kids||[]).length?"Parent de "+(m.kids||[]).map(kidName).join(", "):"Aucun enfant associé"):((m.cats||[]).join(", ")||"Aucune catégorie");
+    return`<div class="mrow"><span><strong style="overflow-wrap:anywhere">${esc(m.email)}</strong><br><span class="tag ${m.role==="coach"?"c":m.role==="admin"?"a":""}">${esc(ROLES[m.role]||m.role)}</span><span class="mut">${esc(what)}</span></span>
+      <span style="display:flex;gap:6px"><button class="btn" type="button" data-edit="${esc(m.email)}">Modifier</button>${lower(m.email)===lower(user.email)?"":`<button class="btn bad" type="button" data-del="${esc(m.email)}">Retirer</button>`}</span></div>`}).join(""):`<p class="mut" style="margin:0">Aucun membre.</p>`;
 }
 $("mList").addEventListener("click",e=>{
   const ed=e.target.closest("[data-edit]"),dl=e.target.closest("[data-del]");
   if(ed){const m=($("mList")._list||[]).find(x=>x.email===ed.dataset.edit);if(!m)return;
-    $("aEmail").value=m.email;$("aRole").value=m.role;$("aCatsF").hidden=m.role==="admin";
-    $("aCats").querySelectorAll("input").forEach(i=>i.checked=(m.cats||[]).includes(i.value));window.scrollTo({top:0,behavior:"smooth"})}
+    $("aEmail").value=m.email;$("aRole").value=m.role;roleUI();
+    $("aCats").querySelectorAll("input").forEach(i=>i.checked=(m.cats||[]).includes(i.value));
+    $("aKids").querySelectorAll("input").forEach(i=>i.checked=(m.kids||[]).includes(i.value));window.scrollTo({top:0,behavior:"smooth"})}
   if(dl){const em=dl.dataset.del;ask(`Retirer ${em} ?`,"Cette personne ne pourra plus voir les évaluations. Son compte reste, mais sans accès.",()=>deleteDoc(doc(db,"members",em)).then(()=>toast("Accès retiré"),()=>toast("Action refusée")),"Supprimer")}
 });
 $("fMember").addEventListener("submit",async e=>{
   e.preventDefault();const em=lower($("aEmail").value),role=$("aRole").value;
-  const cats=role==="admin"?[]:[...$("aCats").querySelectorAll("input:checked")].map(i=>i.value);
-  if(!em)return;if(role!=="admin"&&!cats.length){toast("Coche au moins une catégorie");return}
-  try{await setDoc(doc(db,"members",em),{role,cats});toast(`${em} : ${ROLES[role]}`);$("fMember").reset();$("aCatsF").hidden=false}
+  if(!em)return;
+  if(em===lower(user.email)&&role!=="admin"){toast("Tu ne peux pas retirer tes propres droits d'administrateur");return}
+  let d;
+  if(role==="admin")d={role,cats:[]};
+  else if(role==="coach"){const cats=[...$("aCats").querySelectorAll("input:checked")].map(i=>i.value);if(!cats.length){toast("Coche au moins une catégorie");return}d={role,cats}}
+  else{const kids=[...$("aKids").querySelectorAll("input:checked")].map(i=>i.value);if(!kids.length){toast("Coche au moins un enfant");return}d={role,kids,cats:[...new Set(kids.map(k=>k.split("/")[0]))]}}
+  try{await setDoc(doc(db,"members",em),d);toast(`${em} : ${ROLES[role]}`);$("fMember").reset();roleUI();paintKids()}
   catch{toast("Action refusée")}
 });
 
