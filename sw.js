@@ -1,5 +1,5 @@
 // RC Pierrefeu : ouverture du site sans réseau
-const V = "rcp-v2";
+const V = "rcp-v3";
 const CORE = ["./", "./index.html", "./1797458196552.png", "./icon-192.png", "./manifest.json"];
 
 self.addEventListener("install", e => {
@@ -30,11 +30,15 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
-  // Le reste (logo, bibliothèques, polices) : copie gardée d'abord
-  e.respondWith(
-    caches.match(r).then(hit => hit || fetch(r).then(res => {
-      if (res.ok || res.type === "opaque") { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
-      return res;
-    }))
-  );
+  // Bibliothèques et polices (adresses figées) : copie gardée d'abord
+  const save = res => { if (res.ok || res.type === "opaque") { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; };
+  if (lib) {
+    e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(save)));
+    return;
+  }
+  // Fichiers du site (logo, icônes, manifeste) : copie gardée tout de suite, mise à jour en arrière-plan
+  e.respondWith(caches.match(r).then(hit => {
+    const net = fetch(r).then(save).catch(() => hit);
+    return hit || net;
+  }));
 });
