@@ -123,7 +123,11 @@ input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:999px
 input[type=range]::-moz-range-track{height:14px;border-radius:999px;background:linear-gradient(90deg,#d92d20,#f59e0b 50%,#16a34a)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid #12201a;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #12201a}
-input[type=range]:disabled{opacity:.85;cursor:default}
+input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chead h2{margin:0!important}
+#bLock[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.lockhint{font-size:14px;margin:-4px 0 12px}
 .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 4px;margin-top:-6px;margin-bottom:4px}
 #cState{font-size:13px;margin-top:6px;min-height:18px}
 #team{margin-top:16px}
@@ -241,7 +245,7 @@ input[type=range]:disabled{opacity:.85;cursor:default}
       </section>
     </aside>
     <section class="crit">
-      <div class="card"><h2>Les 8 critères</h2><div class="cgrid" id="crits"></div></div>
+      <div class="card"><div class="chead"><h2>Les 8 critères</h2><button class="btn coachonly" type="button" id="bLock" aria-pressed="false">🔒 Modifier les notes</button></div><p class="lockhint mut coachonly" id="lockHint">Les jauges sont verrouillées : tu peux faire défiler sans risque.</p><div class="cgrid" id="crits"></div></div>
       <div class="card">
         <h2>Mot du coach</h2>
         <textarea id="comment" rows="3" placeholder="Encouragements, points forts, ce qu'on travaille la prochaine fois…"></textarea>
@@ -348,7 +352,7 @@ let auth=null,db=null;
 if(CONFIGURED){const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode="fr";db=getFirestore(app)}
 
 let user=null,member,cat=null,unsub=null,unsubM=null;
-let players=[],sel=null,canEdit=false,loaded=false,sortBy="name";
+let players=[],sel=null,canEdit=false,loaded=false,sortBy="name",unlocked=false;
 const timers={},queue={},pend={};
 
 const tier=g=>g<4?"À accompagner":g<6.5?"En progression":g<8.5?`Très bon niveau ${cat||""}`:"Remarquable";
@@ -380,7 +384,7 @@ $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if
   if(b.getAttribute("aria-disabled")==="true"){toast("Demande l'accès à l'administrateur du club");return}
   location.hash=b.dataset.cat});
 
-function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null;loaded=false}
+function leaveCat(){unsub?.();unsub=null;cat=null;players=[];sel=null;loaded=false;unlocked=false}
 function route(){
   const [h,pid]=decodeURIComponent(location.hash.slice(1)).split("/");
   if(h!=="acces"){unsubM?.();unsubM=null}
@@ -448,7 +452,7 @@ const data=p=>{const{id,...rest}=p;return JSON.parse(JSON.stringify(rest))};
 const pRef=id=>doc(db,"categories",cat,"players",id);
 
 function openCat(c,pid){
-  if(cat===c&&unsub){const was=sel;sel=pid;if(was!==sel)$("sheet").dataset.id="";header();if($("vApp").hidden)show("vApp");render();if(was!==sel)window.scrollTo(0,0);return}
+  if(cat===c&&unsub){const was=sel;sel=pid;if(was!==sel){$("sheet").dataset.id="";unlocked=false}header();if($("vApp").hidden)show("vApp");render();if(was!==sel)window.scrollTo(0,0);return}
   leaveCat();cat=c;sel=pid;canEdit=canWriteCat(c);header();
   $("sheet").hidden=true;$("empty").hidden=true;$("list").hidden=true;
   $("fAge").innerHTML=CATS[c].ages.map(a=>`<option value="${a}">${a} ans</option>`).join("");
@@ -521,9 +525,10 @@ function renderSheet(p){
   $("crits").innerHTML=C.map(c=>{const v=p.scores[c.id];return`<div class="cc" id="cc-${c.id}" style="--c:${col(v)}">
     <div class="ct"><h3>${c.l}</h3><b><span>${v}</span><small> /10</small></b></div>
     <p class="cd mut">${c.d}</p>
-    <input type="range" min="0" max="10" step="1" value="${v}" data-c="${c.id}" aria-label="${c.l}, note sur 10" ${canEdit?"":"disabled"}>
+    <input type="range" min="0" max="10" step="1" value="${v}" data-c="${c.id}" aria-label="${c.l}, note sur 10" ${canEdit&&unlocked?"":"disabled"}>
     <div class="ticks"><span>0</span><span>5</span><span>10</span></div>
     <div class="cf">${esc(fb(c,v))}</div></div>`}).join("");
+  paintLock();
   $("comment").hidden=!canEdit;$("commentRO").hidden=canEdit;
   $("comment").value=p.comment;$("commentRO").textContent=p.comment||"Pas encore de mot du coach.";
   $("cState").textContent="";
@@ -544,11 +549,18 @@ $("tList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if
 $("back").onclick=()=>location.hash=cat;
 $("sortBox").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sortBy=b.dataset.sort;renderList()});
 $("crits").addEventListener("input",e=>{
-  const s=e.target.closest("input[type=range]");const p=cur();if(!s||!p||!canEdit)return;
+  const s=e.target.closest("input[type=range]");const p=cur();if(!s||!p||!canEdit||!unlocked)return;
   const c=C.find(x=>x.id===s.dataset.c),v=+s.value;p.scores[c.id]=v;
   const box=$("cc-"+c.id);box.style.setProperty("--c",col(v));box.querySelector(".ct span").textContent=v;box.querySelector(".cf").textContent=fb(c,v);
   paintGlobal(p);later(p);
 });
+function paintLock(){
+  $("bLock").textContent=unlocked?"🔓 Verrouiller les notes":"🔒 Modifier les notes";
+  $("bLock").setAttribute("aria-pressed",String(unlocked));
+  $("lockHint").textContent=unlocked?"Jauges déverrouillées : fais glisser pour noter, puis reverrouille.":"Les jauges sont verrouillées : tu peux faire défiler sans risque.";
+  $("crits").querySelectorAll("input[type=range]").forEach(r=>r.disabled=!(canEdit&&unlocked));
+}
+$("bLock").onclick=()=>{if(!canEdit)return;unlocked=!unlocked;paintLock()};
 $("comment").addEventListener("input",e=>{const p=cur();if(!p||!canEdit)return;p.comment=e.target.value.slice(0,1500);later(p)});
 
 function open(id){$(id).classList.add("open");setTimeout(()=>$(id).querySelector("input,select,button:not([data-close])")?.focus(),30)}
@@ -586,7 +598,7 @@ $("sOk").onclick=()=>{
   p.history.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   p.history=p.history.slice(0,30);
   clearTimeout(timers[p.id]);delete timers[p.id];
-  write(p);close("mSave");renderHist(p);toast("Séance archivée");
+  write(p);close("mSave");renderHist(p);unlocked=false;paintLock();toast("Séance archivée");
 };
 let confirmFn=null;
 function ask(t,msg,fn,label){$("mcT").textContent=t;$("mcP").textContent=msg;$("mcOk").textContent=label||"Confirmer";$("mcOk").className="btn "+(label==="Supprimer"?"bad":"pri");confirmFn=fn;open("mConf")}
