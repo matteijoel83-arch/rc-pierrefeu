@@ -462,9 +462,9 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 function netUI(){$("offline").hidden=navigator.onLine}
 addEventListener("online",netUI);addEventListener("offline",netUI);netUI();
 
-let user=null,member,cat=null,unsub=null,unsubM=null,absUnsub=null,absSet=new Set();
+let user=null,member,loadErr=false,cat=null,unsub=null,unsubM=null,absUnsub=null,absSet=new Set(),absDay=null;
 let players=[],sel=null,canEdit=false,loaded=false,sortBy="name",unlocked=false;
-const timers={},queue={},pend={};
+const timers={},pend={};
 
 const tier=g=>g<4?"À accompagner":g<6.5?"En progression":g<8.5?`Très bon niveau ${cat||""}`:"Remarquable";
 const isParent=()=>member?.role==="parent";
@@ -510,6 +510,7 @@ function route(){
     ["Renvoyer l'email","",async()=>{try{await sendEmailVerification(user);setM("Email renvoyé.","ok")}catch{setM("Attends un peu avant de redemander un email.","err")}}],
     ["Se déconnecter","",()=>signOut(auth)]]);return}
   if(member===undefined){header();msgView("Chargement…","",[]);return}
+  if(member===null&&loadErr){header();msgView("Connexion impossible","Ton compte n'a pas pu être vérifié. Vérifie ta connexion internet puis réessaie.",[["Réessayer","pri",async()=>{member=undefined;route();await loadMember();route()}],["Se déconnecter","",()=>signOut(auth)]]);return}
   if(member===null){header();reqView(CATS[h]?h:null);return}
   if(h==="acces"){if(member.role!=="admin"){location.hash="";return}leaveCat();header();openAccess();show("vAccess");return}
   if(!CATS[h]){location.hash="";return}
@@ -566,7 +567,8 @@ $("lReset").onclick=async()=>{const em=lower($("lEmail").value);if(!em){lMsg("In
 
 async function loadMember(){
   if(!user||!user.emailVerified){member=null;return}
-  try{const s=await getDoc(doc(db,"members",lower(user.email)));member=s.exists()?s.data():null}catch{member=null}
+  loadErr=false;
+  try{const s=await getDoc(doc(db,"members",lower(user.email)));member=s.exists()?s.data():null}catch{member=null;loadErr=true}
 }
 if(CONFIGURED)onAuthStateChanged(auth,async u=>{
   user=u;member=undefined;leaveCat();
@@ -604,7 +606,7 @@ function openCat(c,pid){
     unsub=()=>subs.forEach(f=>f());
     return;
   }
-  const day=today();
+  const day=absDay=today();
   absUnsub=onSnapshot(doc(db,"categories",c,"absences",day),d=>{if(cat!==c)return;absSet=new Set(d.exists()?(d.data().ids||[]):[]);if(sel==="equipes")paintTeams();if(sel==="noter")renderQuick(true)},()=>{});
   let first=true;
   unsub=onSnapshot(collection(db,"categories",c,"players"),s=>{
@@ -817,7 +819,7 @@ function tSave(){const n=+$("tN").value,sz=+$("tS").value;if(n>0&&sz>0){try{loca
 const absents=()=>absSet;
 function markAbs(id,isAbs){
   if(isAbs)absSet.add(id);else absSet.delete(id);
-  setDoc(doc(db,"categories",cat,"absences",today()),{ids:isAbs?arrayUnion(id):arrayRemove(id)},{merge:true}).catch(()=>toast("Absence non enregistrée"));
+  setDoc(doc(db,"categories",cat,"absences",absDay||today()),{ids:isAbs?arrayUnion(id):arrayRemove(id)},{merge:true}).catch(()=>toast("Absence non enregistrée"));
 }
 function tGroups(){
   const cfg=tCfg(),g=Array.from({length:cfg.n+1},()=>[]),abs=absents();
@@ -939,7 +941,7 @@ $("fImport").addEventListener("change",e=>{const f=e.target.files?.[0];e.target.
   const rd=new FileReader();rd.onload=()=>{let data;try{data=JSON.parse(String(rd.result))}catch{toast("Fichier illisible");return}
     if(data?.app!=="rc-pierrefeu"||!data.categories){toast("Ce fichier n'est pas une sauvegarde du site");return}
     const n=Object.values(data.categories).reduce((a,c)=>a+Object.keys(c.players||{}).length,0);
-    ask("Restaurer cette sauvegarde ?",`Sauvegarde du ${String(data.exportedAt||"").slice(0,10)} : ${n} enfants et ${Object.keys(data.members||{}).length} accès. Les fiches présentes dans la sauvegarde remplacent celles du site. Les fiches ajoutées depuis sont gardées.`,async()=>{
+    ask("Restaurer cette sauvegarde ?",`Sauvegarde du ${String(data.exportedAt||"").slice(0,10)} : ${n} enfants et ${Object.keys(data.members||{}).length} accès. Les fiches présentes dans la sauvegarde remplacent celles du site. Les fiches ajoutées depuis sont gardées. Si un passage de saison a été fait après cette sauvegarde, des enfants apparaîtraient en double : utilise alors la sauvegarde faite juste après le passage.`,async()=>{
       try{const ops=[];
         for(const [c,v] of Object.entries(data.categories)){if(!CATS[c])continue;for(const [id,d] of Object.entries(v.players||{}))ops.push(b=>b.set(doc(db,"categories",c,"players",id),d))}
         for(const [em,d] of Object.entries(data.members||{}))if(lower(em)!==lower(user.email))ops.push(b=>b.set(doc(db,"members",em),d));
@@ -957,8 +959,10 @@ $("bSeason").onclick=async()=>{
   }
   for(const [em,m] of Object.entries(data.members))if(m.role==="parent"&&(m.kids||[]).some(k=>moved[k])){
     const kids=(m.kids||[]).map(k=>moved[k]||k);ops.push(b=>b.set(doc(db,"members",em),{kids,cats:[...new Set(kids.map(k=>k.split("/")[0]))]},{merge:true}))}
-  ask("Passer à la saison suivante ?",`${up} enfant${up>1?"s":""} monte${up>1?"nt":""} dans la catégorie suivante, ${stay} reste${stay>1?"nt":""} dans leur catégorie avec un an de plus.${left.length?` ${left.length} enfant${left.length>1?"s":""} de M12 termine${left.length>1?"nt":""} l'école de rugby et reste${left.length>1?"nt":""} en M12 : supprime ${left.length>1?"leur fiche":"sa fiche"} à la main si besoin (${left.join(", ")}).`:""} Fais d'abord une sauvegarde : cette action ne s'annule pas.`,async()=>{
-    try{await commitOps(ops);toast("Nouvelle saison en place")}catch{toast("Passage de saison interrompu : restaure ta sauvegarde")}
+  let last=0;try{last=+localStorage.getItem("rcp_saison")||0}catch{}
+  const recent=last&&Date.now()-last<1000*60*60*24*60?` ⚠️ Attention : un passage de saison a déjà été fait depuis ce téléphone le ${new Date(last).toLocaleDateString("fr-FR")}. Le refaire ajouterait encore un an à chaque enfant.`:"";
+  ask("Passer à la saison suivante ?",`${up} enfant${up>1?"s":""} monte${up>1?"nt":""} dans la catégorie suivante, ${stay} reste${stay>1?"nt":""} dans leur catégorie avec un an de plus.${left.length?` ${left.length} enfant${left.length>1?"s":""} de M12 termine${left.length>1?"nt":""} l'école de rugby et reste${left.length>1?"nt":""} en M12 : supprime ${left.length>1?"leur fiche":"sa fiche"} à la main si besoin (${left.join(", ")}).`:""} Fais d'abord une sauvegarde : cette action ne s'annule pas.${recent}`,async()=>{
+    try{await commitOps(ops);try{localStorage.setItem("rcp_saison",String(Date.now()))}catch{};toast("Nouvelle saison en place")}catch{toast("Passage de saison interrompu : restaure ta sauvegarde")}
   },"Confirmer");
 };
 
