@@ -169,6 +169,23 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
 .tacbar label{font-weight:700}
 .tacbar select{width:auto;min-width:130px}
 .tacbar .btn{min-height:40px;padding:0 12px;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 6px}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);font-weight:700;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut);margin:8px 0}
+.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid #fff;box-shadow:0 0 0 1px #555}
+.legend i.lp{border-top:3px dashed #ffd34d;box-shadow:none}
+.saves{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.saves h3{font-size:22px;margin-bottom:8px}
+.saves select{flex:1;min-width:0}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;text-align:center}
+  #printArea img{max-width:100%;max-height:96vh;object-fit:contain}
+  @page{margin:8mm}
+}
 .stepper{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .stepper .btn{min-width:44px;font-size:20px;padding:0}
 .stepper b{min-width:1.6em;text-align:center;font:800 22px "Barlow Condensed",sans-serif}
@@ -311,11 +328,27 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
     <div class="tacbar">
       <label for="tacTeam">Équipe</label><select id="tacTeam"></select>
       <span class="stepper"><span>Joueurs</span><button class="btn" type="button" id="tacMinus" aria-label="Un joueur de moins">−</button><b id="tacN" aria-live="polite">5</b><button class="btn" type="button" id="tacPlus" aria-label="Un joueur de plus">+</button></span>
+    </div>
+    <div class="seg" role="group" aria-label="Que fait le doigt sur le terrain"><button type="button" data-mode="move" aria-pressed="true">Déplacer</button><button type="button" data-mode="run" aria-pressed="false">➜ Course</button><button type="button" data-mode="pass" aria-pressed="false">⇢ Passe</button></div>
+    <p class="mut" id="tacHint" style="margin:0 0 6px;font-size:14px"></p>
+    <div class="field"><svg id="tacSvg" viewBox="0 0 20 36" role="img" aria-label="Terrain de rugby avec les joueurs, le ballon et les flèches"></svg></div>
+    <div class="legend"><span><i></i>Course</span><span><i class="lp"></i>Passe</span><span>🏉 Ballon</span></div>
+    <div class="tacbar">
+      <button class="btn" type="button" id="tacUndo">↶ Annuler la flèche</button>
+      <button class="btn" type="button" id="tacArrows">Effacer les flèches</button>
       <button class="btn" type="button" id="tacReset">Replacer</button>
       <button class="btn" type="button" id="tacClear">Vider les noms</button>
     </div>
-    <p class="mut" style="margin:0 0 6px;font-size:14px">Touche une pastille rouge pour choisir l'enfant, fais glisser une pastille pour la déplacer.</p>
-    <div class="field"><svg id="tacSvg" viewBox="0 0 20 36" role="img" aria-label="Terrain de rugby avec les pastilles des joueurs"></svg></div>
+    <div class="tacbar" style="margin-top:4px">
+      <button class="btn pri" type="button" id="tacShare">Partager l'image</button>
+      <button class="btn" type="button" id="tacPrint">Imprimer</button>
+    </div>
+    <div class="saves">
+      <h3>Mes tactiques</h3>
+      <div class="tacbar" id="tacSavedRow"><select id="tacSaved" aria-label="Tactiques enregistrées"></select><button class="btn" type="button" id="tacOpen">Ouvrir</button><button class="btn bad" type="button" id="tacDel">Supprimer</button></div>
+      <p class="mut" id="tacNoSave" style="margin:0 0 8px;font-size:14px">Aucune tactique enregistrée pour l'instant.</p>
+      <button class="btn gold" type="button" id="tacSave">Enregistrer cette tactique</button>
+    </div>
   </section>
   <section id="teams" class="card" hidden>
     <h2 style="font-size:28px;margin-bottom:6px">Composer les équipes</h2>
@@ -419,11 +452,19 @@ input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
   <div class="mf"><button type="button" class="btn" id="pkNone">Retirer l'enfant</button><button type="button" class="btn" data-close>Fermer</button></div>
 </div></div>
 
+<div class="mb" id="mTacName" role="dialog" aria-modal="true" aria-labelledby="mtnT"><form class="md" id="fTacName">
+  <h2 id="mtnT">Enregistrer la tactique</h2>
+  <div class="fld"><label for="tnName">Nom de la tactique</label><input class="in" id="tnName" maxlength="40" required autocomplete="off" placeholder="Ex. : Engagement, Défense en ligne…"></div>
+  <p class="mut" style="margin:0;font-size:14px">Elle est gardée sur ton téléphone. Un nom déjà utilisé remplace l'ancienne version.</p>
+  <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div>
+</form></div>
+
 <div class="mb" id="mConf" role="dialog" aria-modal="true" aria-labelledby="mcT"><div class="md">
   <h2 id="mcT"></h2><p id="mcP" class="mut" style="margin-top:0"></p>
   <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button type="button" class="btn pri" id="mcOk">Confirmer</button></div>
 </div></div>
 
+<div id="printArea" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -889,7 +930,7 @@ $("tCopy").onclick=async()=>{
 };
 
 /* ---------- tactique ---------- */
-const NS="http://www.w3.org/2000/svg",TAC_MAX=15;
+const NS="http://www.w3.org/2000/svg",TAC_MAX=15,BALL0={x:10,y:19.8};
 function spread(n,rows){
   const per=Math.ceil(n/Math.ceil(n/7)),out=[];
   for(let i=0;i<n;i++){const r=Math.floor(i/per),inRow=Math.min(per,n-r*per),k=i-r*per;
@@ -897,52 +938,73 @@ function spread(n,rows){
   return out;
 }
 const ROWS={1:{r:[25],b:[11]},2:{r:[22.5,27.5],b:[13.5,8.5]},3:{r:[21.5,25.5,29.5],b:[14.5,10.5,6.5]}};
-const tacDefault=n=>{const k=ROWS[Math.ceil(n/7)]||ROWS[3];return{n,red:spread(n,k.r).map(p=>({...p,kid:null})),blue:spread(n,k.b)}};
+const tacDefault=n=>{const k=ROWS[Math.ceil(n/7)]||ROWS[3];return{n,red:spread(n,k.r).map(p=>({...p,kid:null})),blue:spread(n,k.b),ball:{...BALL0},arrows:[]}};
 const tacKey=()=>`rcp_tactique_${lower(user?.email)}_${cat}`;
-let tacData=null,tacTeam=0,pickIdx=null,drag=null;
+const savesKey=()=>`rcp_tactiques_${lower(user?.email)}_${cat}`;
+let tacData=null,tacTeam=0,tacMode="move",pickIdx=null,drag=null,drawing=null,tapK=null;
+const HINT={move:"Touche une pastille rouge pour choisir l'enfant. Fais glisser les pastilles et le ballon pour les placer.",
+  run:"Course : pose le doigt sur le joueur et glisse jusqu'à l'endroit où il doit courir.",
+  pass:"Passe : pose le doigt sur le passeur et glisse jusqu'au receveur."};
 function tacLoad(){let d={};try{d=JSON.parse(localStorage.getItem(tacKey())||"{}")}catch{}
-  tacData={team:+d.team||0,layouts:d.layouts&&typeof d.layouts==="object"?d.layouts:{}};tacTeam=tacData.team}
+  tacData={team:+d.team||0,n:+d.n||5,layouts:d.layouts&&typeof d.layouts==="object"?d.layouts:{}};tacTeam=tacData.team}
 function tacSave(){tacData.team=tacTeam;try{localStorage.setItem(tacKey(),JSON.stringify(tacData))}catch{}}
+const okPt=p=>p&&Number.isFinite(+p.x)&&Number.isFinite(+p.y);
 function lay(){
   let l=tacData.layouts[tacTeam];
   if(!l||!Array.isArray(l.red)||!Array.isArray(l.blue)||!l.red.length){l=tacData.layouts[tacTeam]=tacDefault(+tacData.n||5)}
   if(!l.n)l.n=l.red.length;
+  if(!okPt(l.ball))l.ball={...BALL0};
+  if(!Array.isArray(l.arrows))l.arrows=[];
   return l;
 }
 function setCount(n){
   n=Math.max(1,Math.min(TAC_MAX,n));const l=lay();if(n===l.n)return;
   const kids=l.red.map(t=>t.kid),d=tacDefault(n);
-  d.red.forEach((t,i)=>t.kid=kids[i]||null);
+  d.red.forEach((t,i)=>t.kid=kids[i]||null);d.ball=l.ball;d.arrows=l.arrows;
   tacData.layouts[tacTeam]=d;tacData.n=n;tacSave();drawTac();
 }
+function setMode(m){tacMode=m;document.querySelectorAll("#tac [data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));$("tacHint").textContent=HINT[m]}
 function renderTac(){
   ["list","sheet","empty","quick","teams"].forEach(i=>$(i).hidden=true);
   $("tac").hidden=false;$("back").hidden=false;$("back").textContent="← Équipes";$("sortBox").hidden=true;$("add").hidden=true;$("bTeams").hidden=true;$("bQuick").hidden=true;navUI();
   if(!loaded)return;
-  if(!tacData||$("tac").dataset.cat!==cat){tacLoad();$("tac").dataset.cat=cat}
+  if(!tacData||$("tac").dataset.cat!==cat){tacLoad();$("tac").dataset.cat=cat;setMode("move")}
   const n=tCfg().n;if(tacTeam>=n)tacTeam=0;
   $("tacTeam").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}" ${i===tacTeam?"selected":""}>Équipe ${i+1}</option>`).join("");
-  drawTac();
+  paintSaves();drawTac();
 }
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent?.appendChild(e);return e}
 function txt(parent,x,y,s,size,fill,weight){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":"middle","dominant-baseline":"central","font-weight":weight||700},parent);t.textContent=s;return t}
+function onTok(x,y){const l=lay();return [...l.red,...l.blue].some(t=>Math.hypot(t.x-x,t.y-y)<.05)}
+function arrowEl(parent,a,preview){
+  const pass=a.t==="pass",g=el("g",{opacity:preview?.75:1,"pointer-events":"none"},parent);
+  // les extrémités posées sur un joueur s'arrêtent au bord de la pastille
+  const dx=a.x2-a.x1,dy=a.y2-a.y1,len=Math.hypot(dx,dy)||1;
+  const c1=onTok(a.x1,a.y1)?1.4:0,c2=onTok(a.x2,a.y2)?1.6:.35;
+  if(c1+c2>len-.4)return g;
+  const x1=a.x1+dx/len*c1,y1=a.y1+dy/len*c1,x2=a.x2-dx/len*c2,y2=a.y2-dy/len*c2;
+  el("line",{x1,y1,x2,y2,stroke:"rgba(0,0,0,.45)","stroke-width":.42,"stroke-linecap":"round","stroke-dasharray":pass?".7 .45":"none"},g);
+  el("line",{x1,y1,x2,y2,stroke:pass?"#ffd34d":"#fff","stroke-width":.24,"stroke-linecap":"round","stroke-dasharray":pass?".7 .45":"none","marker-end":`url(#${pass?"hdY":"hdW"})`},g);
+  return g;
+}
 function drawTac(){
   if(!tacData)return;
   const svg=$("tacSvg");svg.innerHTML="";const l=lay();
+  const defs=el("defs",{},svg);
+  for(const [id,c] of [["hdW","#fff"],["hdY","#ffd34d"]]){const m=el("marker",{id,viewBox:"0 0 10 10",refX:"6",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":"1"},m)}
   // pelouse : un couloir vertical par joueur de la ligne
   const lanes=Math.ceil(l.n/Math.ceil(l.n/7)),lw=20/lanes;
   for(let i=0;i<lanes;i++)el("rect",{x:i*lw,y:0,width:lw+.02,height:36,fill:i%2?"#2e7d32":"#368c3d"},svg);
   el("rect",{x:0,y:0,width:20,height:3,fill:"#1f5f25"},svg);el("rect",{x:0,y:33,width:20,height:3,fill:"#1f5f25"},svg);
-  // lignes
-  const ln=(y,dash)=>el("line",{x1:0,y1:y,x2:20,y2:y,stroke:"#fff","stroke-width":dash?.08:.14,"stroke-dasharray":dash?".6 .4":"none",opacity:dash?.7:1},svg);
+  const ln=y=>el("line",{x1:0,y1:y,x2:20,y2:y,stroke:"#fff","stroke-width":.14},svg);
   el("rect",{x:.07,y:.07,width:19.86,height:35.86,fill:"none",stroke:"#fff","stroke-width":.14},svg);
   ln(3);ln(33);ln(18);
-  // poteaux
-  for(const y of [3,33]){el("line",{x1:8.6,y1:y,x2:11.4,y2:y,stroke:"#fff","stroke-width":.35},svg)}
+  for(const y of [3,33])el("line",{x1:8.6,y1:y,x2:11.4,y2:y,stroke:"#fff","stroke-width":.35},svg);
   txt(svg,10,1.5,"EN-BUT ADVERSE",.85,"rgba(255,255,255,.75)");txt(svg,10,34.5,"EN-BUT RC PIERREFEU",.85,"rgba(255,255,255,.75)");
   txt(svg,10,4.1,"Camp adverse",.75,"rgba(255,255,255,.5)",600);txt(svg,10,32.25,"Camp RC Pierrefeu",.75,"rgba(255,255,255,.5)",600);
   $("tacN").textContent=l.n;$("tacMinus").disabled=l.n<=1;$("tacPlus").disabled=l.n>=TAC_MAX;
-  // pastilles
+  $("tacUndo").disabled=$("tacArrows").disabled=!l.arrows.length;
+  // joueurs
   l.blue.forEach((t,i)=>{const g=el("g",{"data-tok":"b"+i,transform:`translate(${t.x} ${t.y})`},svg);
     el("circle",{r:1.15,fill:"#1d4ed8",stroke:"#fff","stroke-width":.15},g);txt(g,0,0,String(i+1),.95,"#fff",800)});
   const team=tGroups().g[tacTeam]||[];
@@ -953,29 +1015,57 @@ function drawTac(){
     if(p){const lab=txt(g,0,2.05,p.firstName,.8,"#fff",700);lab.setAttribute("stroke","#111");lab.setAttribute("stroke-width",".22");lab.setAttribute("paint-order","stroke");
       if(!team.some(x=>x.id===p.id)){const w=txt(g,0,2.95,absSet.has(p.id)?"absent":"autre équipe",.55,"#ffd34d",700);w.setAttribute("stroke","#111");w.setAttribute("stroke-width",".18");w.setAttribute("paint-order","stroke")}}
   });
+  // flèches au-dessus des joueurs
+  l.arrows.forEach(a=>arrowEl(svg,a));
+  // ballon par-dessus
+  const bg=el("g",{"data-tok":"ball",transform:`translate(${l.ball.x} ${l.ball.y})`},svg);
+  el("circle",{r:1.15,fill:"transparent"},bg);
+  const bb=el("g",{transform:"rotate(-35)"},bg);
+  el("ellipse",{rx:.85,ry:.55,fill:"#f4efe6",stroke:"#111","stroke-width":.12},bb);
+  el("line",{x1:-.45,y1:0,x2:.45,y2:0,stroke:"#c8102e","stroke-width":.1},bb);
+  for(const x of [-.2,0,.2])el("line",{x1:x,y1:-.12,x2:x,y2:.12,stroke:"#c8102e","stroke-width":.07},bb);
 }
 function svgPt(e){const svg=$("tacSvg"),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
-$("tacSvg").addEventListener("pointerdown",e=>{const g=e.target.closest("[data-tok]");if(!g)return;e.preventDefault();
-  try{$("tacSvg").setPointerCapture(e.pointerId)}catch{}drag={k:g.dataset.tok,g,sx:e.clientX,sy:e.clientY,moved:false}});
-$("tacSvg").addEventListener("pointermove",e=>{if(!drag)return;
+const clampX=x=>Math.round(Math.max(.4,Math.min(19.6,x))*10)/10,clampY=y=>Math.round(Math.max(.4,Math.min(35.6,y))*10)/10;
+function tokPos(k){const l=lay();return k==="ball"?l.ball:l[k[0]==="r"?"red":"blue"][+k.slice(1)]}
+$("tacSvg").addEventListener("pointerdown",e=>{
+  const g=e.target.closest("[data-tok]");e.preventDefault();
+  try{$("tacSvg").setPointerCapture(e.pointerId)}catch{}
+  if(tacMode!=="move"){
+    const p=g?tokPos(g.dataset.tok):svgPt(e);
+    drawing={a:{x1:clampX(p.x),y1:clampY(p.y),x2:clampX(p.x),y2:clampY(p.y),t:tacMode},el:null};return;
+  }
+  if(!g)return;
+  drag={k:g.dataset.tok,g,sx:e.clientX,sy:e.clientY,moved:false};
+});
+$("tacSvg").addEventListener("pointermove",e=>{
+  if(drawing){const p=svgPt(e);drawing.a.x2=clampX(p.x);drawing.a.y2=clampY(p.y);drawing.el?.remove();drawing.el=arrowEl($("tacSvg"),drawing.a,true);return}
+  if(!drag)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;drag.moved=true;
-  const p=svgPt(e),t=lay()[drag.k[0]==="r"?"red":"blue"][+drag.k.slice(1)];
+  const p=svgPt(e),t=tokPos(drag.k);
   t.x=Math.round(Math.max(1.2,Math.min(18.8,p.x))*10)/10;t.y=Math.round(Math.max(1.2,Math.min(34.8,p.y))*10)/10;
-  drag.g.setAttribute("transform",`translate(${t.x} ${t.y})`);});
-let tapK=null;
-const endDrag=e=>{if(!drag)return;const d=drag;drag=null;
+  drag.g.setAttribute("transform",`translate(${t.x} ${t.y})`);
+});
+const endDrag=e=>{
+  if(drawing){const d=drawing;drawing=null;d.el?.remove();
+    const l=lay(),near=[...l.red,...l.blue].map(t=>({t,d:Math.hypot(t.x-d.a.x2,t.y-d.a.y2)})).filter(o=>o.d<1.8&&!(Math.hypot(o.t.x-d.a.x1,o.t.y-d.a.y1)<.05)).sort((a,b)=>a.d-b.d)[0];
+    if(near){d.a.x2=near.t.x;d.a.y2=near.t.y}
+    if(e.type==="pointerup"&&Math.hypot(d.a.x2-d.a.x1,d.a.y2-d.a.y1)>=1.5){l.arrows.push(d.a);tacSave()}
+    drawTac();return}
+  if(!drag)return;const d=drag;drag=null;
   if(d.moved){tacSave();tapK=null;return}
-  tapK=e.type==="pointerup"?d.k:null;};
+  tapK=e.type==="pointerup"?d.k:null;
+};
 $("tacSvg").addEventListener("pointerup",endDrag);$("tacSvg").addEventListener("pointercancel",endDrag);
-$("tacSvg").addEventListener("click",()=>{const k=tapK;tapK=null;if(k&&k[0]==="r")openPick(+k.slice(1))});
+$("tacSvg").addEventListener("click",()=>{const k=tapK;tapK=null;if(tacMode==="move"&&k&&k[0]==="r")openPick(+k.slice(1))});
+document.querySelectorAll("#tac [data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
 function openPick(i){
-  pickIdx=i;const l=lay(),{cfg,g}=tGroups(),cur=l.red[i].kid;
+  pickIdx=i;const l=lay(),{g}=tGroups(),cur=l.red[i].kid;
   const placed=id=>l.red.findIndex((t,j)=>j!==i&&t.kid===id);
   const row=p=>{const v=avg(p.scores),k=placed(p.id);return`<button type="button" class="pick" data-pk="${esc(p.id)}" aria-current="${p.id===cur}"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><span>${esc(nm(p))}${k>=0?`<small>déjà sur la pastille ${k+1} : sera échangé</small>`:""}</span><b style="background:${col(v)}">${fr(v)}</b></button>`};
-  const team=g[tacTeam]||[],res=g.filter((_,j)=>j!==tacTeam).flat();
+  const team=g[tacTeam]||[];
   $("mpkT").textContent=`Pastille rouge ${i+1} · Équipe ${tacTeam+1}`;
-  $("pkList").innerHTML=(team.length?`<div class="pickh">Équipe ${tacTeam+1}</div>`+team.map(row).join(""):`<p class="mut">Aucun enfant dans cette équipe.</p>`)
-    +(res.length?`<div class="pickh">Autres équipes et réserve</div>`+res.map(row).join(""):"");
+  $("pkList").innerHTML=team.length?`<div class="pickh">Équipe ${tacTeam+1}</div>`+team.map(row).join(""):`<p class="mut">Aucun enfant dans cette équipe.</p>`;
   $("pkNone").hidden=!cur;open("mPick");
 }
 $("pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;
@@ -983,11 +1073,100 @@ $("pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");i
   if(j>=0)l.red[j].kid=l.red[pickIdx].kid;l.red[pickIdx].kid=id;tacSave();close("mPick");drawTac()});
 $("pkNone").onclick=()=>{lay().red[pickIdx].kid=null;tacSave();close("mPick");drawTac()};
 $("tacTeam").addEventListener("change",e=>{tacTeam=+e.target.value;tacSave();drawTac()});
-$("tacReset").onclick=()=>{const l=lay(),d=tacDefault(l.n);l.red.forEach((t,i)=>{t.x=d.red[i].x;t.y=d.red[i].y});l.blue=d.blue;tacSave();drawTac()};
+$("tacReset").onclick=()=>{const l=lay(),d=tacDefault(l.n);l.red.forEach((t,i)=>{t.x=d.red[i].x;t.y=d.red[i].y});l.blue=d.blue;l.ball={...BALL0};tacSave();drawTac()};
+$("tacClear").onclick=()=>{lay().red.forEach(t=>t.kid=null);tacSave();drawTac();toast("Pastilles vidées")};
+$("tacUndo").onclick=()=>{lay().arrows.pop();tacSave();drawTac()};
+$("tacArrows").onclick=()=>{lay().arrows=[];tacSave();drawTac();toast("Flèches effacées")};
 $("tacMinus").onclick=()=>setCount(lay().n-1);
 $("tacPlus").onclick=()=>setCount(lay().n+1);
-$("tacClear").onclick=()=>{lay().red.forEach(t=>t.kid=null);tacSave();drawTac();toast("Pastilles vidées")};
 $("tTac").onclick=()=>location.hash=`${cat}/tactique`;
+/* image du schéma : partage et impression */
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+function wrapText(ctx,text,maxW){const out=[];let line="";for(const w of text.split(" ")){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+async function tacCanvas(){
+  drawTac();
+  const l=lay(),name=l.name||"Tactique",team=`Équipe ${tacTeam+1} · ${cat}`;
+  const svg=$("tacSvg").cloneNode(true);
+  svg.setAttribute("xmlns",NS);svg.setAttribute("width","900");svg.setAttribute("height","1620");
+  svg.querySelectorAll("text").forEach(t=>{if(t.getAttribute("fill")==="#ffd34d")t.remove();else t.setAttribute("font-family","Arial, Helvetica, sans-serif")});
+  const field=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+  let logo=null;try{logo=await loadImg($("tacLogo")?.src||document.querySelector("header img").src)}catch{}
+  const kids=l.red.map(t=>t.kid&&players.find(p=>p.id===t.kid)).filter(Boolean).map(nm);
+  const W=1000,c=document.createElement("canvas"),ctx=c.getContext("2d");
+  ctx.font="500 30px Barlow, Arial, sans-serif";
+  const roster=wrapText(ctx,kids.length?"Joueurs : "+kids.join(", "):"Joueurs : à placer",900);
+  const runs=l.arrows.filter(a=>a.t==="run").length,passes=l.arrows.length-runs;
+  const H=170+20+1620+80+roster.length*42+70;
+  c.width=W;c.height=H;
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  // bandeau du club
+  ctx.fillStyle="#111";ctx.fillRect(0,0,W,170);
+  ctx.fillStyle="#c8102e";ctx.beginPath();ctx.moveTo(690,0);ctx.lineTo(760,0);ctx.lineTo(670,170);ctx.lineTo(600,170);ctx.fill();
+  ctx.fillStyle="#8e0b20";ctx.beginPath();ctx.moveTo(790,0);ctx.lineTo(815,0);ctx.lineTo(725,170);ctx.lineTo(700,170);ctx.fill();
+  ctx.fillStyle="#c8102e";ctx.fillRect(0,164,W,6);
+  let tx=40;if(logo){const h=110,w=logo.width*h/logo.height;ctx.drawImage(logo,30,28,w,h);tx=50+w}
+  ctx.fillStyle="#fff";ctx.font="800 58px 'Barlow Condensed', Arial, sans-serif";ctx.fillText(name,tx,88,W-tx-40);
+  ctx.fillStyle="#d9cfcf";ctx.font="600 30px Barlow, Arial, sans-serif";ctx.fillText(`RC Pierrefeu · ${team}`,tx,132,W-tx-40);
+  // terrain
+  ctx.drawImage(field,50,190,900,1620);
+  // légende
+  let y=190+1620+50;ctx.font="600 28px Barlow, Arial, sans-serif";ctx.fillStyle="#333";ctx.lineWidth=6;
+  ctx.strokeStyle="#222";ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(60,y-9);ctx.lineTo(120,y-9);ctx.stroke();ctx.fillText(`Course${runs?" ("+runs+")":""}`,132,y);
+  ctx.strokeStyle="#d4a000";ctx.setLineDash([14,9]);ctx.beginPath();ctx.moveTo(330,y-9);ctx.lineTo(390,y-9);ctx.stroke();ctx.setLineDash([]);ctx.fillText(`Passe${passes?" ("+passes+")":""}`,402,y);
+  ctx.fillStyle="#c8102e";ctx.beginPath();ctx.arc(620,y-9,14,0,7);ctx.fill();ctx.fillStyle="#333";ctx.fillText("RC Pierrefeu",644,y);
+  ctx.fillStyle="#1d4ed8";ctx.beginPath();ctx.arc(840,y-9,14,0,7);ctx.fill();ctx.fillStyle="#333";ctx.fillText("Adverse",864,y);
+  // joueurs
+  ctx.font="500 30px Barlow, Arial, sans-serif";ctx.fillStyle="#111";roster.forEach((r,i)=>ctx.fillText(r,50,y+58+i*42));
+  ctx.font="500 22px Barlow, Arial, sans-serif";ctx.fillStyle="#888";
+  ctx.fillText(`RC Pierrefeu · école de rugby · ${new Date().toLocaleDateString("fr-FR")}`,50,H-28);
+  return{c,name,team};
+}
+const fileName=n=>`tactique-${String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"rc-pierrefeu"}.png`;
+$("tacShare").onclick=async()=>{
+  try{
+    toast("Préparation de l'image…");
+    const{c,name,team}=await tacCanvas();
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const file=new File([blob],fileName(name),{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:`Tactique « ${name} »`,text:`Tactique « ${name} » · ${team} · RC Pierrefeu`});return}
+      catch(e){if(e?.name==="AbortError")return}
+    }
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    toast("Image téléchargée : envoie-la depuis ta galerie ou tes fichiers");
+  }catch{toast("Impossible de créer l'image")}
+};
+$("tacPrint").onclick=async()=>{
+  try{
+    const{c,name}=await tacCanvas();
+    const img=new Image();img.alt=`Tactique ${name}`;img.src=c.toDataURL("image/png");
+    await img.decode().catch(()=>{});
+    $("printArea").replaceChildren(img);
+    setTimeout(()=>window.print(),50);
+  }catch{toast("Impression impossible")}
+};
+addEventListener("afterprint",()=>$("printArea").replaceChildren());
+
+/* tactiques enregistrées (sur le téléphone de chaque coach) */
+function getSaves(){try{const a=JSON.parse(localStorage.getItem(savesKey())||"[]");return Array.isArray(a)?a.filter(x=>x&&x.name&&x.layout):[]}catch{return[]}}
+function putSaves(a){try{localStorage.setItem(savesKey(),JSON.stringify(a.slice(0,40)));return true}catch{toast("Mémoire du téléphone pleine");return false}}
+function paintSaves(sel){
+  const a=getSaves().sort((x,y)=>x.name.localeCompare(y.name));
+  $("tacSavedRow").hidden=!a.length;$("tacNoSave").hidden=!!a.length;
+  $("tacSaved").innerHTML=a.map(x=>`<option value="${esc(x.name)}" ${x.name===sel?"selected":""}>${esc(x.name)} · ${new Date(+x.at||0).toLocaleDateString("fr-FR")}</option>`).join("");
+}
+$("tacSave").onclick=()=>{$("tnName").value=$("tacSaved").value||"";open("mTacName")};
+$("fTacName").addEventListener("submit",e=>{e.preventDefault();
+  const name=$("tnName").value.trim().slice(0,40);if(!name)return;
+  lay().name=name;tacSave();
+  const a=getSaves(),i=a.findIndex(x=>x.name.toLowerCase()===name.toLowerCase()),item={name,at:Date.now(),layout:JSON.parse(JSON.stringify(lay()))};
+  if(i>=0)a[i]=item;else a.push(item);
+  if(putSaves(a)){close("mTacName");paintSaves(name);toast(i>=0?`« ${name} » mise à jour`:`« ${name} » enregistrée`)}
+});
+$("tacOpen").onclick=()=>{const name=$("tacSaved").value,x=getSaves().find(t=>t.name===name);if(!x)return;
+  tacData.layouts[tacTeam]=JSON.parse(JSON.stringify(x.layout));tacData.n=lay().n;tacSave();drawTac();toast(`« ${name} » ouverte pour l'Équipe ${tacTeam+1}`)};
+$("tacDel").onclick=()=>{const name=$("tacSaved").value;if(!name)return;
+  ask(`Supprimer « ${name} » ?`,"Cette tactique enregistrée sera effacée de ton téléphone.",()=>{putSaves(getSaves().filter(t=>t.name!==name));paintSaves();toast("Tactique supprimée")},"Supprimer")};
 
 /* ---------- gestion des accès ---------- */
 $("aCats").innerHTML=Object.keys(CATS).map(k=>`<label><input type="checkbox" value="${k}">${k}</label>`).join("");
@@ -1098,11 +1277,4 @@ $("bSeason").onclick=async()=>{
   let last=0;try{last=+localStorage.getItem("rcp_saison")||0}catch{}
   const recent=last&&Date.now()-last<1000*60*60*24*60?` ⚠️ Attention : un passage de saison a déjà été fait depuis ce téléphone le ${new Date(last).toLocaleDateString("fr-FR")}. Le refaire ajouterait encore un an à chaque enfant.`:"";
   ask("Passer à la saison suivante ?",`${up} enfant${up>1?"s":""} monte${up>1?"nt":""} dans la catégorie suivante, ${stay} reste${stay>1?"nt":""} dans leur catégorie avec un an de plus.${left.length?` ${left.length} enfant${left.length>1?"s":""} de M12 termine${left.length>1?"nt":""} l'école de rugby et reste${left.length>1?"nt":""} en M12 : supprime ${left.length>1?"leur fiche":"sa fiche"} à la main si besoin (${left.join(", ")}).`:""} Fais d'abord une sauvegarde : cette action ne s'annule pas.${recent}`,async()=>{
-    try{await commitOps(ops);try{localStorage.setItem("rcp_saison",String(Date.now()))}catch{};toast("Nouvelle saison en place")}catch{toast("Passage de saison interrompu : restaure ta sauvegarde")}
-  },"Confirmer");
-};
-
-let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2600)}
-</script>
-</body>
-</html>
+    try{await commitOps(ops);try{localStorage.setItem("rcp_saison",String(Date.now()))}catch{};toast("Nouvelle saison en place")}
