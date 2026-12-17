@@ -929,8 +929,9 @@ function txt(parent,x,y,s,size,fill,weight){const t=el("text",{x,y,"font-size":s
 function drawTac(){
   if(!tacData)return;
   const svg=$("tacSvg");svg.innerHTML="";const l=lay();
-  // pelouse en bandes
-  for(let i=0;i<12;i++)el("rect",{x:0,y:i*3,width:20,height:3,fill:i%2?"#2e7d32":"#33873a"},svg);
+  // pelouse : un couloir vertical par joueur de la ligne
+  const lanes=Math.ceil(l.n/Math.ceil(l.n/7)),lw=20/lanes;
+  for(let i=0;i<lanes;i++)el("rect",{x:i*lw,y:0,width:lw+.02,height:36,fill:i%2?"#2e7d32":"#368c3d"},svg);
   el("rect",{x:0,y:0,width:20,height:3,fill:"#1f5f25"},svg);el("rect",{x:0,y:33,width:20,height:3,fill:"#1f5f25"},svg);
   // lignes
   const ln=(y,dash)=>el("line",{x1:0,y1:y,x2:20,y2:y,stroke:"#fff","stroke-width":dash?.08:.14,"stroke-dasharray":dash?".6 .4":"none",opacity:dash?.7:1},svg);
