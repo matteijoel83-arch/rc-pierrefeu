@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation École de Rugby · RC Pierrefeu</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RC Pierrefeu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ef,#0d0b0b);--card:light-dark(#fff,#1a1616);--ink:light-dark(#151212,#f1eded);--mut:light-dark(#625a59,#ab9f9e);--line:light-dark(#e2dcdb,#342b2b);--pitch:#c8102e;--pitch2:#111;--r:16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e8213f;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--pitch2);border-color:var(--pitch2);color:#fff}
+.btn.gold{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.btn.bad{color:#b42318;border-color:light-dark(#f3c7c2,#5a2521)}
+.btn.link{border:0;background:none;text-decoration:underline;padding:0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:#111;color:#fff;background-image:linear-gradient(115deg,transparent 0 58%,#c8102e 58% 66%,transparent 66% 70%,#8e0b20 70% 73%,transparent 73%);border-bottom:6px solid #c8102e}
+header .wrap{padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header .brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+header img{height:76px;width:auto;display:block;flex:none}
+@media(max-width:420px){header img{height:54px}}
+header h1{font-size:clamp(32px,7vw,46px);font-weight:800}
+header p{margin:4px 0 0;color:#d9cfcf;font-size:15px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media(max-width:600px){.hr{align-items:flex-start}}
+#mode{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600}
+#mode i{width:9px;height:9px;border-radius:50%;background:#e8213f}
+.ub{display:flex;gap:6px;flex-wrap:wrap}
+.ub .btn,#menuBtn{min-height:38px;padding:0 12px;font-size:14px;background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.25);color:#fff}
+#menuBtn{display:none}
+#menuWho{margin:0 4px 4px;font-size:13px;color:#d9cfcf}
+@media(min-width:701px){#menuWho{display:none!important}}
+@media(max-width:700px){
+  header .wrap{padding-top:10px;padding-bottom:10px;flex-wrap:nowrap;gap:10px}
+  header .brand{min-width:0;gap:10px}
+  header img{height:42px}
+  header h1{font-size:clamp(20px,6vw,26px);line-height:1.05}
+  header p{font-size:13px;margin-top:2px}
+  .hr{position:relative;flex:none;align-items:flex-end}
+  .hr #mode{display:none}
+  #menuBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+  .ub{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:6px;min-width:230px;padding:10px;background:#111;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:40}
+  .ub .btn{min-height:44px;justify-content:flex-start;font-size:15px}
+  .hr.open .ub{display:flex}
+  #menuWho:not([hidden]){display:block}
+}
+@media(max-width:380px){header img{height:34px}header h1{font-size:21px}header p{font-size:12px}}
+
+/* accueil */
+#vHome h2,#vCats h2,#vLogin h2,#vMsg h2,#vAccess h2{font-size:32px;margin-bottom:6px}
+.hero{border-left:8px solid var(--pitch)}
+.hero p{margin:0 0 14px;font-size:17px}
+.hero #goCats{min-height:52px;font-size:17px;padding:0 22px}
+.feats{margin-top:16px}
+.feats h2{font-size:24px!important;margin-bottom:10px!important}
+.feats ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feats li{display:flex;gap:12px;align-items:flex-start}
+.feats li>span{font-size:26px;line-height:1.1;flex:none}
+.feats li b{display:block;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(min-width:820px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{display:block;text-align:left;border:1px solid var(--line);border-left:8px solid var(--pitch);border-radius:var(--r);background:var(--card);padding:18px 16px;min-height:130px}
+.cat b{display:block;font:800 clamp(44px,10vw,60px)/1 "Barlow Condensed",sans-serif}
+.cat span{font-weight:700}
+.cat small{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.cat[aria-disabled=true]{opacity:.5;border-left-color:var(--mut)}
+
+/* connexion */
+.narrow{max-width:440px;margin:0 auto}
+.fld{margin-bottom:12px}.fld label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+textarea,select,.in{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.pw{position:relative}
+.pw .in{padding-right:104px}
+.pw button{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+.msg{margin:10px 0 0;font-weight:600;min-height:22px}
+.msg.err{color:#d92d20}.msg.ok{color:#16a34a}
+.stack2{display:grid;gap:8px;margin-top:6px}
+
+#kids{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#kids .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+#kids .sp{flex:1}
+#back,#bQuick,#bTeams{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.tab{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer}
+.tab .ic{font-size:18px;line-height:1}
+.tab[aria-current=page]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.tab:disabled{opacity:.4}
+#list .sort{margin:0 0 6px}
+.sort{display:flex;gap:6px;align-items:center}
+.sort span{font-weight:700;font-size:14px;color:var(--mut)}
+.sort .btn{min-height:40px;padding:0 12px;font-size:15px}
+.sort .btn[aria-pressed=true]{background:light-dark(#111,#fff);border-color:light-dark(#111,#fff);color:light-dark(#fff,#111)}
+#list .thead{margin-bottom:4px}
+#list h2{font-size:26px}
+.krow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;min-height:68px}
+.krow:hover{background:light-dark(#f7f2f2,#231c1c)}
+.krow .av{width:44px;height:44px;font-size:16px}
+.krow strong{display:block;font-size:17px;line-height:1.2}
+.krow small{display:block;color:var(--mut);font-size:14px}
+.krow .tb{display:block;height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.krow .tb i{display:block;height:100%;border-radius:999px}
+.krow .sc{font:800 28px/1 "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:10px;color:#fff;min-width:66px;text-align:center}
+.krow .rk{font:800 18px/1 "Barlow Condensed",sans-serif;color:var(--mut);width:1.4em;text-align:center}
+.krow.rank{grid-template-columns:auto auto minmax(0,1fr) auto}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:none}
+.chip small{font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;font-size:12px}
+#add{flex:none}
+
+main{padding:16px 0 48px}
+#empty{text-align:center;padding:48px 16px}
+#empty h2{font-size:32px;margin-bottom:8px}
+#sheet{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){
+  #sheet{display:flex;flex-direction:column;gap:16px}
+  #sheet>aside{display:contents}
+  #sheet>aside>section:not(#hist){order:1}
+  #sheet>.crit{order:2}
+  #sheet #hist{order:3;margin-top:0!important}
+}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.who .av{width:52px;height:52px;font-size:19px}
+.who h2{font-size:30px}
+.glob{border-radius:14px;padding:16px;color:#fff;text-align:center}
+.glob b{display:block;font:800 46px/1.05 "Barlow Condensed",sans-serif}
+.glob span{font-weight:700;font-size:17px}
+.gauge{position:relative;height:16px;border-radius:999px;margin:14px 0 4px;background:var(--lvgrad)}
+.gauge i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #12201a;transform:translate(-50%,-50%);transition:left .2s}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.sw div{border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid var(--line)}
+.sw h3{font-size:17px;margin-bottom:4px}
+.acts{display:grid;gap:8px;margin-top:14px}
+.acts .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#hist h2,#team h2,.crit h2{font-size:24px;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:90px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.bars i{flex:1;border-radius:5px 5px 0 0;min-height:4px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.hrow:first-of-type{border-top:0}
+.hrow b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.up{color:#16a34a;font-weight:700}.down{color:#d92d20;font-weight:700}
+.crit{display:grid;gap:12px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cc{border:1px solid var(--line);border-left:6px solid var(--c,#888);border-radius:14px;padding:12px 14px;background:var(--card)}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ct h3{font-size:21px}
+.ct b{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--c)}
+.ct b small{font-size:16px;color:var(--mut)}
+.cd{font-size:14px;margin:2px 0 6px}
+.cf{font-size:14px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:999px;background:var(--lvgrad)}
+input[type=range]::-moz-range-track{height:16px;border-radius:999px;background:var(--lvgrad)}
+:root{--lvgrad:linear-gradient(90deg,#d92d20 0 14.29%,#e8590c 14.29% 28.57%,#f08c00 28.57% 42.86%,#f5b700 42.86% 57.14%,#f2d600 57.14% 71.43%,#9bc31a 71.43% 85.71%,#2f9e44 85.71%)}
+.lvf{display:inline-flex;flex:none;line-height:0;vertical-align:middle}.lvf svg{display:block}
+.ct{align-items:center}.ct h3{flex:1;min-width:0}
+.glob{background:var(--card)!important;border:1px solid var(--line);color:var(--ink)!important;display:flex;align-items:center;justify-content:center;gap:14px}
+.glob b{display:block;line-height:0}.glob span{font:800 24px/1.1 "Barlow Condensed",sans-serif;text-align:left}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid #12201a;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #12201a}
+input[type=range]:disabled{opacity:.85;cursor:default;pointer-events:none}
+@media(max-width:700px){.cc input[type=range],.qrow input[type=range]{width:calc(100% - 56px)}.cc .ticks{margin-right:56px}}
+.qrow{border-top:1px solid var(--line);padding:10px 2px 4px}
+.qrow:first-child{border-top:0}
+.qtop{display:flex;align-items:center;gap:10px}
+.qtop .av{width:34px;height:34px;font-size:13px}
+.qtop strong{flex:1;min-width:0}
+.qtop b{font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--c)}
+.qrow.abs{opacity:.45}
+#bk{background:light-dark(#fff4d6,#2a2210);border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+#bk .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.hdel{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.nt{color:#16a34a;font-size:13px;font-weight:700;white-space:nowrap}
+.krow small .mv2{color:#b45309;font-weight:700}
+#offline{background:#7a0a1c;color:#fff;font-weight:700;font-size:14px;text-align:center;padding:8px 16px}
+.req{border:1px solid var(--line);border-left:6px solid var(--pitch);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.req p{margin:4px 0}
+.req .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.legal{margin-top:16px;font-size:14px}
+.legal h2{font-size:22px!important;margin-bottom:8px!important}
+.legal p{margin:0 0 8px;max-width:75ch}
+.about{margin-top:20px;border-left:8px solid var(--pitch)}
+.about h2{font-size:28px!important;margin-bottom:10px!important}
+.about p{margin:0 0 10px;max-width:70ch}.about p:last-child{margin:0}
+.kids-f h4{margin:10px 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.kids-f .cks label{min-height:40px}
+.tset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(min-width:820px){.tset{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.team{border:1px solid var(--line);border-top:6px solid var(--pitch);border-radius:14px;padding:12px}
+.team.res{border-top-color:var(--mut)}
+.team h3{font-size:22px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.team h3 small{font:600 14px Barlow,sans-serif;color:var(--mut)}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:10px;background:none;text-align:left}
+.tk .av{width:30px;height:30px;font-size:12px}
+.tk{grid-template-columns:auto minmax(0,1fr) auto auto}
+.tk .ab{min-height:42px;padding:0 12px;font-size:14px;border-radius:10px}
+.tk .nmv{border:0;background:none;text-align:left;padding:6px 0;min-height:40px;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.tk .mv{display:block;font-size:12px;color:var(--pitch);font-weight:700;text-decoration:none}
+.tk{grid-template-columns:auto minmax(0,1fr) auto auto}
+.team.abs{border-top-color:#555}
+.team.abs .tk span:nth-child(2){text-decoration:line-through;color:var(--mut)}
+.tk b{font:800 18px "Barlow Condensed",sans-serif;padding:2px 8px;border-radius:8px;color:#fff}
+.tacbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tacbar label{font-weight:700}
+.aibar .btn{min-height:48px;font-size:16px;padding:0 16px}
+.aibar .btn:disabled{opacity:.45}
+#aiMic.rec{background:#c8102e;border-color:#c8102e;color:#fff;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.55)}50%{box-shadow:0 0 0 9px rgba(200,16,46,0)}}
+@media (prefers-reduced-motion:reduce){#aiMic.rec{animation:none}}
+.tacbar select{width:auto;min-width:130px}
+.tacbar .btn{min-height:40px;padding:0 12px;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 6px}
+.segrow{display:flex;gap:8px;align-items:center;margin:4px 0 6px}
+.segrow .seg{flex:1;margin:0;min-width:0}
+#tacBack{font-size:22px;font-weight:800}
+#tacBack:disabled{opacity:.35}
+.focus{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:light-dark(#fff8e1,#241f12)}
+.focus h3{margin:0 0 8px;font-size:18px}
+.fchips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.focus p{margin:8px 0 0;font-size:14px}
+.focus p .lvf{vertical-align:middle;margin:0 3px}
+.livg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.liv{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;font-size:15px}
+.liv[aria-pressed=true]{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.liv:disabled{opacity:1}
+.crows{gap:8px}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);color:inherit;min-height:60px;cursor:pointer}
+.crow:disabled{cursor:default;opacity:1}
+.crow span:not(.lvf):not(.go){flex:1;min-width:0}
+.crow b{display:block;font-size:16px}
+.crow small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:2px}
+.crow .go{font-size:24px;color:var(--mut);flex:none}
+.kidpick{display:flex;gap:8px;align-items:center;margin:4px 0 10px}
+.kidpick select{flex:1;min-width:0;min-height:48px;font-size:17px;font-weight:700}
+.kidpick .iconbtn{min-width:48px;min-height:48px;font-size:26px;font-weight:800}
+.qkglob{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:0 0 8px}
+.qcount{margin:14px 0 0;font-weight:700;font-size:15px}
+.qfb{font-size:13px;font-weight:600;margin:2px 0 4px;color:var(--mut)}
+.qrow.flash{animation:flash 2s ease}
+@keyframes flash{0%,40%{background:light-dark(#fff3c4,#3a3010)}100%{background:transparent}}
+.models{display:grid;gap:8px}
+.starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.start{min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;font-size:14px;text-align:center;cursor:pointer}
+.start .ic{font-size:22px;line-height:1}
+.start b{font-weight:700;line-height:1.15}
+#openAI{border-color:#c8102e;box-shadow:inset 0 0 0 1px #c8102e}
+.teamrow{align-items:center;gap:8px}
+.teamrow select{width:auto;min-width:0;max-width:160px}
+#tacTitle,#tac .field,#tacSvg{scroll-margin-top:84px}
+.tactitle{border-left:4px solid #c8102e;background:light-dark(#fff8e1,#241f12);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:14px}
+.tactitle b{font-size:16px}
+
+#mAI textarea{width:100%;margin-top:6px}
+.model{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:15px}
+.model b{display:block;font-size:17px}
+.model span{color:var(--mut);font-size:14px}
+.seg button{flex:1;min-height:44px;border:0;background:var(--card);font-weight:700;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
+#sideSeg button[data-side=def][aria-pressed=true]{background:#1d4ed8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut);margin:8px 0}
+.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid #fff;box-shadow:0 0 0 1px #555}
+.legend i.lp{border-top:3px dashed #ffd34d;box-shadow:none}
+.saves{margin-top:10px}
+.saves h3{font-size:22px;margin-bottom:8px}
+.saves select{flex:1;min-width:0}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;text-align:center}
+  #printArea img{max-width:100%;max-height:96vh;object-fit:contain}
+  @page{margin:8mm}
+}
+.anim{border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:12px}
+.steprow{display:flex;align-items:center;gap:6px}
+.steprow .steps{flex:1;min-width:0}
+.iconbtn{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.fold{margin-top:10px}
+.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:15px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▾";font-size:13px;transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(180deg)}
+.fold>.foldin{padding-top:10px}
+.fold.link>summary{border:0;padding:0;min-height:44px;color:var(--mut);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#arrowTools{margin:0 0 6px}
+.anihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.anihead h3{font-size:22px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:800 18px "Barlow Condensed",sans-serif}
+.steps button[aria-pressed=true]{border-color:var(--pitch);background:var(--pitch);color:#fff}
+.steps .add{font:700 15px Barlow,sans-serif;padding:0 12px}
+#aniPlay[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch)}
+#aniAuto[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#autoHint{font-size:14px;margin:6px 0 0}
+#clipCanvas{position:fixed;left:-10000px;top:0;pointer-events:none}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.stepper .btn{min-width:44px;font-size:20px;padding:0}
+.stepper b{min-width:1.6em;text-align:center;font:800 22px "Barlow Condensed",sans-serif}
+.field{display:flex;justify-content:center;margin-top:6px}
+.field .fieldwrap{position:relative;width:100%;max-width:520px}
+.fieldbtn{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.35);font-size:22px;font-weight:800}
+.fieldbtn:disabled{opacity:.35}
+.advh{margin:12px 0 6px;font-weight:800;font-size:15px}
+.advh:first-child{margin-top:0}
+#tacSvg{display:block;width:100%;max-width:520px;max-height:78vh;aspect-ratio:20/36;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#tacSvg [data-tok]{cursor:grab}
+#tacSvg text{pointer-events:none;font-family:Barlow,system-ui,sans-serif}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;margin-bottom:6px}
+.pick .av{width:32px;height:32px;font-size:12px}
+.pick b{font:800 18px "Barlow Condensed",sans-serif;padding:2px 8px;border-radius:8px;color:#fff}
+.pick small{display:block;color:var(--mut);font-size:13px}
+.pick[aria-current=true]{border-color:var(--pitch);border-width:2px}
+.pickh{margin:12px 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chead h2{margin:0!important}
+#bLock[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.lockhint{font-size:14px;margin:-4px 0 12px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 4px;margin-top:-6px;margin-bottom:4px}
+#cState{font-size:13px;margin-top:6px;min-height:18px}
+#team{margin-top:16px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+
+/* accès */
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:#111;margin-right:4px}
+.tag.c{background:var(--pitch)}.tag.a{background:#7a0a1c}
+.cks{display:flex;gap:8px;flex-wrap:wrap}
+.cks label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-weight:700}
+.cks input{width:20px;height:20px;accent-color:#c8102e}
+
+.mb{position:fixed;inset:0;background:rgba(5,5,5,.6);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.mb.open{display:flex}
+@media(min-width:600px){.mb{align-items:center}}
+.md{width:100%;max-width:440px;background:var(--card);border-radius:20px;padding:20px;max-height:92vh;overflow-y:auto}
+.md h2{font-size:28px;margin-bottom:12px}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.colors button[aria-pressed=true]{border-color:var(--ink)}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);background:#111;border-bottom:3px solid #c8102e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="offline" hidden>Hors connexion : les notes sont gardées sur le téléphone et seront envoyées au retour du réseau.</div>
+<div id="bk" hidden><div class="wrap"><span id="bkTxt"></span><button class="btn" type="button" id="bkGo">Sauvegarder maintenant</button></div></div>
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="1797458196552.png" alt="Logo du RC Pierrefeu" width="403" height="176"><div><h1 id="hTitle">École de rugby</h1><p id="hSub">RC Pierrefeu · évaluation des enfants</p></div></a>
+  <div class="hr" id="hr">
+    <span id="mode" hidden><i></i><span id="modeTxt"></span></span>
+    <button class="btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="ub">☰ Menu</button>
+    <div class="ub" id="ub">
+      <p id="menuWho" hidden></p>
+      <button class="btn" type="button" id="bHome">🏠 Accueil</button>
+      <button class="btn" type="button" id="bCats">🏉 Catégories</button>
+      <button class="btn" type="button" id="bAccess" hidden>🔑 Accès</button>
+      <button class="btn" type="button" id="bShare">🔗 Partager le lien</button>
+      <button class="btn" type="button" id="bOut">🚪 Déconnexion</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- ACCUEIL : présentation -->
+<main id="vHome" hidden><div class="wrap">
+  <section class="card hero">
+    <h2>Bienvenue à l'école de rugby</h2>
+    <p>L'outil des éducateurs du RC Pierrefeu pour suivre les enfants, faire les équipes et préparer les exercices.</p>
+    <button class="btn gold" type="button" id="goCats">🏉 Choisir ma catégorie</button>
+    <p class="mut" style="margin:12px 0 0;font-size:14px">Ensuite, utilise le menu en haut de l'écran (☰ Menu sur téléphone) pour changer de page, partager le lien du site ou te déconnecter.</p>
+  </section>
+  <section class="card about">
+    <h2>À quoi sert cette application ?</h2>
+    <p>Elle aide les éducateurs du RC Pierrefeu à suivre la progression de chaque enfant de l'école de rugby, séance après séance.</p>
+    <p>Chaque critère est évalué avec un <strong>smiley de couleur, du rouge (pas encore) au vert (très bien)</strong>. Ce n'est pas un classement : c'est un repère pour voir ce que l'enfant réussit déjà et ce qu'on va travailler avec lui.</p>
+  </section>
+  <section class="card feats">
+    <h2>Dans chaque catégorie</h2>
+    <ul>
+      <li><span aria-hidden="true">👦</span><div><b>Enfants</b>La fiche de chaque enfant : son niveau, ses points forts, sa progression et le livret du jeune joueur.</div></li>
+      <li><span aria-hidden="true">✏️</span><div><b>Noter</b>Tout le groupe, critère par critère, avec les smileys du rouge au vert.</div></li>
+      <li><span aria-hidden="true">👥</span><div><b>Équipes</b>Des équipes équilibrées faites automatiquement selon les notes, à ajuster à la main.</div></li>
+      <li><span aria-hidden="true">🏉</span><div><b>Tactique</b>Des exercices animés à partir de modèles ou de l'IA, et des clips vidéo à montrer aux enfants.</div></li>
+    </ul>
+  </section>
+  <section class="card legal" id="legal">
+    <h2>🔒 Données personnelles</h2>
+    <p>Ce site contient le prénom, le nom, l'âge et les évaluations sportives des enfants de l'école de rugby. Ces informations servent uniquement au suivi des enfants par les éducateurs du RC Pierrefeu.</p>
+    <p>Elles sont visibles seulement par les éducateurs du club. Elles ne sont ni publiées, ni transmises à d'autres personnes.</p>
+    <p>Elles sont conservées pendant le parcours de l'enfant à l'école de rugby, puis supprimées. Les parents peuvent à tout moment demander à consulter, corriger ou supprimer la fiche de leur enfant auprès des éducateurs ou du bureau du club.</p>
+    <p>À la déconnexion, toutes les données gardées sur le téléphone sont effacées.</p>
+    <p class="mut">Les données sont hébergées par Google (service Firebase). La création de tactiques avec l'IA (texte ou dictée) passe aussi par Google : aucun prénom d'enfant n'y est envoyé.</p>
+  </section>
+</div></main>
+
+<!-- CATÉGORIES -->
+<main id="vCats" hidden><div class="wrap">
+  <h2>Choisis ta catégorie</h2>
+  <p class="mut" style="margin:0">Application réservée aux éducateurs du club.</p>
+  <div class="cats" id="cats"></div>
+</div></main>
+
+<!-- CONNEXION -->
+<main id="vLogin" hidden><div class="wrap"><div class="card narrow">
+  <h2 id="lTitle">Connexion</h2>
+  <p class="mut" style="margin-top:0" id="lSub">Connecte-toi pour voir les évaluations.</p>
+  <form id="fLogin">
+    <div class="fld"><label for="lEmail">Adresse email</label><input class="in" id="lEmail" type="email" autocomplete="email" required></div>
+    <div class="fld"><label for="lPass">Mot de passe</label><div class="pw"><input class="in" id="lPass" type="password" autocomplete="current-password" minlength="6" required><button type="button" id="lEye" aria-controls="lPass" aria-pressed="false">Afficher</button></div></div>
+    <div class="stack2">
+      <button class="btn pri" type="submit" id="lGo">Se connecter</button>
+      <button class="btn" type="button" id="lNew">Première fois ? Créer mon compte</button>
+      <button class="btn link" type="button" id="lReset">Mot de passe oublié</button>
+    </div>
+  </form>
+  <p class="msg" id="lMsg" role="status"></p>
+</div></div></main>
+
+<!-- MESSAGES (vérification, non autorisé, config) -->
+<main id="vMsg" hidden><div class="wrap"><div class="card narrow">
+  <h2 id="mTitle"></h2>
+  <p id="mText" class="mut" style="margin-top:0"></p>
+  <form id="fReq" hidden>
+    <div class="fld"><label for="rCat">Catégorie que j'encadre</label><select id="rCat"></select></div>
+    <div class="fld"><label for="rMsg">Mon nom et un message (facultatif)</label><input class="in" id="rMsg" maxlength="500" autocomplete="off"></div>
+    <button class="btn gold" type="submit" style="width:100%">Envoyer ma demande d'accès</button>
+  </form>
+  <div class="stack2" id="mBtns" style="margin-top:8px"></div>
+  <p class="msg" id="mMsg" role="status"></p>
+</div></div></main>
+
+<!-- ÉVALUATION -->
+<div id="vApp" hidden>
+<nav id="kids" aria-label="Sections de la catégorie"><div class="wrap">
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab" data-go=""><span class="ic" aria-hidden="true">👦</span>Enfants</button>
+    <button type="button" class="tab" data-go="noter"><span class="ic" aria-hidden="true">✏️</span>Noter</button>
+    <button type="button" class="tab" data-go="equipes"><span class="ic" aria-hidden="true">👥</span>Équipes</button>
+    <button type="button" class="tab" data-go="tactique"><span class="ic" aria-hidden="true">🏉</span>Tactique</button>
+  </div>
+  <button id="back" class="btn" type="button" hidden>← Liste des enfants</button>
+  <button id="bQuick" class="btn" type="button" hidden>Noter le groupe</button>
+  <button id="bTeams" class="btn" type="button" hidden>Composer les équipes</button>
+</div></nav>
+<main><div class="wrap">
+  <section id="list" class="card" hidden>
+    <div class="thead"><h2 id="listT">Les enfants</h2><button id="add" class="btn gold" type="button" hidden>+ Enfant</button></div>
+    <p class="mut" id="tAvg" style="margin:0 0 10px"></p>
+    <div id="sortBox" class="sort" hidden><span>Trier</span><button type="button" class="btn" data-sort="name" aria-pressed="true">A → Z</button><button type="button" class="btn" data-sort="score" aria-pressed="false">Par note</button></div>
+    <div class="focus" id="focus" hidden></div>
+    <div id="tList"></div>
+  </section>
+  <section id="quick" class="card" hidden>
+    <h2 style="font-size:28px;margin-bottom:8px">Noter</h2>
+    <div class="seg" id="qMode" role="group" aria-label="Noter tout le groupe ou un seul enfant"><button type="button" data-qm="group" aria-pressed="true">👥 Tout le groupe</button><button type="button" data-qm="kid" aria-pressed="false">👦 Un enfant</button></div>
+    <div id="qGroup">
+    <p class="mut" style="margin-top:4px">Choisis un critère, puis note chaque enfant à la suite. Les enfants marqués absents aujourd'hui sont grisés.</p>
+    <div class="fld"><label for="qCrit">Critère</label><select id="qCrit"></select></div>
+    <p class="mut" id="qDesc" style="margin:-4px 0 10px;font-size:14px"></p>
+    <div class="chead"><span class="mut" id="qHint"></span><button class="btn" type="button" id="qLock" aria-pressed="false">🔒 Modifier les notes</button></div>
+    <div id="qList"></div>
+    <p class="qcount" id="qCount" aria-live="polite"></p>
+    <div class="tacts" style="margin-top:8px"><button class="btn pri" type="button" id="qArch">Archiver la séance pour tout le groupe</button></div>
+    </div>
+    <div id="qKid" hidden>
+      <p class="mut" style="margin-top:4px">Note les 8 critères d'un enfant. Les flèches passent à l'enfant suivant.</p>
+      <div class="kidpick"><button class="iconbtn" type="button" id="qkPrev" aria-label="Enfant précédent">‹</button><select id="qkSel" aria-label="Enfant à noter"></select><button class="iconbtn" type="button" id="qkNext" aria-label="Enfant suivant">›</button></div>
+      <div class="qkglob" id="qkGlob"></div>
+      <div class="chead"><span class="mut" id="qkHint"></span><button class="btn" type="button" id="qkLock" aria-pressed="false">🔒 Modifier les notes</button></div>
+      <div class="cgrid" id="qkCrits"></div>
+      <div class="tacts" style="margin-top:14px"><button class="btn pri" type="button" id="bSave">Archiver la séance</button><button class="btn" type="button" id="bReset">Tout au niveau neutre</button></div>
+      <section class="card" id="hist" style="margin-top:16px;padding:0;border:0;background:none;box-shadow:none">
+        <h2>Progression</h2>
+        <div id="hBars" class="bars" hidden></div>
+        <div id="hList"></div>
+      </section>
+    </div>
+    <p class="mut" id="qState" style="font-size:13px;margin:0"></p>
+  </section>
+  <section id="tac" class="card" hidden>
+    <h2 style="font-size:28px;margin-bottom:8px">Tactique</h2>
+    <div class="starts">
+      <button type="button" class="start" id="tacNew"><span class="ic" aria-hidden="true">➕</span><b>Nouvelle</b></button>
+      <button type="button" class="start" id="openAI"><span class="ic" aria-hidden="true">✨</span><b>Avec l'IA</b></button>
+      <button type="button" class="start" id="openModels"><span class="ic" aria-hidden="true">📋</span><b>Modèles</b></button>
+      <button type="button" class="start" id="openSaves"><span class="ic" aria-hidden="true">📁</span><b id="savesSum">Mes tactiques</b></button>
+    </div>
+    <div class="seg" id="sideSeg" role="group" aria-label="Travailler l'attaque ou la défense"><button type="button" data-side="att" aria-pressed="true">⚔️ Attaque</button><button type="button" data-side="def" aria-pressed="false">🛡️ Défense</button></div>
+    <div class="tacbar teamrow">
+      <label for="tacTeam">Équipe</label><select id="tacTeam"></select>
+      <span class="stepper"><span>Joueurs</span><button class="btn" type="button" id="tacMinus" aria-label="Un joueur de moins">−</button><b id="tacN" aria-live="polite">5</b><button class="btn" type="button" id="tacPlus" aria-label="Un joueur de plus">+</button></span>
+    </div>
+    <p class="mut" id="tacHint" style="margin:0 0 6px;font-size:14px"></p>
+    <div class="tactitle" id="tacTitle" hidden></div>
+    <div class="field"><div class="fieldwrap"><svg id="tacSvg" viewBox="0 0 20 36" role="img" aria-label="Terrain de rugby avec les joueurs, le ballon et les flèches"></svg><button class="iconbtn fieldbtn" type="button" id="tacBack" aria-label="Annuler le dernier geste" title="Annuler le dernier geste" disabled>↶</button></div></div>
+    <div class="legend"><span><i></i>Course</span><span><i class="lp"></i>Passe</span><span>🏉 Ballon</span></div>
+
+    <div class="anim">
+      <div class="anihead"><h3>Animation</h3><span class="mut" id="stepInfo" style="font-size:14px"></span></div>
+      <div class="steprow">
+        <div class="steps" id="steps" role="group" aria-label="Étapes de l'action"></div>
+        <button class="iconbtn" type="button" id="aniDel" aria-label="Supprimer l'étape affichée" title="Supprimer l'étape">🗑</button>
+      </div>
+      <p class="mut" id="aniGuide" style="margin:6px 0 0;font-size:14px">Pour animer : touche « + Étape », déplace les joueurs et le ballon, recommence pour chaque temps de jeu, puis ▶ Lire.</p>
+      <div class="tacbar" style="margin:6px 0 0">
+        <button class="btn pri" type="button" id="aniPlay" aria-pressed="false">▶ Lire</button>
+        <button class="btn gold" type="button" id="aniClip">🎬 Créer le clip</button>
+      </div>
+      <details class="fold link">
+        <summary>Comment ça marche ?</summary>
+        <div class="foldin" style="font-size:14px">
+          <p class="mut" style="margin:0 0 8px">L'étape 1 est la position de départ. Touche « + Étape », puis déplace les joueurs et le ballon pour le temps suivant. À la lecture, ils glissent d'une étape à l'autre en laissant une traînée.</p>
+          <p style="margin:0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:light-dark(#fff8e1,#241f12)">💡 <strong>Astuce :</strong> pas besoin de dessiner les flèches pour le clip. Il suffit de déplacer le ballon d'une étape à l'autre pour que la <strong>passe</strong> apparaisse automatiquement en pointillés jaunes. De même, déplacer un joueur trace tout seul sa <strong>course</strong>, en blanc pour Pierrefeu et en bleu pour l'adversaire. Quand le porteur court avec le ballon, seul son trait de course apparaît : les pointillés jaunes ne s'affichent que si le ballon change de mains.</p>
+          <p class="mut" style="margin:8px 0 0">🧲 <strong>Ballon aimanté :</strong> lâche le ballon près d'un joueur, il se colle à lui. Quand tu déplaces le porteur, le ballon suit. Pour une passe, glisse le ballon jusqu'au receveur. Comme au rugby, la passe doit partir vers l'arrière ou à plat : l'application te prévient en cas de passe en avant.</p>
+          <p class="mut" style="margin:8px 0 0">⚔️ <strong>Attaque</strong> : tes joueurs (rouges) ont le ballon et montent vers l'en-but adverse. 🛡️ <strong>Défense</strong> : les bleus ont le ballon et attaquent vers ton en-but, tes joueurs défendent. Chaque mode garde son propre schéma.</p>
+          <p class="mut" style="margin:8px 0 0">🤖 <strong>Défense automatique :</strong> tu ne bouges que l'équipe qui attaque et le ballon, l'équipe qui défend réagit seule à chaque étape (les bleus en mode Attaque, tes joueurs en mode Défense). Ils restent en ligne, montent sur leur vis-à-vis, et celui qui fait face au porteur du ballon va le plaquer. Après une passe, c'est le défenseur du receveur qui y va. Si tu déplaces un défenseur à la main, il garde cette place pour l'étape. Désactive puis réactive le bouton pour tout recalculer.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="tacbar" style="margin-top:12px">
+      <button class="btn gold" type="button" id="tacSave">💾 Enregistrer</button>
+      <button class="btn pri" type="button" id="tacShare">Partager l'image</button>
+    </div>
+    <details class="fold" id="advFold">
+      <summary>🛠️ Outils avancés</summary>
+      <div class="foldin">
+        <p class="advh">Dessiner des flèches <span class="mut">(pour une image fixe)</span></p>
+        <div class="seg" role="group" aria-label="Que fait le doigt sur le terrain"><button type="button" data-mode="move" aria-pressed="true">Déplacer</button><button type="button" data-mode="run" aria-pressed="false">➜ Course</button><button type="button" data-mode="pass" aria-pressed="false">⇢ Passe</button></div>
+        <div class="tacbar" id="arrowTools" hidden>
+      <button class="btn" type="button" id="tacArrows">Effacer les flèches</button>
+        </div>
+        <p class="advh">Défense automatique</p>
+      <div class="tacbar" style="margin:0">
+        <button class="btn" type="button" id="aniAuto" aria-pressed="false">Défense automatique</button>
+      </div>
+      <p class="mut" id="autoHint" hidden></p>
+        <p class="advh">Terrain</p>
+        <div class="tacbar">
+          <button class="btn" type="button" id="tacReset">Replacer les joueurs</button>
+          <button class="btn" type="button" id="tacClear">Vider les noms</button>
+          <button class="btn" type="button" id="tacPrint">Imprimer</button>
+        </div>
+      </div>
+    </details>
+
+  </section>
+  <section id="teams" class="card" hidden>
+    <h2 style="font-size:28px;margin-bottom:6px">Composer les équipes</h2>
+    <p class="mut" style="margin:0">Les équipes se font toutes seules selon les notes. Touche un nom pour le changer d'équipe.</p>
+    <details class="fold link" style="margin:0 0 6px">
+      <summary>Comment ça marche ?</summary>
+      <div class="foldin mut" style="font-size:14px">Les mieux notés vont en équipe 1, les suivants en équipe 2… Les enfants en trop vont en réserve. « Absent » sort l'enfant des équipes et les autres remontent, toujours selon les notes. Les absences du jour sont partagées entre tous les coachs. Un enfant changé d'équipe à la main y reste jusqu'à ce que tu touches « Recalculer automatiquement ».</div>
+    </details>
+    <div class="tset">
+      <div class="fld"><label for="tN">Nombre d'équipes</label><input class="in" id="tN" type="number" min="1" max="8" inputmode="numeric"></div>
+      <div class="fld"><label for="tS">Enfants par équipe</label><input class="in" id="tS" type="number" min="1" max="40" inputmode="numeric"></div>
+    </div>
+    <div class="tacts"><button class="btn" type="button" id="tAuto" hidden>↺ Recalculer automatiquement</button><button class="btn" type="button" id="tCopy">Copier les équipes</button></div>
+    <div class="tgrid" id="tOut"></div>
+  </section>
+  <section id="empty" class="card" hidden>
+    <h2 id="emptyT">Aucun enfant pour l'instant</h2>
+    <p class="mut" id="emptyP"></p>
+    <button id="add2" class="btn pri" type="button" hidden>+ Ajouter un enfant</button>
+  </section>
+  <div id="sheet" hidden>
+    <aside>
+      <section class="card">
+        <div class="who"><span class="av" id="wAv"></span><div><h2 id="wName"></h2><div class="mut" id="wInfo"></div></div></div>
+        <div class="glob" id="gBox"><b id="gNum"></b><span id="gTier"></span></div>
+        <div class="gauge" aria-hidden="true"><i id="gDot"></i></div>
+        <div class="sw"><div><h3>Points forts</h3><span id="pStrong"></span></div><div><h3>À travailler</h3><span id="pWeak"></span></div></div>
+        <div class="acts">
+          <button class="btn gold coachonly" id="bRate" type="button">✏️ Noter cet enfant</button>
+          <button class="btn" id="bCopy" type="button">Copier le bilan</button>
+          <details class="fold coachonly" style="margin-top:0">
+            <summary>Plus d'options</summary>
+            <div class="foldin acts" style="margin-top:0">
+              <button class="btn" id="bEdit" type="button">Modifier le profil</button>
+              <button class="btn bad" id="bDel" type="button">Supprimer l'enfant</button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </aside>
+    <section class="crit">
+      <div class="card">
+        <h2>Mot du coach</h2>
+        <textarea id="comment" rows="3" placeholder="Encouragements, points forts, ce qu'on travaille la prochaine fois…"></textarea>
+        <p id="commentRO" style="margin:0;white-space:pre-wrap" hidden></p>
+        <div id="cState" class="mut"></div>
+      </div>
+      <div class="card" id="livCard">
+        <h2>Livret du jeune joueur</h2>
+        <p class="mut" id="livSub" style="margin:0"></p>
+        <div class="livg" id="livList"></div>
+        <p class="mut" id="livPrev" style="margin:8px 0 0;font-size:14px"></p>
+      </div>
+    </section>
+  </div>
+</div></main>
+</div>
+
+<!-- GESTION DES ACCÈS (administrateur) -->
+<main id="vAccess" hidden><div class="wrap">
+  <h2>Gestion des accès</h2>
+  <p class="mut" style="margin-top:0">Ajoute l'email de chaque éducateur. Il crée ensuite son compte avec ce même email. Un coach ne voit que les catégories que tu lui ouvres.</p>
+  <div class="card" id="reqCard" style="margin-bottom:16px" hidden>
+    <h2 style="font-size:24px;margin-bottom:10px">Demandes en attente</h2>
+    <div id="reqList"></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <form id="fMember">
+      <div class="fld"><label for="aEmail">Email</label><input class="in" id="aEmail" type="email" required autocomplete="off"></div>
+      <div class="fld"><label for="aRole">Rôle</label><select id="aRole"><option value="coach">Coach · catégories choisies</option><option value="admin">Administrateur · toutes catégories + accès</option></select></div>
+      <div class="fld" id="aCatsF"><label>Catégories</label><div class="cks" id="aCats"></div></div>
+      <button class="btn gold" type="submit">Ajouter / mettre à jour</button>
+    </form>
+  </div>
+  <div class="card"><div id="mList"></div></div>
+  <div class="card" style="margin-top:16px">
+    <h2 style="font-size:24px;margin-bottom:6px">Sauvegarde et saison</h2>
+    <p class="mut" style="margin-top:0">Fais une sauvegarde régulièrement, et toujours avant le passage de saison. Garde le fichier dans ton téléphone ou ton drive.</p>
+    <div class="tools">
+      <button class="btn pri" type="button" id="bExport">Exporter toutes les données</button>
+      <label class="btn" for="fImport" style="margin:0">Restaurer une sauvegarde</label><input type="file" id="fImport" accept=".json,application/json" hidden>
+      <button class="btn" type="button" id="bSeason">Mettre les catégories à jour</button>
+    </div>
+    <p class="mut" id="bkInfo" style="font-size:14px;margin:10px 0 0"></p>
+    <p class="mut" style="font-size:14px;margin:10px 0 0">Les catégories se calculent avec l'année de naissance, comme à la fédération. À chaque nouvelle saison (à partir du 1er juillet), touche « Mettre les catégories à jour » : les enfants qui changent de catégorie y sont déplacés avec tout leur historique. Tu peux le relancer sans risque : un enfant déjà à sa place ne bouge pas.</p>
+  </div>
+</div></main>
+
+<div class="mb" id="mPlayer" role="dialog" aria-modal="true" aria-labelledby="mpT"><form class="md" id="fPlayer">
+  <h2 id="mpT">Ajouter un enfant</h2>
+  <div class="fld"><label for="fFirst">Prénom *</label><input class="in" id="fFirst" required autocomplete="off"></div>
+  <div class="fld"><label for="fLast">Nom</label><input class="in" id="fLast" autocomplete="off"></div>
+  <div class="fld"><label for="fAge">Année de naissance</label><select id="fAge"></select></div>
+  <div class="fld"><label for="fNum">Numéro de maillot</label><input class="in" id="fNum" inputmode="numeric" autocomplete="off"></div>
+  <div class="fld"><label>Couleur du badge <span class="mut" style="font-weight:500">(choisie au hasard)</span></label><div class="colors" id="fColors"></div></div>
+  <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div>
+</form></div>
+
+<div class="mb" id="mSave" role="dialog" aria-modal="true" aria-labelledby="msT"><div class="md">
+  <h2 id="msT">Archiver la séance</h2>
+  <p class="mut" style="margin-top:0">Les notes actuelles et le mot du coach sont gardés dans la progression de l'enfant. Si une séance du même type existe déjà à cette date, elle est remplacée.</p>
+  <p class="mut" id="sInfo" style="font-size:14px;margin-top:0" hidden></p>
+  <div class="fld"><label for="sType">Type de séance</label><select id="sType"><option>Entraînement</option><option>Plateau / Match</option><option>Évaluation de cycle</option></select></div>
+  <div class="fld"><label for="sDate">Date</label><input class="in" type="date" id="sDate"></div>
+  <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button type="button" class="btn pri" id="sOk">Archiver</button></div>
+</div></div>
+
+<div class="mb" id="mPick" role="dialog" aria-modal="true" aria-labelledby="mpkT"><div class="md">
+  <h2 id="mpkT">Choisir un enfant</h2>
+  <div id="pkList"></div>
+  <div class="mf"><button type="button" class="btn" id="pkNone">Retirer l'enfant</button><button type="button" class="btn" data-close>Fermer</button></div>
+</div></div>
+
+<div class="mb" id="mMove" role="dialog" aria-modal="true" aria-labelledby="mmvT"><div class="md">
+  <h2 id="mmvT">Changer d'équipe</h2>
+  <div id="mvList" class="stack2"></div>
+  <div class="mf"><button type="button" class="btn" id="mvAuto">Remettre en automatique</button><button type="button" class="btn" data-close>Fermer</button></div>
+</div></div>
+
+<div class="mb" id="mTacName" role="dialog" aria-modal="true" aria-labelledby="mtnT"><form class="md" id="fTacName">
+  <h2 id="mtnT">Enregistrer la tactique</h2>
+  <div class="fld"><label for="tnName">Nom de la tactique</label><input class="in" id="tnName" maxlength="40" required autocomplete="off" placeholder="Ex. : Engagement, Défense en ligne…"></div>
+  <p class="mut" style="margin:0;font-size:14px">Elle est gardée dans ton compte : tu la retrouves sur tous tes appareils. Un nom déjà utilisé remplace l'ancienne version. Ensuite, le terrain repart de la position de départ : touche « Ouvrir » pour la retrouver.</p>
+  <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div>
+</form></div>
+
+<div class="mb" id="mAI" role="dialog" aria-modal="true" aria-labelledby="maiT"><div class="md">
+  <h2 id="maiT">✨ Créer avec l'IA</h2>
+        <label for="aiTxt" class="mut" style="font-size:14px">Décris l'exercice en une ou deux phrases, à l'écrit ou à voix haute avec 🎤 :</label>
+        <textarea id="aiTxt" rows="3" maxlength="400" placeholder="Ex. : 3 contre 2, le porteur fixe son défenseur et passe au soutien qui arrive à l'extérieur"></textarea>
+        <div class="tacbar aibar" style="margin-top:8px"><button class="btn" type="button" id="aiMic" aria-pressed="false" hidden>🎤 Dicter</button><button class="btn gold" type="button" id="aiGo">✨ Créer avec l'IA</button></div>
+        <p class="mut" id="aiMsg" role="status" style="margin:8px 0 0;font-size:14px">L'IA place les joueurs et prépare les étapes ; l'application vérifie ensuite les règles (passes vers l'arrière, partenaires derrière le porteur). Les prénoms des enfants ne sont jamais envoyés. Il faut du réseau.</p>
+        <div class="mf"><button type="button" class="btn" data-close>Fermer</button></div>
+</div></div>
+<div class="mb" id="mModels" role="dialog" aria-modal="true" aria-labelledby="mmoT"><div class="md">
+  <h2 id="mmoT">📋 Modèles d'exercices</h2>
+        <p class="mut" style="margin:0 0 8px;font-size:14px">Touche un modèle pour le mettre sur le terrain, puis ▶ Lire. Tu peux ensuite le modifier et l'enregistrer sous ton nom. Le bouton ↶ remet ton terrain d'avant.</p>
+        <div class="models" id="models"></div>
+        <div class="mf"><button type="button" class="btn" data-close>Fermer</button></div>
+</div></div>
+<div class="mb" id="mSaves" role="dialog" aria-modal="true" aria-labelledby="msvT"><div class="md">
+  <h2 id="msvT">📁 Mes tactiques</h2>
+        <div class="tacbar" id="tacSavedRow"><select id="tacSaved" aria-label="Tactiques enregistrées"></select><button class="btn" type="button" id="tacOpen">Ouvrir</button><button class="btn bad" type="button" id="tacDel">Supprimer</button></div>
+        <p class="mut" id="tacNoSave" style="margin:0 0 8px;font-size:14px">Aucune tactique enregistrée pour l'instant.</p>
+        
+        <p class="mut" style="margin:8px 0 0;font-size:14px">Pour en ajouter une, construis-la sur le terrain puis touche « 💾 Enregistrer ».</p>
+  <div class="mf"><button type="button" class="btn" data-close>Fermer</button></div>
+</div></div>
+
+<div class="mb" id="mConf" role="dialog" aria-modal="true" aria-labelledby="mcT"><div class="md">
+  <h2 id="mcT"></h2><p id="mcP" class="mut" style="margin-top:0"></p>
+  <div class="mf"><button type="button" class="btn" data-close>Annuler</button><button type="button" class="btn pri" id="mcOk">Confirmer</button></div>
+</div></div>
+
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+let qMode="group",qKid=null; // « Noter » : tout le groupe ou un enfant
+/* =====================================================================
+   1) COLLE ICI la configuration de ton projet Firebase
+      (Console Firebase > Paramètres du projet > Vos applications > Config)
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDIC9pwoReTtXXR1Hih1wPXgLuAAX60T-E",
+  authDomain: "rc-pierrefeu.firebaseapp.com",
+  projectId: "rc-pierrefeu",
+  storageBucket: "rc-pierrefeu.firebasestorage.app",
+  messagingSenderId: "402170224702",
+  appId: "1:402170224702:web:d4592f911130795236b16f"
+};
+/* ===================================================================== */
+
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,deleteDoc,getDoc,getDocs,writeBatch,arrayUnion,arrayRemove,terminate,clearIndexedDbPersistence,waitForPendingWrites} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const CATS={
+  M6:{sub:"Moins de 6 ans",ages:[3,4,5]},
+  M8:{sub:"6 et 7 ans",ages:[6,7]},
+  M10:{sub:"8 et 9 ans",ages:[8,9]},
+  M12:{sub:"10 et 11 ans",ages:[10,11]}
+};
+const CRIT_BASE=[
+ {id:"comportement",l:"Comportement",d:"Fair-play, respect des éducateurs, de l'arbitre et des partenaires.",lo:"À cadrer : manque d'écoute ou impatience.",mi:"Correct : respecte globalement le cadre du groupe.",hi:"Exemplaire : attitude positive, fair-play et entraide."},
+ {id:"consignes",l:"Respect des consignes",d:"Règles du jeu, zones de travail et sécurité.",lo:"Consignes à rappeler souvent pendant l'atelier.",mi:"Suit la plupart des consignes avec quelques rappels.",hi:"Très attentif : applique les consignes dès l'annonce."},
+ {id:"engagement",l:"Engagement",d:"Envie, dynamisme et détermination dans le jeu.",lo:"Hésite à entrer dans l'action.",mi:"Implication régulière sur la séance.",hi:"Gros engagement : actif sur chaque ballon."},
+ {id:"jeu_equipe",l:"Jeu en équipe",d:"Coopération, soutien au porteur et jeu collectif.",lo:"Joue surtout seul, peu de soutien.",mi:"Commence à chercher le soutien et les copains.",hi:"Très collectif : soutient, parle et partage le ballon."},
+ {id:"placages",l:"Placages",d:"Position basse, sécurité, ceinturage, accompagnement au sol.",lo:"Technique à sécuriser et à travailler.",mi:"Bases en place, gagne en assurance au contact.",hi:"Placages propres, bas et sécurisés."},
+ {id:"placements",l:"Placements",d:"Position en attaque et en défense par rapport au ballon.",lo:"Souvent en retard ou mal orienté.",mi:"Se replace bien sur les phases simples.",hi:"Toujours bien placé pour jouer."},
+ {id:"passe",l:"Passe",d:"Précision, orientation des mains, passe au soutien.",lo:"Passes imprécises sous pression.",mi:"Passes réussies à courte distance.",hi:"Passes fluides, précises et bien ajustées."},
+ {id:"mobilite",l:"Mobilité",d:"Déplacements, appuis, changements de rythme.",lo:"Plutôt statique, manque de rythme.",mi:"Bonne mobilité générale sur les ateliers.",hi:"Très mobile : enchaîne appuis, courses et relances."}
+];
+const CRIT_M6=[
+ CRIT_BASE[0],
+ {id:"consignes",l:"Écoute des consignes",d:"Écoute l'éducateur et suit les règles du jeu.",lo:"A besoin qu'on lui répète souvent.",mi:"Écoute avec quelques rappels.",hi:"Très à l'écoute dès la première explication."},
+ CRIT_BASE[2],
+ {id:"jeu_equipe",l:"Jeu avec les copains",d:"Joue avec les autres, partage le ballon.",lo:"Joue surtout seul.",mi:"Commence à jouer avec les copains.",hi:"Joue avec tout le monde et partage."},
+ {id:"motricite",l:"Motricité",d:"Courir, sauter, s'équilibrer, changer de direction.",lo:"Gestes encore hésitants.",mi:"Bonne coordination sur les jeux simples.",hi:"Très à l'aise dans ses déplacements."},
+ {id:"ballon",l:"Manipulation du ballon",d:"Attraper, porter, poser et lâcher le ballon.",lo:"Le ballon échappe souvent.",mi:"Attrape et porte le ballon correctement.",hi:"Très à l'aise avec le ballon."},
+ {id:"evitement",l:"Évitement",d:"Esquiver un adversaire, accélérer, changer d'appui.",lo:"Va droit sur l'adversaire.",mi:"Commence à esquiver.",hi:"Esquive avec facilité."},
+ {id:"avancer",l:"Avancer vers l'en-but",d:"Comprendre où aller pour marquer.",lo:"Se perd sur le terrain.",mi:"Va le plus souvent dans le bon sens.",hi:"Fonce vers l'en-but avec le ballon."}
+];
+const critFor=c=>c==="M6"?CRIT_M6:CRIT_BASE;
+/* thèmes du Livret du jeune joueur (FFR) */
+const THEMES=[{id:"esprit",l:"État d'esprit"},{id:"posture",l:"Poussée / Posture"},{id:"plaquage",l:"Plaquage"},{id:"regles",l:"Règles du jeu"},{id:"habiletes",l:"Habiletés mains / pieds"},{id:"lecture",l:"Lecture du jeu"}];
+const themesFor=c=>c==="M6"?THEMES.slice(0,1):c==="M8"?THEMES.slice(0,5):THEMES;
+let C=CRIT_BASE;
+const COLORS=["#c8102e","#111111","#0284c7","#0e5a35","#d97706","#dc2626","#7c3aed","#0f766e","#db2777","#334155"];
+const ROLES={coach:"Coach",admin:"Administrateur",parent:"Ancien accès parent"};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Notation en 7 couleurs : 1 = rouge … 7 = vert */
+const LV=[
+ {n:"Rouge",c:"#d92d20",t:"#fff"},
+ {n:"Rouge orange",c:"#e8590c",t:"#fff"},
+ {n:"Orange",c:"#f08c00",t:"#fff"},
+ {n:"Orange jaune",c:"#f5b700",t:"#111"},
+ {n:"Jaune",c:"#f2d600",t:"#111"},
+ {n:"Jaune vert",c:"#9bc31a",t:"#111"},
+ {n:"Vert",c:"#2f9e44",t:"#fff"}
+];
+const LV_MID=4;
+const lvl=v=>Math.max(1,Math.min(7,Math.round(+v||LV_MID)));
+const col=v=>LV[lvl(v)-1].c,ink=v=>LV[lvl(v)-1].t,lname=v=>LV[lvl(v)-1].n;
+const pct=v=>Math.max(0,Math.min(100,((+v||1)-1)/6*100));
+/* smileys : du très triste (rouge) au très content (vert) */
+function face(v,size){
+  const i=lvl(v)-1,c=LV[i].c,k="#2a1608",sw=`stroke="${k}" stroke-width="5" stroke-linecap="round"`,dot=x=>`<circle cx="${x}" cy="40" r="5" fill="${k}"/>`;
+  let eyes=dot(35)+dot(65),mouth="",extra="";
+  if(i===0){eyes=`<path d="M27 32 L41 37 M73 32 L59 37" stroke="${k}" stroke-width="4" stroke-linecap="round"/>`+eyes;mouth=`<path d="M30 74 Q50 54 70 74" fill="none" ${sw}/>`;extra=`<path d="M70 46 Q66 56 70 60 Q74 56 70 46Z" fill="#9fd3ff"/>`}
+  else if(i===1)mouth=`<path d="M32 72 Q50 58 68 72" fill="none" ${sw}/>`;
+  else if(i===2)mouth=`<path d="M34 69 Q50 63 66 69" fill="none" ${sw}/>`;
+  else if(i===3)mouth=`<path d="M35 66 L65 66" ${sw}/>`;
+  else if(i===4)mouth=`<path d="M34 62 Q50 71 66 62" fill="none" ${sw}/>`;
+  else if(i===5)mouth=`<path d="M30 59 Q50 78 70 59" fill="none" ${sw}/>`;
+  else{eyes=`<path d="M28 42 Q35 33 42 42 M58 42 Q65 33 72 42" fill="none" ${sw}/>`;mouth=`<path d="M28 57 Q50 86 72 57 Z" fill="${k}"/><path d="M38 70 Q50 78 62 70 Q50 82 38 70Z" fill="#ff8a8a"/>`}
+  return`<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="3"/>${eyes}${mouth}${extra}</svg>`;
+}
+const chip=(v,size=40)=>`<span class="lvf" role="img" aria-label="${lname(v)}" title="${lname(v)}">${face(v,size)}</span>`;
+const LV_GRAD="linear-gradient(90deg,"+LV.map((l,i)=>`${l.c} ${(i*100/7).toFixed(2)}% ${((i+1)*100/7).toFixed(2)}%`).join(",")+")";
+const from10=v=>Math.max(1,Math.min(7,Math.round((+v||0)*.6)+1));
+const avg=sc=>Math.round(C.reduce((a,c)=>a+lvl(sc?.[c.id]),0)/C.length*10)/10;
+const fr=n=>(+n).toFixed(1).replace(".",",");
+const fb=(c,v)=>v<=2?c.lo:v<=5?c.mi:c.hi;
+const nm=p=>[p.firstName,p.lastName].filter(Boolean).join(" ");
+const ini=p=>((p.firstName||"").charAt(0)+(p.lastName||"").charAt(0)).toUpperCase()||"RC";
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fDate=s=>{const[y,m,d]=String(s).split("-");return d?`${d}/${m}/${y}`:String(s)};
+const lower=s=>String(s||"").trim().toLowerCase();
+/* saison : du 1er juillet au 30 juin ; catégorie = année de la saison − année de naissance */
+const seasonStart=(d=new Date())=>{d=new Date(d);return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1};
+const seasonLbl=()=>{const y=seasonStart();return`${y}-${y+1}`};
+const catOfAge=a=>Object.keys(CATS).find(k=>CATS[k].ages.includes(a));
+const yearsOf=c=>CATS[c].ages.map(a=>seasonStart()-a).sort((a,b)=>b-a);
+const ordn=n=>n===1?"1re":n+"e";
+const byOf=(r,c)=>{const y=Math.round(+r?.birthYear);if(y>1990&&y<2100)return y;const ag=CATS[c]?.ages||[6,7];return seasonStart(+r?.updatedAt?new Date(+r.updatedAt):new Date())-(ag.includes(+r?.age)?+r.age:ag[0])};
+function yearTxt(p){const a=seasonStart()-p.birthYear,c=catOfAge(a);
+  if(c===cat)return`${ordn(CATS[cat].ages.indexOf(a)+1)} année (${p.birthYear})`;
+  return`${p.birthYear} · ${c?"à passer en "+c:a>11?"a fini l'école de rugby":"trop jeune pour "+cat}`}
+const lastArch=p=>Math.max(0,...p.history.map(e=>+e.at||0));
+const noted=p=>(+p.notedAt||0)>lastArch(p);
+const NT='<small class="nt">✓ noté</small>';
+
+const CONFIGURED=!firebaseConfig.apiKey.startsWith("COLLE");
+let auth=null,db=null;
+if(CONFIGURED){const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode="fr";
+  try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch{db=getFirestore(app)}}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+function netUI(){$("offline").hidden=navigator.onLine}
+addEventListener("online",netUI);addEventListener("offline",netUI);netUI();
+
+let user=null,member,loadErr=false,cat=null,unsub=null,unsubM=null,absUnsub=null,absSet=new Set(),absDay=null;
+let players=[],sel=null,canEdit=false,loaded=false,sortBy="name",unlocked=false;
+const timers={},pend={};
+let syncT=null,syncCat=null,syncEm=null,etatUnsub=null,savesUnsub=null,lastBk=null;const migrated=new Set();
+
+const tier=g=>`Niveau global : ${lname(g)}`;
+const canRead=c=>member&&(member.role==="admin"||(member.role==="coach"&&(member.cats||[]).includes(c)));
+const canWriteCat=c=>member&&(member.role==="admin"||(member.role==="coach"&&(member.cats||[]).includes(c)));
+
+/* ---------- vues ---------- */
+const VIEWS=["vHome","vCats","vLogin","vMsg","vApp","vAccess"];
+function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0);paintBk()}
+function header(){
+  $("hTitle").textContent=cat?`Évaluation ${cat}`:"École de rugby";
+  $("hSub").textContent=cat?`RC Pierrefeu · école de rugby · ${CATS[cat].sub}`:"RC Pierrefeu · évaluation des enfants";
+  const ok=!!(user&&member);
+  $("bOut").hidden=!user;$("bAccess").hidden=!(member?.role==="admin");
+  $("mode").hidden=!(ok&&cat);
+  if(ok&&cat)$("modeTxt").textContent=member.role==="admin"?"Administrateur · modifications en direct":"Coach · modifications en direct";
+  $("menuWho").hidden=!user;if(user)$("menuWho").textContent=`${member?.role==="admin"?"Administrateur":member?"Coach":"Connecté"} · ${user.email||""}`;
+}
+function msgView(title,text,btns){
+  $("fReq").hidden=true;
+  $("mTitle").textContent=title;$("mText").textContent=text;$("mMsg").textContent="";$("mMsg").className="msg";
+  $("mBtns").innerHTML="";btns.forEach(([label,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;b.onclick=fn;$("mBtns").appendChild(b)});
+  show("vMsg");
+}
+function renderHome(){
+  $("cats").innerHTML=Object.entries(CATS).map(([k,v])=>{
+    const locked=user&&member!==undefined&&!canRead(k);
+    return`<button type="button" class="cat" data-cat="${k}" aria-disabled="${!!locked}"><b>${k}</b><span>${v.sub} · nés en ${(y=>y.length>2?y[0]+" à "+y[y.length-1]:y.join(" et "))(yearsOf(k).slice().reverse())}</span><small>${locked?(member===null?"Demander l'accès":"Pas d'accès à cette catégorie"):"Voir les évaluations"}</small></button>`}).join("");
+}
+const myCats=()=>member?.role==="coach"?(member.cats||[]).filter(c=>CATS[c]):[];
+function paintHome(){const m=myCats();$("goCats").textContent=m.length===1?`🏉 Aller en ${m[0]}`:"🏉 Choisir ma catégorie"}
+$("goCats").onclick=()=>{const m=myCats();location.hash=m.length===1?m[0]:"categories"};
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;
+  if(b.getAttribute("aria-disabled")==="true"){if(user&&member===null){location.hash=b.dataset.cat;return}toast("Demande l'accès à l'administrateur du club");return}
+  location.hash=b.dataset.cat});
+
+function leaveCat(){qMode="group";qKid=null;flushEtat();etatUnsub?.();etatUnsub=null;savesUnsub?.();savesUnsub=null;unsub?.();unsub=null;absUnsub?.();absUnsub=null;absSet=new Set();cat=null;players=[];sel=null;loaded=false;unlocked=false;$("teams").dataset.cat="";$("tac").dataset.cat="";$("qList").dataset.k=""}
+function route(){
+  const [h,pid]=decodeURIComponent(location.hash.slice(1)).split("/");
+  pageTitle();
+  const isTac=!!(CATS[h]&&pid==="tactique");if(isTac&&!wasTac)tacFresh=true;wasTac=isTac;
+  if(h!=="acces"){unsubM?.();unsubM=null;unsubK.forEach(f=>f());unsubK=[]}
+  if(!h){leaveCat();header();paintHome();show("vHome");return}
+  if(h==="categories"){leaveCat();header();renderHome();show("vCats");return}
+  if(!CONFIGURED){header();msgView("Site pas encore configuré","Colle la configuration Firebase en haut du code (fichier index.html), puis recharge la page.",[["Retour aux catégories","",()=>location.hash="categories"]]);return}
+  if(!user){if(CATS[h]){$("lTitle").textContent=`Connexion · ${h}`}else $("lTitle").textContent="Connexion";header();show("vLogin");return}
+  if(!user.emailVerified){header();msgView("Confirme ton adresse email",`Un email de confirmation a été envoyé à ${user.email}. Clique sur le lien qu'il contient, puis reviens ici.`,[
+    ["J'ai confirmé mon email","pri",async()=>{await user.reload();await user.getIdToken(true);user=auth.currentUser;await loadMember();route()}],
+    ["Renvoyer l'email","",async()=>{try{await sendEmailVerification(user);setM("Email renvoyé.","ok")}catch{setM("Attends un peu avant de redemander un email.","err")}}],
+    ["Se déconnecter","",logout]]);return}
+  if(member===undefined){header();msgView("Chargement…","",[]);return}
+  if(member===null&&loadErr){header();msgView("Connexion impossible","Ton compte n'a pas pu être vérifié. Vérifie ta connexion internet puis réessaie.",[["Réessayer","pri",async()=>{member=undefined;route();await loadMember();route()}],["Se déconnecter","",logout]]);return}
+  if(member===null){header();reqView(CATS[h]?h:null);return}
+  if(member.role!=="admin"&&member.role!=="coach"){header();msgView("Accès réservé aux éducateurs","L'application est désormais réservée aux éducateurs du club. Si tu encadres une catégorie, demande à l'administrateur de te donner un accès coach.",[["Se déconnecter","",logout]]);return}
+  if(h==="acces"){if(member.role!=="admin"){location.hash="";return}leaveCat();header();openAccess();show("vAccess");return}
+  if(!CATS[h]){location.hash="";return}
+  if(!canRead(h)){leaveCat();header();msgView(`Pas d'accès à la catégorie ${h}`,"Demande à l'administrateur du club de t'ajouter cette catégorie.",[["Retour aux catégories","pri",()=>location.hash="categories"]]);return}
+  openCat(h,pid||null);
+}
+const setM=(t,k)=>{$("mMsg").textContent=t;$("mMsg").className="msg "+(k||"")};
+addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{if(!$("vApp").hidden||!$("vCats").hidden)window.scrollTo(0,0)});
+// titre de l'onglet du navigateur / de l'historique
+function pageTitle(){const [h,pid]=decodeURIComponent(location.hash.slice(1)).split("/");
+  const L={noter:"Noter",equipes:"Équipes",tactique:"Tactique"};let t="École de rugby";
+  if(h==="categories")t="Catégories";else if(h==="acces")t="Accès";
+  else if(CATS[h]){const p=pid&&!L[pid]?players.find(x=>x.id===pid):null;t=`${h} · ${L[pid]||(p?nm(p):"Enfants")}`}
+  document.title=`${t} · RC Pierrefeu`}
+$("bCats").onclick=()=>location.hash="categories";
+$("bHome").onclick=()=>location.hash="";
+// menu de l'en-tête (téléphone)
+const menuOpen=o=>{$("hr").classList.toggle("open",o);$("menuBtn").setAttribute("aria-expanded",String(o))};
+$("menuBtn").onclick=e=>{e.stopPropagation();menuOpen(!$("hr").classList.contains("open"))};
+$("ub").addEventListener("click",e=>{if(e.target.closest("button"))menuOpen(false)});
+document.addEventListener("click",e=>{if(!e.target.closest("#hr"))menuOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menuOpen(false)});
+$("bAccess").onclick=()=>location.hash="acces";
+$("bOut").onclick=logout;
+$("bShare").onclick=async()=>{
+  const url=location.origin+location.pathname+(cat?"#"+cat:"");
+  const text=cat?`Évaluations ${cat} du RC Pierrefeu :`:"Évaluations de l'école de rugby du RC Pierrefeu :";
+  if(navigator.share){try{await navigator.share({title:"RC Pierrefeu · École de rugby",text,url});return}catch(e){if(e?.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(url);toast("Lien copié : "+url)}catch{toast(url)}
+};
+
+/* ---------- demande d'accès ---------- */
+$("rCat").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${k} · ${v.sub}</option>`).join("");
+async function reqView(c){
+  const retry=["Réessayer","",async()=>{member=undefined;route();await loadMember();route()}],out=["Se déconnecter","",logout];
+  let r=null;try{const d=await getDoc(doc(db,"requests",lower(user.email)));r=d.exists()?d.data():null}catch{}
+  if(r){msgView("Demande envoyée",`Ta demande d'accès (${user.email}) a bien été envoyée le ${new Date(+r.at||Date.now()).toLocaleDateString("fr-FR")}. L'administrateur du club doit la valider. Reviens ici ensuite et touche « Réessayer ».`,[retry,["Modifier ma demande","",()=>{showReqForm(c,r)}],out]);return}
+  showReqForm(c,null);
+}
+function showReqForm(c,r){
+  msgView("Demande d'accès éducateur",`Ton compte (${user.email}) est créé. Cette application est réservée aux éducateurs : indique ta catégorie, l'administrateur du club validera ta demande.`,[["Réessayer","",async()=>{member=undefined;route();await loadMember();route()}],["Se déconnecter","",logout]]);
+  $("fReq").hidden=false;
+  $("rCat").value=r?.cat||c||"M8";$("rMsg").value=r?.msg||"";
+}
+$("fReq").addEventListener("submit",async e=>{e.preventDefault();
+  const d={role:"coach",cat:$("rCat").value,kids:"",msg:$("rMsg").value.trim().slice(0,500),at:Date.now()};
+  try{await setDoc(doc(db,"requests",lower(user.email)),d);reqView(d.cat)}catch{setM("Envoi impossible, réessaie.","err")}
+});
+
+/* ---------- connexion ---------- */
+const lMsg=(t,k)=>{$("lMsg").textContent=t;$("lMsg").className="msg "+(k||"")};
+const ERR={"auth/invalid-credential":"Email ou mot de passe incorrect.","auth/wrong-password":"Mot de passe incorrect.","auth/user-not-found":"Aucun compte avec cet email : crée ton compte.","auth/email-already-in-use":"Un compte existe déjà avec cet email : connecte-toi.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/invalid-email":"Adresse email invalide.","auth/too-many-requests":"Trop d'essais. Patiente quelques minutes.","auth/network-request-failed":"Pas de connexion internet."};
+const errTxt=e=>ERR[e?.code]||"Une erreur est survenue, réessaie.";
+function eye(show){$("lPass").type=show?"text":"password";$("lEye").textContent=show?"Masquer":"Afficher";$("lEye").setAttribute("aria-pressed",String(show))}
+$("lEye").onclick=()=>{eye($("lPass").type==="password");$("lPass").focus()};
+$("fLogin").addEventListener("submit",async e=>{e.preventDefault();lMsg("Connexion…");
+  try{await signInWithEmailAndPassword(auth,lower($("lEmail").value),$("lPass").value);lMsg("")}catch(err){lMsg(errTxt(err),"err")}});
+$("lNew").onclick=async()=>{const em=lower($("lEmail").value),pw=$("lPass").value;
+  if(!em||pw.length<6){lMsg("Indique ton email et choisis un mot de passe (6 caractères minimum).","err");return}
+  lMsg("Création du compte…");
+  try{const c=await createUserWithEmailAndPassword(auth,em,pw);await sendEmailVerification(c.user);lMsg("")}catch(err){lMsg(errTxt(err),"err")}};
+$("lReset").onclick=async()=>{const em=lower($("lEmail").value);if(!em){lMsg("Indique ton email d'abord.","err");return}
+  try{await sendPasswordResetEmail(auth,em);lMsg("Si ce compte existe, un email pour changer le mot de passe vient d'être envoyé.","ok")}catch(err){lMsg(errTxt(err),"err")}};
+
+async function loadMember(){
+  if(!user||!user.emailVerified){member=null;return}
+  loadErr=false;
+  try{const s=await getDoc(doc(db,"members",lower(user.email)));member=s.exists()?s.data():null}catch{member=null;loadErr=true}
+  if(member?.role==="admin")loadBackup();else lastBk=null;
+}
+if(CONFIGURED)onAuthStateChanged(auth,async u=>{
+  user=u;member=undefined;leaveCat();
+  if(!u){member=null;$("lPass").value="";eye(false);route();return}
+  route();await loadMember();route();
+});
+else route();
+
+/* ---------- données des enfants ---------- */
+function normLiv(v){const o={};if(v&&typeof v==="object")for(const [k,a] of Object.entries(v))if(/^\d{4}$/.test(k)&&Array.isArray(a))o[k]=[...new Set(a.filter(x=>THEMES.some(t=>t.id===x)))];return o}
+const livNow=p=>p.livret?.[seasonStart()]||[];
+function norm(id,r){
+  r=r||{};const sc={};const ages=CATS[cat]?.ages||[6,7],old=r.scale!==7;
+  C.forEach(c=>{const v=+r.scores?.[c.id];sc[c.id]=Number.isFinite(v)?(old?from10(v):lvl(v)):LV_MID});
+  const hist=(Array.isArray(r.history)?r.history.slice(0,80):[]).map(e=>e&&e.scale!==7?{...e,g:Math.round(((+e.g||0)*.6+1)*10)/10,scores:e.scores&&Object.fromEntries(Object.entries(e.scores).map(([k,v])=>[k,from10(v)])),scale:7}:e).filter(Boolean);
+  const by=byOf(r,cat);
+  return{id,firstName:String(r.firstName||"Enfant").slice(0,40),lastName:String(r.lastName||"").slice(0,40),birthYear:by,age:seasonStart()-by,notedAt:+r.notedAt||0,
+    number:String(r.number??"").slice(0,4),color:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:COLORS[0],scores:sc,
+    comment:String(r.comment||"").slice(0,1500),history:hist,scale:7,updatedAt:+r.updatedAt||0,livret:normLiv(r.livret)};
+}
+const data=p=>{const{id,...rest}=p;return JSON.parse(JSON.stringify(rest))};
+const pRef=id=>doc(db,"categories",cat,"players",id);
+
+function openCat(c,pid){
+  if(cat===c&&unsub){const was=sel;sel=pid;if(was!==sel){$("sheet").dataset.id="";unlocked=false}header();if($("vApp").hidden)show("vApp");render();if(was!==sel)window.scrollTo(0,0);return}
+  leaveCat();cat=c;C=critFor(c);sel=pid;canEdit=canWriteCat(c);header();
+  $("sheet").hidden=true;$("empty").hidden=true;$("list").hidden=true;
+  show("vApp");
+  const day=absDay=today();
+  watchCoach(c);
+  absUnsub=onSnapshot(doc(db,"categories",c,"absences",day),d=>{if(cat!==c)return;absSet=new Set(d.exists()?(d.data().ids||[]):[]);if(sel==="equipes")paintTeams();if(sel==="noter")renderQuick(true);if(sel==="tactique")drawTac()},()=>{});
+  let first=true;
+  unsub=onSnapshot(collection(db,"categories",c,"players"),s=>{
+    if(cat!==c)return;
+    const inc=s.docs.map(x=>norm(x.id,x.data()));const old=players;
+    players=inc.map(n=>{const o=old.find(x=>x.id===n.id);return o&&(timers[n.id]||pend[n.id]>0)?o:n});
+    players=players.concat(old.filter(o=>!inc.some(n=>n.id===o.id)&&(timers[o.id]||pend[o.id]>0)));
+    if(first){first=false;$("sheet").dataset.id=""}
+    loaded=true;render();
+    // fiches créées avec un âge : on enregistre une fois leur année de naissance
+    if(canEdit&&!migrated.has(c)&&!s.metadata?.fromCache){migrated.add(c);s.docs.filter(x=>!(+x.data().birthYear>1990)).forEach(x=>{const p=players.find(q=>q.id===x.id);if(p)setDoc(pRef(p.id),{birthYear:p.birthYear},{merge:true}).catch(()=>{})})}
+  },()=>toast("Accès refusé à cette catégorie"));
+}
+const F_PROFILE=["firstName","lastName","birthYear","age","number","color"],F_NOTES=["scores","comment","scale","notedAt"],F_HIST=["history"];
+function write(p,fields){
+  p.updatedAt=Date.now();pend[p.id]=(pend[p.id]||0)+1;const all=data(p),ref=pRef(p.id);
+  const d=fields?Object.fromEntries([...fields,"updatedAt"].map(k=>[k,all[k]])):all;
+  const msg=()=>navigator.onLine?"✓ Enregistré et partagé":"✓ Gardé sur le téléphone, envoi au retour du réseau";
+  $("cState").textContent=msg();$("qState").textContent=msg();
+  return setDoc(ref,d,{merge:true})
+    .then(()=>{$("cState").textContent="✓ Enregistré et partagé";$("qState").textContent="✓ Enregistré et partagé"},()=>toast("Échec de l'enregistrement, réessaie"))
+    .finally(()=>{pend[p.id]--});
+}
+function later(p){p.notedAt=Date.now();clearTimeout(timers[p.id]);$("cState").textContent="Enregistrement…";$("qState").textContent="Enregistrement…";timers[p.id]=setTimeout(()=>{delete timers[p.id];write(p,F_NOTES)},700)}
+
+/* ---------- rendu ---------- */
+const cur=()=>players.find(p=>p.id===sel);
+function render(){
+  if(playing&&sel!=="tactique"){cancelAnimationFrame(playRaf);playing=false;$("aniPlay").textContent="▶ Lire";$("aniPlay").setAttribute("aria-pressed","false")}
+  if(sel==="equipes"||sel==="noter"||sel==="tactique"){if(!canEdit){location.hash=cat;return}$("quick").hidden=sel!=="noter";$("teams").hidden=sel!=="equipes";$("tac").hidden=sel!=="tactique";sel==="equipes"?renderTeams():sel==="noter"?renderQuick():renderTac();return}
+  $("teams").hidden=true;$("quick").hidden=true;$("tac").hidden=true;$("back").textContent="← Liste des enfants";
+  const p=sel?cur():null;
+  if(sel&&!p){if(loaded)location.hash=cat;return}
+  const detail=!!p;
+  $("add2").hidden=!canEdit;$("add").hidden=!canEdit||detail;$("bTeams").hidden=!canEdit||detail||players.length<2;$("bQuick").hidden=!canEdit||detail||!players.length;
+  $("back").hidden=!detail;$("sortBox").hidden=detail||players.length<2;
+  $("sheet").hidden=!detail;$("list").hidden=detail||!players.length;$("empty").hidden=detail||!loaded||players.length>0;
+  navUI();
+  if(!detail){
+    renderList();
+    $("emptyT").textContent="Aucun enfant pour l'instant";
+    $("emptyP").textContent=`Ajoute les enfants du groupe ${cat} pour commencer à les évaluer.`;
+    return;
+  }
+  const busy=timers[p.id]||pend[p.id]>0||document.activeElement?.closest?.("#sheet");
+  if(busy&&$("sheet").dataset.id===p.id){paintGlobal(p);return}
+  renderSheet(p);
+}
+function navUI(){
+  $("kids").hidden=!canEdit;
+  const here=sel==="noter"||sel==="equipes"||sel==="tactique"?sel:"";
+  document.querySelectorAll("#tabs .tab").forEach(b=>{const g=b.dataset.go;b.toggleAttribute("aria-current",g===here);if(g===here)b.setAttribute("aria-current","page");
+    b.disabled=(g==="noter"&&!players.length)||(g==="equipes"&&players.length<2)});
+}
+function renderList(){
+  if(!players.length)return;
+  $("listT").textContent="Les enfants";
+  const byScore=sortBy==="score";
+  const list=players.slice().sort((a,b)=>byScore?(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b)):nm(a).localeCompare(nm(b)));
+  const t=list.reduce((a,p)=>a+avg(p.scores),0)/list.length;
+  $("tAvg").innerHTML=`${list.length} enfant${list.length>1?"s":""} · niveau moyen du groupe ${chip(t,24)}`;
+  paintFocus();
+  $("tList").innerHTML=list.map((p,i)=>{const g=avg(p.scores);
+    return`<button type="button" class="krow${byScore?" rank":""}" data-id="${esc(p.id)}">${byScore?`<span class="rk">${i+1}</span>`:""}<span class="av" style="background:${p.color}">${esc(ini(p))}</span><span><strong>${esc(nm(p))}</strong><small>${esc(yearTxt(p))}${p.number?" · n°"+esc(p.number):""}${p.history.length?" · "+p.history.length+" séance"+(p.history.length>1?"s":""):""}</small><span class="tb"><i style="width:${Math.max(4,pct(g))}%;background:${col(g)}"></i></span></span>${chip(g)}</button>`}).join("");
+  document.querySelectorAll("#sortBox [data-sort]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sort===sortBy)));
+}
+// les critères les plus faibles du groupe (enfants déjà notés)
+function paintFocus(){
+  const box=$("focus"),done=players.filter(p=>p.notedAt||p.history.length);
+  if(done.length<2){box.hidden=true;return}
+  const s=C.map(c=>({c,v:done.reduce((a,p)=>a+lvl(p.scores[c.id]),0)/done.length})).sort((a,b)=>a.v-b.v);
+  const lo=s[0],hi=s[s.length-1];box.hidden=false;
+  if(hi.v-lo.v<.4){box.innerHTML=`<h3>🎯 À travailler</h3><p style="margin:0">Le groupe a un niveau homogène sur tous les critères (moyenne des ${done.length} enfants notés).</p>`;return}
+  box.innerHTML=`<h3>🎯 À travailler en priorité</h3><div class="fchips">${s.slice(0,2).map(x=>`<button type="button" class="fchip" data-qc="${x.c.id}">${chip(x.v,28)}<span>${esc(x.c.l)}</span></button>`).join("")}</div>
+    <p class="mut">Point fort du groupe :${chip(hi.v,20)}${esc(hi.c.l)}. Moyenne des ${done.length} enfants notés. ${canEdit?"Touche un critère pour noter le groupe dessus.":""}</p>`;
+}
+$("focus").addEventListener("click",e=>{const b=e.target.closest("[data-qc]");if(!b||!canEdit)return;qCrit=b.dataset.qc;qMode="group";$("qList").dataset.k="";location.hash=`${cat}/noter`});
+function paintGlobal(p){
+  const g=avg(p.scores);
+  $("gNum").innerHTML=chip(g,84);$("gTier").textContent="Niveau global";
+  $("gBox").style.borderColor=col(g);$("gDot").style.left=pct(g)+"%";
+  const s=C.map(c=>({c,v:p.scores[c.id]}));
+  const mx=Math.max(...s.map(x=>x.v)),mn=Math.min(...s.map(x=>x.v));
+  const hi=s.filter(x=>x.v>mn).sort((a,b)=>b.v-a.v).slice(0,2),lo=s.filter(x=>x.v<mx).sort((a,b)=>a.v-b.v).slice(0,2);
+  const pl=a=>a.map(x=>`<span style="display:inline-flex;align-items:center;gap:5px;margin:2px 8px 2px 0">${chip(x.v,20)}${x.c.l}</span>`).join("");
+  $("pStrong").innerHTML=hi.length?pl(hi):"Toutes les notes sont au même niveau";
+  $("pWeak").innerHTML=lo.length?pl(lo):"Toutes les notes sont au même niveau";
+}
+function renderSheet(p){
+  document.title=`${nm(p)} · ${cat} · RC Pierrefeu`;
+  $("sheet").dataset.id=p.id;
+  $("wAv").style.background=p.color;$("wAv").textContent=ini(p);
+  $("wName").textContent=nm(p);
+  $("wInfo").textContent=`${yearTxt(p)}${p.number?" · maillot n°"+p.number:""}`;
+  paintGlobal(p);
+  document.querySelectorAll(".coachonly").forEach(e=>e.hidden=!canEdit);
+  $("bRate").textContent=`✏️ Noter ${p.firstName}`;
+  paintLock();
+  $("comment").hidden=!canEdit;$("commentRO").hidden=canEdit;
+  $("comment").value=p.comment;$("commentRO").textContent=p.comment||"Pas encore de mot du coach.";
+  $("cState").textContent="";
+  renderLiv(p);
+}
+function renderLiv(p){
+  const th=themesFor(cat),ok=livNow(p);
+  $("livSub").textContent=`Saison ${seasonLbl()} · ${yearTxt(p)}. ${canEdit?"Touche un thème quand l'enfant l'a validé.":""}`;
+  $("livList").innerHTML=th.map(t=>{const v=ok.includes(t.id);return`<button type="button" class="liv" data-th="${t.id}" aria-pressed="${v}" ${canEdit?"":"disabled"}>${v?"✓":"○"} ${t.l}</button>`}).join("");
+  const prev=Object.entries(p.livret||{}).filter(([k,a])=>+k<seasonStart()&&a.length).sort((a,b)=>b[0]-a[0]);
+  $("livPrev").textContent=`${ok.length} thème${ok.length>1?"s":""} validé${ok.length>1?"s":""} sur ${th.length} cette saison.`+(prev.length?" "+prev.map(([k,a])=>`${k}-${+k+1} : ${a.length} validé${a.length>1?"s":""}`).join(" · ")+".":"");
+}
+$("livList").addEventListener("click",e=>{const b=e.target.closest("[data-th]"),p=cur();if(!b||!p||!canEdit)return;
+  const S=String(seasonStart()),a=new Set(p.livret?.[S]||[]);a.has(b.dataset.th)?a.delete(b.dataset.th):a.add(b.dataset.th);
+  p.livret={...(p.livret||{}),[S]:[...a]};write(p,["livret"]);renderLiv(p)});
+function renderHist(p){
+  const h=p.history;
+  $("hBars").hidden=h.length<2;
+  $("hBars").innerHTML=h.slice(0,12).reverse().map(e=>`<i title="${esc(fDate(e.date))} : ${lname(e.g)}" style="height:${Math.max(6,pct(e.g))}%;background:${col(e.g)}"></i>`).join("");
+  $("hList").innerHTML=h.length?h.map((e,i)=>{const prev=h[i+1];const d=prev?Math.round((e.g-prev.g)*10)/10:null;
+    const dt=d===null?"":d>0?`<span class="up">▲ progrès</span>`:d<0?`<span class="down">▼ en baisse</span>`:`<span class="mut">= stable</span>`;
+    return`<div class="hrow"><span><strong>${esc(e.type)}</strong><br><span class="mut">${esc(fDate(e.date))}</span></span><span style="text-align:right">${chip(e.g,34)}<br>${dt}</span>${canEdit?`<button type="button" class="hdel" data-hdel="${i}" aria-label="Supprimer la séance du ${esc(fDate(e.date))}">🗑</button>`:"<span></span>"}</div>`}).join("")
+   :`<p class="mut" style="margin:0">Aucune séance archivée. ${canEdit?"Note l'enfant puis touche « Archiver la séance » pour suivre sa progression.":""}</p>`;
+}
+
+$("hList").addEventListener("click",e=>{const b=e.target.closest("[data-hdel]"),p=kidP();if(!b||!p||!canEdit)return;const h=p.history[+b.dataset.hdel];if(!h)return;
+  ask(`Supprimer la séance du ${fDate(h.date)} ?`,`${h.type} : elle sera retirée de la progression de ${p.firstName}. Les notes actuelles ne changent pas.`,()=>{const k=p.history.indexOf(h);if(k<0)return;p.history.splice(k,1);write(p,F_HIST);renderHist(p);toast("Séance supprimée")},"Supprimer")});
+
+/* ---------- événements évaluation ---------- */
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b||b.disabled||!cat)return;const h=b.dataset.go?`${cat}/${b.dataset.go}`:cat;if(location.hash.slice(1)===h){window.scrollTo({top:0,behavior:"smooth"});return}location.hash=h});
+$("tList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)location.hash=`${cat}/${b.dataset.id}`});
+$("back").onclick=()=>location.hash=sel==="tactique"?`${cat}/equipes`:cat;
+$("bTeams").onclick=()=>location.hash=`${cat}/equipes`;
+$("bQuick").onclick=()=>location.hash=`${cat}/noter`;
+$("sortBox").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;sortBy=b.dataset.sort;renderList()});
+
+function paintLock(){
+  $("qkLock").textContent=unlocked?"🔓 Verrouiller les notes":"🔒 Modifier les notes";$("qkLock").setAttribute("aria-pressed",String(unlocked));
+  $("qkHint").textContent=unlocked?"Fais glisser pour noter.":"Jauges verrouillées.";
+  $("qkCrits").querySelectorAll("input[type=range]").forEach(r=>r.disabled=!(canEdit&&unlocked));
+}
+
+$("comment").addEventListener("input",e=>{const p=cur();if(!p||!canEdit)return;p.comment=e.target.value.slice(0,1500);later(p)});
+
+function open(id){$(id).classList.add("open");setTimeout(()=>$(id).querySelector("input,select,button:not([data-close])")?.focus(),30)}
+function close(id){$(id).classList.remove("open")}
+document.querySelectorAll(".mb").forEach(m=>{m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))close(m.id)})});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mb.open").forEach(m=>close(m.id))});
+
+let editId=null,color=COLORS[0];
+function randColor(){const used=players.map(x=>x.color);const free=COLORS.filter(c=>!used.includes(c));const pool=free.length?free:COLORS.filter(c=>c!==color);return pool[Math.floor(Math.random()*pool.length)]}
+function paintColors(){$("fColors").innerHTML=COLORS.map(c=>`<button type="button" data-col="${c}" aria-label="Couleur ${c}" aria-pressed="${c===color}" style="background:${c}"></button>`).join("")}
+$("fColors").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(b){color=b.dataset.col;paintColors()}});
+function openPlayer(p){
+  editId=p?.id||null;color=p?.color||randColor();
+  $("mpT").textContent=p?"Modifier le profil":`Ajouter un enfant (${cat})`;
+  $("fFirst").value=p?.firstName||"";$("fLast").value=p?.lastName||"";const ys=yearsOf(cat);if(p&&!ys.includes(p.birthYear))ys.push(p.birthYear);
+  $("fAge").innerHTML=ys.map(y=>{const a=seasonStart()-y,c=catOfAge(a);return`<option value="${y}">${y}${c===cat?" · "+ordn(CATS[cat].ages.indexOf(a)+1)+" année "+cat:c?" · "+c:""}</option>`}).join("");
+  $("fAge").value=String(p?.birthYear||ys[0]);$("fNum").value=p?.number||"";
+  paintColors();open("mPlayer");
+}
+$("add").onclick=$("add2").onclick=()=>canEdit&&openPlayer(null);
+$("bEdit").onclick=()=>canEdit&&cur()&&openPlayer(cur());
+$("fPlayer").addEventListener("submit",e=>{
+  e.preventDefault();if(!canEdit)return;
+  const f=$("fFirst").value.trim();if(!f){toast("Indique au moins le prénom");return}
+  const vals={firstName:f,lastName:$("fLast").value.trim(),birthYear:+$("fAge").value,number:$("fNum").value.trim(),color};
+  let p;
+  if(editId){p=players.find(x=>x.id===editId);if(!p)return;Object.assign(p,norm(p.id,{...data(p),...vals}))}
+  else{p=norm("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),vals);players.push(p)}
+  write(p,editId?F_PROFILE:null);close("mPlayer");$("sheet").dataset.id="";
+  if(sel===p.id)render();else location.hash=`${cat}/${p.id}`;
+  toast(editId?"Profil mis à jour":`${f} ajouté au groupe ${cat}`);
+});
+let archAll=false;
+$("bSave").onclick=()=>{if(!canEdit)return;archAll=false;$("msT").textContent="Archiver la séance";$("sInfo").hidden=true;$("sDate").value=today();open("mSave")};
+$("qArch").onclick=()=>{if(!canEdit)return;
+  const pres=players.filter(p=>!absSet.has(p.id)),n=pres.filter(noted).length,skip=pres.length-n;
+  if(!n){toast("Aucun enfant noté depuis le dernier archivage");return}
+  archAll=true;$("msT").textContent=`Archiver la séance pour ${n} enfant${n>1?"s":""}`;
+  $("sInfo").textContent=`Seuls les enfants notés depuis leur dernier archivage sont archivés.${skip?` ${skip} enfant${skip>1?"s":""} non noté${skip>1?"s":""} ${skip>1?"sont laissés":"est laissé"} de côté.`:""}${absSet.size?" Les absents sont exclus.":""}`;$("sInfo").hidden=false;
+  $("sDate").value=today();open("mSave")};
+function archOne(p,date,type){
+  const e={date,type,g:avg(p.scores),scores:{...p.scores},comment:p.comment,scale:7,at:Date.now()},i=p.history.findIndex(x=>x.date===date&&x.type===type);
+  if(i>=0)p.history[i]=e;else p.history.unshift(e);
+  p.history.sort((a,b)=>String(b.date).localeCompare(String(a.date)));p.history=p.history.slice(0,80);
+  const hadNotes=!!timers[p.id];clearTimeout(timers[p.id]);delete timers[p.id];
+  write(p,hadNotes?[...F_NOTES,...F_HIST]:F_HIST);
+  return i>=0;
+}
+$("sOk").onclick=()=>{
+  if(!canEdit)return;const date=$("sDate").value||today(),type=$("sType").value;
+  if(archAll){const list=players.filter(p=>!absSet.has(p.id)&&noted(p));const rep=list.filter(p=>archOne(p,date,type)).length;close("mSave");unlocked=false;$("qList").dataset.k="";renderQuick(true);
+    toast(`Séance archivée pour ${list.length} enfant${list.length>1?"s":""}${rep?` (${rep} mise${rep>1?"s":""} à jour)`:""}`);return}
+  const p=kidP();if(!p)return;
+  const rep=archOne(p,date,type);close("mSave");unlocked=false;renderKid();toast(rep?"Séance du même jour mise à jour":"Séance archivée");
+};
+let confirmFn=null;
+function ask(t,msg,fn,label){$("mcT").textContent=t;$("mcP").textContent=msg;$("mcOk").textContent=label||"Confirmer";$("mcOk").className="btn "+(label==="Supprimer"?"bad":"pri");confirmFn=fn;open("mConf")}
+$("mcOk").onclick=()=>{close("mConf");const f=confirmFn;confirmFn=null;f&&f()};
+$("bReset").onclick=()=>{const p=kidP();if(!p||!canEdit)return;ask("Tout remettre au niveau neutre ?",`Les 8 notes de ${p.firstName} reviennent au milieu de la jauge. La progression archivée n'est pas touchée.`,()=>{C.forEach(c=>p.scores[c.id]=LV_MID);p.notedAt=Date.now();clearTimeout(timers[p.id]);delete timers[p.id];write(p,F_NOTES);renderKid()})};
+$("bDel").onclick=()=>{const p=cur();if(!p||!canEdit)return;ask(`Supprimer ${nm(p)} ?`,"Ses notes et toute sa progression seront effacées. Cette action est définitive.",()=>{
+  clearTimeout(timers[p.id]);delete timers[p.id];
+  players=players.filter(x=>x.id!==p.id);deleteDoc(pRef(p.id)).catch(()=>toast("Suppression refusée"));sel=null;location.hash=cat;toast("Enfant supprimé")},"Supprimer")};
+$("bCopy").onclick=async()=>{
+  const p=cur();if(!p)return;const g=avg(p.scores);
+  const lv=themesFor(cat).filter(t=>livNow(p).includes(t.id)).map(t=>t.l);
+  const t=[`🏉 RC Pierrefeu · Bilan ${cat} — ${nm(p)} (${yearTxt(p)})`,`Niveau global : ${lname(g)}`,"",...C.map(c=>`• ${c.l} : ${lname(p.scores[c.id])}`),lv.length?`\nLivret du jeune joueur : ${lv.join(", ")}`:"",p.comment?`\nMot du coach : ${p.comment}`:""].join("\n");
+  try{await navigator.clipboard.writeText(t);toast("Bilan copié, colle-le dans un message")}catch{toast("Copie impossible sur cet appareil")}
+};
+
+/* ---------- noter tout le groupe ---------- */
+let qCrit=null;
+const kidP=()=>players.find(x=>x.id===qKid);
+function renderQuick(soft){
+  ["list","sheet","empty","teams","tac"].forEach(i=>$(i).hidden=true);
+  document.querySelectorAll("#qMode [data-qm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.qm===qMode)));
+  $("qGroup").hidden=qMode!=="group";$("qKid").hidden=qMode!=="kid";
+  if(qMode==="kid"){$("quick").hidden=false;navUI();if(loaded)renderKid(soft);return}
+  $("quick").hidden=false;$("back").hidden=false;$("back").textContent="← Liste des enfants";$("sortBox").hidden=true;$("add").hidden=true;$("bTeams").hidden=true;$("bQuick").hidden=true;navUI();
+  if(!loaded)return;
+  if(!C.some(c=>c.id===qCrit))qCrit=C[0].id;
+  $("qCrit").innerHTML=C.map(c=>`<option value="${c.id}" ${c.id===qCrit?"selected":""}>${c.l}</option>`).join("");
+  $("qLock").textContent=unlocked?"🔓 Verrouiller les notes":"🔒 Modifier les notes";$("qLock").setAttribute("aria-pressed",String(unlocked));
+  $("qHint").textContent=unlocked?"Fais glisser pour noter.":"Jauges verrouillées.";
+  const key=cat+"|"+qCrit+"|"+players.map(p=>p.id).join(",");
+  const busy=Object.keys(timers).length||document.activeElement?.closest?.("#qList");
+  if(soft&&busy&&$("qList").dataset.k===key){paintQuickAbs();return}
+  if(busy&&$("qList").dataset.k===key){return}
+  $("qList").dataset.k=key;
+  const c=C.find(x=>x.id===qCrit);$("qDesc").textContent=c.d;
+  paintCount();
+  $("qList").innerHTML=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b))).map(p=>{const v=p.scores[qCrit];
+    return`<div class="qrow${absSet.has(p.id)?" abs":""}" data-q="${esc(p.id)}"><div class="qtop"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><strong>${esc(nm(p))}</strong>${noted(p)?NT:""}${chip(v)}</div>
+      <input type="range" min="1" max="7" step="1" value="${v}" aria-label="${esc(nm(p))}, ${c.l}" aria-valuetext="${lname(v)}" ${unlocked?"":"disabled"}><div class="qfb">${esc(fb(c,v))}</div></div>`}).join("");
+}
+function paintCount(){const pres=players.filter(p=>!absSet.has(p.id)),n=pres.filter(noted).length;
+  $("qCount").textContent=pres.length?`${n?"✓ ":""}${n} enfant${n>1?"s":""} noté${n>1?"s":""} sur ${pres.length} présent${pres.length>1?"s":""} depuis le dernier archivage`:""}
+function renderKid(soft){
+  const list=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b)));if(!list.length)return;
+  if(!list.some(p=>p.id===qKid))qKid=list[0].id;
+  const p=kidP(),i=list.indexOf(p);
+  $("qkSel").innerHTML=list.map(x=>`<option value="${esc(x.id)}" ${x.id===qKid?"selected":""}>${esc(nm(x))}${absSet.has(x.id)?" (absent)":""}</option>`).join("");
+  $("qkPrev").disabled=i<=0;$("qkNext").disabled=i>=list.length-1;
+  paintKidGlob(p);paintLock();
+  $("bSave").textContent=`Archiver la séance ${/^[aeiouyhàâéèêëîïôû]/i.test(p.firstName)?"d’":"de "}${p.firstName}`;
+  const busy=Object.keys(timers).length||document.activeElement?.closest?.("#qkCrits");
+  if(!(soft&&busy&&$("qkCrits").dataset.id===p.id)){
+    $("qkCrits").dataset.id=p.id;
+    $("qkCrits").innerHTML=C.map(c=>{const v=p.scores[c.id];return`<div class="cc" style="--c:${col(v)}">
+      <div class="ct"><h3>${c.l}</h3>${chip(v)}</div>
+      <p class="cd mut">${c.d}</p>
+      <input type="range" min="1" max="7" step="1" value="${v}" data-c="${c.id}" aria-label="${c.l}" aria-valuetext="${lname(v)}" ${canEdit&&unlocked?"":"disabled"}>
+      <div class="cf">${esc(fb(c,v))}</div></div>`}).join("");
+  }
+  renderHist(p);
+}
+function paintKidGlob(p){$("qkGlob").innerHTML=`Niveau global ${chip(avg(p.scores),34)}${noted(p)?" "+NT:""}`}
+$("qMode").addEventListener("click",e=>{const b=e.target.closest("[data-qm]");if(!b||b.dataset.qm===qMode)return;qMode=b.dataset.qm;$("qList").dataset.k="";renderQuick();window.scrollTo(0,0)});
+$("qkSel").addEventListener("change",e=>{qKid=e.target.value;renderKid()});
+const kidStep=d=>{const list=players.slice().sort((a,b)=>nm(a).localeCompare(nm(b))),i=list.findIndex(x=>x.id===qKid),n=list[i+d];if(!n)return;qKid=n.id;renderKid();$("qKid").scrollIntoView({block:"start",behavior:"smooth"})};
+$("qkPrev").onclick=()=>kidStep(-1);$("qkNext").onclick=()=>kidStep(1);
+$("qkLock").onclick=()=>{if(!canEdit)return;unlocked=!unlocked;paintLock()};
+$("qkCrits").addEventListener("input",e=>{
+  const s=e.target.closest("input[type=range]"),p=kidP();if(!s||!p||!canEdit||!unlocked)return;
+  const c=C.find(x=>x.id===s.dataset.c),v=+s.value;p.scores[c.id]=v;
+  const box=s.closest(".cc");box.style.setProperty("--c",col(v));box.querySelector(".lvf").outerHTML=chip(v);s.setAttribute("aria-valuetext",lname(v));box.querySelector(".cf").textContent=fb(c,v);
+  later(p);paintKidGlob(p);
+});
+// depuis la fiche d'un enfant : « Noter cet enfant »
+$("bRate").onclick=()=>{const p=cur();if(!p||!canEdit)return;qMode="kid";qKid=p.id;location.hash=`${cat}/noter`};
+function paintQuickAbs(){$("qList").querySelectorAll("[data-q]").forEach(r=>r.classList.toggle("abs",absSet.has(r.dataset.q)));paintCount()}
+$("qCrit").addEventListener("change",e=>{qCrit=e.target.value;$("qList").dataset.k="";renderQuick()});
+$("qLock").onclick=()=>{unlocked=!unlocked;$("qList").dataset.k="";renderQuick()};
+$("qList").addEventListener("input",e=>{
+  const r=e.target.closest("input[type=range]"),row=e.target.closest("[data-q]");if(!r||!row||!unlocked||!canEdit)return;
+  const p=players.find(x=>x.id===row.dataset.q);if(!p)return;const v=+r.value;
+  p.scores[qCrit]=v;row.querySelector(".lvf").outerHTML=chip(v);r.setAttribute("aria-valuetext",lname(v));later(p);
+  const fbx=row.querySelector(".qfb");if(fbx)fbx.textContent=fb(C.find(x=>x.id===qCrit),v);
+  if(!row.querySelector(".nt"))row.querySelector(".lvf").insertAdjacentHTML("beforebegin",NT);
+  paintCount();
+});
+
+/* ---------- composer les équipes ---------- */
+const tKey=()=>`rcp_equipes_${lower(user?.email)}_${cat}`;
+function tCfg(){let c={};try{c=JSON.parse(localStorage.getItem(tKey())||"{}")}catch{}
+  return{n:Math.min(8,Math.max(1,+c.n||2)),s:Math.min(40,Math.max(1,+c.s||9))}}
+function tSave(){const n=+$("tN").value,sz=+$("tS").value;if(n>0&&sz>0){try{localStorage.setItem(tKey(),JSON.stringify({n,s:sz}))}catch{}pushEtat()}}
+const absents=()=>absSet;
+function markAbs(id,isAbs){
+  if(isAbs)absSet.add(id);else absSet.delete(id);
+  setDoc(doc(db,"categories",cat,"absences",absDay||today()),{ids:isAbs?arrayUnion(id):arrayRemove(id)},{merge:true}).catch(()=>toast("Absence non enregistrée"));
+}
+/* modifications manuelles du coach : enfant -> équipe (gardées sur son téléphone) */
+const ovKey=()=>`rcp_equipes_modifs_${lower(user?.email)}_${cat}`;
+function getOv(){try{const o=JSON.parse(localStorage.getItem(ovKey())||"{}");return o&&typeof o==="object"?o:{}}catch{return{}}}
+function setOv(o){try{localStorage.setItem(ovKey(),JSON.stringify(o))}catch{}pushEtat()}
+function tGroups(){
+  const cfg=tCfg(),g=Array.from({length:cfg.n+1},()=>[]),abs=absents(),ov=getOv();
+  // 1. les enfants placés à la main par le coach
+  const auto=[];
+  players.filter(p=>!abs.has(p.id)).sort((a,b)=>(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b))).forEach(p=>{
+    const t=ov[p.id];if(t==="R")g[cfg.n].push({...p,_mv:true});else if(Number.isInteger(t)&&t>=0&&t<cfg.n)g[t].push({...p,_mv:true});else auto.push(p)});
+  // 2. les autres complètent les équipes selon les notes, les places prises à la main comptent
+  for(const p of auto){let i=0;while(i<cfg.n&&g[i].length>=cfg.s)i++;g[i].push(p)}
+  g.forEach(t=>t.sort((a,b)=>(avg(b.scores)-avg(a.scores))||nm(a).localeCompare(nm(b))));
+  return{cfg,g};
+}
+function paintTeams(){
+  if(sel==="tactique"){drawTac();return}
+  $("tAuto").hidden=!Object.keys(getOv()).length;
+  const{cfg,g}=tGroups(),abs=absents(),absL=players.filter(p=>abs.has(p.id)).sort((a,b)=>nm(a).localeCompare(nm(b)));
+  $("tOut").innerHTML=g.map((t,i)=>{
+    if(i===cfg.n&&!t.length)return"";
+    const m=t.length?t.reduce((a,p)=>a+avg(p.scores),0)/t.length:0;
+    return`<div class="team${i===cfg.n?" res":""}"><h3>${i===cfg.n?"Réserve":"Équipe "+(i+1)}<small>${t.length} enfant${t.length>1?"s":""}${t.length?" · niveau "+chip(m,20):""}</small></h3>${t.map(p=>{const v=avg(p.scores);return`<div class="tk"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><button type="button" class="nmv" data-mv="${esc(p.id)}">${esc(nm(p))}${p._mv?`<span class="mv">✎ placé à la main</span>`:""}</button>${chip(v)}<button type="button" class="btn ab" data-abs="${esc(p.id)}">Absent</button></div>`}).join("")||`<p class="mut" style="margin:0">Personne</p>`}</div>`}).join("")
+   +(absL.length?`<div class="team abs"><h3>Absents<small>${absL.length} enfant${absL.length>1?"s":""}</small></h3>${absL.map(p=>`<div class="tk"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><span>${esc(nm(p))}</span><span></span><button type="button" class="btn ab" data-pres="${esc(p.id)}">Présent</button></div>`).join("")}</div>`:"");
+}
+let mvId=null;
+function openMove(id){
+  const p=players.find(x=>x.id===id);if(!p)return;mvId=id;
+  const{cfg,g}=tGroups(),curT=g.findIndex(t=>t.some(x=>x.id===id));
+  $("mmvT").textContent=`${p.firstName} : changer d'équipe`;
+  $("mvList").innerHTML=Array.from({length:cfg.n+1},(_,i)=>`<button type="button" class="btn${i===curT?" pri":""}" data-to="${i}">${i===cfg.n?"Réserve":"Équipe "+(i+1)} <span style="font-weight:500">· ${g[i].length} enfant${g[i].length>1?"s":""}</span></button>`).join("");
+  $("mvAuto").hidden=getOv()[id]===undefined;open("mMove");
+}
+$("mvList").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(!b||!mvId)return;
+  const o=getOv(),to=+b.dataset.to;o[mvId]=to===tCfg().n?"R":to;setOv(o);close("mMove");paintTeams();
+  const p=players.find(x=>x.id===mvId);toast(`${p?.firstName||"L'enfant"} placé en ${+b.dataset.to===tCfg().n?"réserve":"équipe "+(+b.dataset.to+1)}`)});
+$("mvAuto").onclick=()=>{const o=getOv();delete o[mvId];setOv(o);close("mMove");paintTeams()};
+$("tAuto").onclick=()=>ask("Recalculer automatiquement ?","Toutes les modifications faites à la main sont annulées : les équipes sont refaites selon les notes.",()=>{setOv({});paintTeams();toast("Équipes recalculées")},"Confirmer");
+$("tOut").addEventListener("click",e=>{const m=e.target.closest("[data-mv]");if(m){openMove(m.dataset.mv);return}
+  const a=e.target.closest("[data-abs]"),b=e.target.closest("[data-pres]");if(!a&&!b)return;
+  if(a)markAbs(a.dataset.abs,true);else markAbs(b.dataset.pres,false);paintTeams();
+  if(a){const p=players.find(x=>x.id===a.dataset.abs);if(p)toast(`${p.firstName} absent : les équipes sont réajustées`)}});
+function renderTeams(){
+  ["list","sheet","empty","quick","tac"].forEach(i=>$(i).hidden=true);
+  $("teams").hidden=false;$("back").hidden=false;$("back").textContent="← Liste des enfants";$("sortBox").hidden=true;$("add").hidden=true;$("bTeams").hidden=true;$("bQuick").hidden=true;navUI();
+  if(!loaded)return;
+  if($("teams").dataset.cat!==cat){const c=tCfg();$("tN").value=c.n;$("tS").value=c.s;$("teams").dataset.cat=cat}
+  paintTeams();
+}
+["tN","tS"].forEach(i=>$(i).addEventListener("input",()=>{tSave();paintTeams()}));
+$("tCopy").onclick=async()=>{
+  const{cfg,g}=tGroups();
+  const abs=absents(),absN=players.filter(p=>abs.has(p.id)).map(nm).sort((a,b)=>a.localeCompare(b));
+  const t=[`🏉 RC Pierrefeu · Équipes ${cat}`,...g.map((x,i)=>x.length||i<cfg.n?`\n${i===cfg.n?"Réserve":"Équipe "+(i+1)} (${x.length}) :\n${x.map(p=>"• "+nm(p)).sort((a,b)=>a.localeCompare(b)).join("\n")}`:""),absN.length?`\nAbsents : ${absN.join(", ")}`:""].join("\n").trim();
+  try{await navigator.clipboard.writeText(t);toast("Équipes copiées")}catch{toast("Copie impossible sur cet appareil")}
+};
+
+/* ---------- tactique ---------- */
+const NS="http://www.w3.org/2000/svg",TAC_MAX=15,BALL0={x:10,y:19.8};
+function spread(n,rows){
+  const per=Math.ceil(n/Math.ceil(n/7)),out=[];
+  for(let i=0;i<n;i++){const r=Math.floor(i/per),inRow=Math.min(per,n-r*per),k=i-r*per;
+    out.push({x:Math.round((20*(k+.5)/inRow)*10)/10,y:rows[Math.min(r,rows.length-1)]})}
+  return out;
+}
+const ROWS={1:{r:[25],b:[11]},2:{r:[22.5,27.5],b:[13.5,8.5]},3:{r:[21.5,25.5,29.5],b:[14.5,10.5,6.5]}};
+const holdPos=(t,red)=>({x:Math.round(Math.max(.8,Math.min(19.2,t.x+(t.x>16.5?-1.25:1.25)))*10)/10,y:Math.round(Math.max(.8,Math.min(35.2,t.y+(red?-.4:.4)))*10)/10});
+const tacDefault=(n,side=tacSide)=>{const k=ROWS[Math.ceil(n/7)]||ROWS[3],red=spread(n,k.r).map(p=>({...p,kid:null})),blue=spread(n,k.b),
+  mid=Math.floor((Math.min(n,Math.ceil(n/Math.ceil(n/7)))-1)/2),def=side==="def";
+  return{n,side:def?"def":"att",red,blue,ball:holdPos(def?blue[mid]:red[mid],!def),arrows:[]}};
+const layKey=()=>tacSide==="def"?tacTeam+"d":String(tacTeam);
+const tacKey=()=>`rcp_tactique_${lower(user?.email)}_${cat}`;
+const savesKey=()=>`rcp_tactiques_${lower(user?.email)}_${cat}`;
+let tacFresh=false,wasTac=false,tacSide="att",tacData=null,tacTeam=0,tacMode="move",pickIdx=null,drag=null,drawing=null,tapK=null;
+const HINT={move:"Fais glisser les joueurs et le ballon. Touche une pastille rouge pour y mettre le prénom d'un enfant.",
+  run:"Course : pose le doigt sur le joueur et glisse jusqu'à l'endroit où il doit courir.",
+  pass:"Passe : pose le doigt sur le passeur et glisse jusqu'au receveur."};
+function tacLoad(){let d={};try{d=JSON.parse(localStorage.getItem(tacKey())||"{}")}catch{}
+  tacData={team:+d.team||0,n:+d.n||5,side:d.side==="def"?"def":"att",layouts:d.layouts&&typeof d.layouts==="object"?d.layouts:{}};tacTeam=tacData.team;tacSide=tacData.side}
+function tacSave(){tacData.team=tacTeam;tacData.side=tacSide;const l=tacData.layouts?.[layKey()];let redraw=false;
+  if(l&&Array.isArray(l.steps)&&l.steps[l.cur]){l.steps[l.cur]=snapK(l);redraw=autoRun(l)}
+  if(l)undoTrack(l);
+  try{localStorage.setItem(tacKey(),JSON.stringify(tacData))}catch{}pushEtat();if(redraw)drawTac();paintUndo()}
+/* Annuler : on garde les 40 derniers états du terrain affiché */
+let undo=[],uKey=null,uFull=null,uCanon=null;
+const canon=l=>JSON.stringify({...l,cur:0,name:0,red:l.red.map(r=>r.kid||null),blue:0,ball:0});
+function undoBase(){if(!tacData)return;const k=layKey();if(k===uKey)return;uKey=k;undo=[];const l=lay();uFull=JSON.stringify(l);uCanon=canon(l)}
+function undoTrack(l){const k=layKey(),cn=canon(l);
+  if(k===uKey&&uFull&&uCanon!==null&&cn!==uCanon){undo.push(uFull);if(undo.length>40)undo.shift()}
+  if(k!==uKey)undo=[];uKey=k;uCanon=cn;uFull=JSON.stringify(l)}
+function paintUndo(){const b=$("tacBack");if(b)b.disabled=!undo.length||playing}
+/* défense automatique : les bleus réagissent aux rouges et au ballon, étape après étape */
+function autoRun(l){
+  if(!l.auto||!Array.isArray(l.steps)||l.steps.length<2)return false;
+  const def=l.side==="def",D=def?"red":"blue",before=JSON.stringify(l[D]);
+  for(let i=1;i<l.steps.length;i++)l.steps[i][D]=defend(l.steps[i-1],l.steps[i],def);
+  if(l.cur>=1)l.steps[l.cur][D].forEach((p,j)=>{if(l[D][j]){l[D][j].x=p.x;l[D][j].y=p.y}});
+  return JSON.stringify(l[D])!==before;
+}
+// def = false : les rouges attaquent vers le haut, les bleus défendent ; def = true : l'inverse
+function defend(prev,st,def){
+  const A=def?"blue":"red",D=def?"red":"blue",s=def?1:-1;
+  const R=st[A],P=prev[D],B=st.ball,n=P.length,fix=new Set(Array.isArray(st.bf)?st.bf.filter(Number.isInteger):[]);
+  // porteur du ballon : le rouge le plus proche du ballon
+  let carrier=-1,dmin=2.5;R.forEach((r,i)=>{const d=Math.hypot(r.x-B.x,r.y-B.y);if(d<dmin){dmin=d;carrier=i}});
+  // les défenseurs vont à peu près aussi vite que l'attaque
+  const moved=Math.max(0,...R.map((r,i)=>prev[A][i]?Math.hypot(r.x-prev[A][i].x,r.y-prev[A][i].y):0),Math.hypot(B.x-prev.ball.x,B.y-prev.ball.y));
+  const V=Math.max(2,Math.min(8,moved*.8));
+  // défense en ligne : le 1er bleu en partant de la gauche prend le 1er rouge en partant de la gauche, etc.
+  let pool=[...Array(R.length).keys()];
+  if(n<R.length)pool=pool.sort((a,b)=>Math.hypot(R[a].x-B.x,R[a].y-B.y)-Math.hypot(R[b].x-B.x,R[b].y-B.y)).slice(0,n);
+  const di=[...Array(n).keys()].sort((a,b)=>P[a].x-P[b].x||a-b),ai=pool.sort((a,b)=>R[a].x-R[b].x||a-b);
+  const out=P.map(p=>({x:p.x,y:p.y}));
+  di.forEach((d,k)=>{
+    if(fix.has(d)&&st[D][d]){out[d]={x:st[D][d].x,y:st[D][d].y};return}
+    const a=ai[Math.min(k,ai.length-1)];if(a==null)return;
+    const r=R[a];let tx,ty,v=V;
+    if(a===carrier){tx=r.x;ty=r.y+s*2.3;v=V*1.25}                     // plaquage du porteur
+    else{tx=r.x+(B.x-r.x)*.2;ty=def?Math.max(r.y+3,B.y+1.2):Math.min(r.y-3,B.y-1.2)} // reste devant son vis-à-vis, côté intérieur
+    const dx=tx-P[d].x,dy=ty-P[d].y,dist=Math.hypot(dx,dy),f=dist>v?v/dist:1;
+    out[d]={x:P[d].x+dx*f,y:P[d].y+dy*f};
+  });
+  // les défenseurs ne se marchent pas dessus
+  for(let it=0;it<4;it++)for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){
+    const fa=fix.has(a),fb=fix.has(b);if(fa&&fb)continue;
+    const p=out[a],q=out[b],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
+    if(d<1.5){const ux=d>.01?dx/d:1,uy=d>.01?dy/d:0,m=(1.5-d)/(fa||fb?1:2);if(!fa){p.x-=ux*m;p.y-=uy*m}if(!fb){q.x+=ux*m;q.y+=uy*m}}
+  }
+  return out.map(p=>({x:Math.round(Math.max(1.2,Math.min(18.8,p.x))*10)/10,y:Math.round(Math.max(1.2,Math.min(34.8,p.y))*10)/10}));
+}
+const snapK=l=>{const bf=l.steps?.[l.cur]?.bf,x=snap(l);if(Array.isArray(bf)&&bf.length)x.bf=bf;return x};
+const snap=l=>({red:l.red.map(t=>({x:t.x,y:t.y})),blue:l.blue.map(t=>({x:t.x,y:t.y})),ball:{x:l.ball.x,y:l.ball.y}});
+function fitStep(st,l){
+  for(const k of ["red","blue"]){if(!Array.isArray(st[k]))st[k]=[];st[k]=st[k].slice(0,l[k].length);while(st[k].length<l[k].length)st[k].push({x:l[k][st[k].length].x,y:l[k][st[k].length].y});st[k]=st[k].map((p,i)=>okPt(p)?{x:+p.x,y:+p.y}:{x:l[k][i].x,y:l[k][i].y})}
+  if(!okPt(st.ball))st.ball={x:l.ball.x,y:l.ball.y};return st;
+}
+function applyStep(l,st){l.red.forEach((t,i)=>{t.x=st.red[i].x;t.y=st.red[i].y});l.blue.forEach((t,i)=>{t.x=st.blue[i].x;t.y=st.blue[i].y});l.ball={x:st.ball.x,y:st.ball.y}}
+const okPt=p=>p&&Number.isFinite(+p.x)&&Number.isFinite(+p.y);
+function lay(){
+  let l=tacData.layouts[layKey()];
+  if(!l||!Array.isArray(l.red)||!Array.isArray(l.blue)||!l.red.length){l=tacData.layouts[layKey()]=tacDefault(+tacData.n||5)}
+  l.side=tacSide;
+  if(!l.n)l.n=l.red.length;
+  if(!okPt(l.ball))l.ball={...BALL0};
+  if(!Array.isArray(l.arrows))l.arrows=[];
+  if(!Array.isArray(l.steps)||!l.steps.length){l.steps=[snap(l)];l.cur=0}
+  if(!(Number.isInteger(l.cur)&&l.cur>=0&&l.cur<l.steps.length))l.cur=0;
+  l.steps.forEach(st=>fitStep(st,l));
+  return l;
+}
+function setCount(n){
+  n=Math.max(1,Math.min(TAC_MAX,n));const l=lay();if(n===l.n)return;
+  l.steps[l.cur]=snapK(l);
+  const kids=l.red.map(t=>t.kid),d=tacDefault(n);
+  d.red.forEach((t,i)=>t.kid=kids[i]||null);d.ball=l.ball;d.arrows=l.arrows;
+  // chaque étape garde ses positions, les nouveaux joueurs prennent leur place de départ
+  d.steps=l.steps.map(st=>{const x=fitStep({red:st.red.slice(0,n),blue:st.blue.slice(0,n),ball:st.ball},d);const bf=(st.bf||[]).filter(i=>i<n);if(bf.length)x.bf=bf;return x});d.cur=l.cur;applyStep(d,d.steps[d.cur]);if(l.name)d.name=l.name;if(l.auto)d.auto=true;
+  tacData.layouts[layKey()]=d;tacData.n=n;tacSave();drawTac();
+}
+function setMode(m){tacMode=m;document.querySelectorAll("#tac [data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));$("tacHint").textContent=HINT[m]+(m==="move"&&tacSide==="def"?" En défense, les bleus attaquent vers ton en-but.":"");$("arrowTools").hidden=m==="move"}
+function renderTac(){
+  ["list","sheet","empty","quick","teams"].forEach(i=>$(i).hidden=true);
+  $("tac").hidden=false;$("back").hidden=false;$("back").textContent="← Équipes";$("sortBox").hidden=true;$("add").hidden=true;$("bTeams").hidden=true;$("bQuick").hidden=true;navUI();
+  if(!loaded)return;
+  if(!tacData||$("tac").dataset.cat!==cat){tacLoad();$("tac").dataset.cat=cat;setMode("move")}
+  const n=tCfg().n;if(tacTeam>=n)tacTeam=0;
+  $("tacTeam").innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}" ${i===tacTeam?"selected":""}>Équipe ${i+1}</option>`).join("");
+  // à chaque ouverture de l'onglet : une tactique neuve, 5 contre 5 en attaque (↶ ramène la précédente)
+  if(tacFresh){tacFresh=false;if(tacSide!=="att"){tacSave();tacSide="att"}newTactic(false)}
+  paintSaves();drawTac();
+}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent?.appendChild(e);return e}
+function txt(parent,x,y,s,size,fill,weight){const t=el("text",{x,y,"font-size":size,fill,"text-anchor":"middle","dominant-baseline":"central","font-weight":weight||700},parent);t.textContent=s;return t}
+function onTok(x,y){const l=lay();return [...l.red,...l.blue].some(t=>Math.hypot(t.x-x,t.y-y)<.05)}
+function arrowEl(parent,a,preview){
+  const pass=a.t==="pass",g=el("g",{opacity:preview?.75:1,"pointer-events":"none"},parent);
+  // les extrémités posées sur un joueur s'arrêtent au bord de la pastille
+  const dx=a.x2-a.x1,dy=a.y2-a.y1,len=Math.hypot(dx,dy)||1;
+  const c1=onTok(a.x1,a.y1)?1.4:0,c2=onTok(a.x2,a.y2)?1.6:.35;
+  if(c1+c2>len-.4)return g;
+  const x1=a.x1+dx/len*c1,y1=a.y1+dy/len*c1,x2=a.x2-dx/len*c2,y2=a.y2-dy/len*c2;
+  el("line",{x1,y1,x2,y2,stroke:"rgba(0,0,0,.45)","stroke-width":.42,"stroke-linecap":"round","stroke-dasharray":pass?".7 .45":"none"},g);
+  el("line",{x1,y1,x2,y2,stroke:pass?"#ffd34d":"#fff","stroke-width":.24,"stroke-linecap":"round","stroke-dasharray":pass?".7 .45":"none","marker-end":`url(#${pass?"hdY":"hdW"})`},g);
+  return g;
+}
+function drawTac(){
+  if(!tacData)return;
+  undoBase();setTimeout(paintUndo);
+  const svg=$("tacSvg");svg.innerHTML="";const l=lay();
+  const defs=el("defs",{},svg);
+  for(const [id,c] of [["hdW","#fff"],["hdY","#ffd34d"]]){const m=el("marker",{id,viewBox:"0 0 10 10",refX:"6",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:c,stroke:"rgba(0,0,0,.45)","stroke-width":"1"},m)}
+  // pelouse : un couloir vertical par joueur de la ligne
+  const lanes=Math.ceil(l.n/Math.ceil(l.n/7)),lw=20/lanes;
+  for(let i=0;i<lanes;i++)el("rect",{x:i*lw,y:0,width:lw+.02,height:36,fill:i%2?"#2e7d32":"#368c3d"},svg);
+  el("rect",{x:0,y:0,width:20,height:3,fill:"#1f5f25"},svg);el("rect",{x:0,y:33,width:20,height:3,fill:"#1f5f25"},svg);
+  const ln=y=>el("line",{x1:0,y1:y,x2:20,y2:y,stroke:"#fff","stroke-width":.14},svg);
+  el("rect",{x:.07,y:.07,width:19.86,height:35.86,fill:"none",stroke:"#fff","stroke-width":.14},svg);
+  ln(3);ln(33);ln(18);
+  for(const y of [3,33])el("line",{x1:8.6,y1:y,x2:11.4,y2:y,stroke:"#fff","stroke-width":.35},svg);
+  txt(svg,10,1.5,"EN-BUT ADVERSE",.85,"rgba(255,255,255,.75)");txt(svg,10,34.5,"EN-BUT RC PIERREFEU",.85,"rgba(255,255,255,.75)");
+  txt(svg,10,4.1,"Camp adverse",.75,"rgba(255,255,255,.5)",600);txt(svg,10,32.25,"Camp RC Pierrefeu",.75,"rgba(255,255,255,.5)",600);
+  document.querySelectorAll("#sideSeg [data-side]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.side===tacSide));b.disabled=playing});
+  $("tacN").textContent=l.n;$("tacMinus").disabled=l.n<=1;$("tacPlus").disabled=l.n>=TAC_MAX;
+  $("tacArrows").disabled=!l.arrows.length;
+  // joueurs
+  l.blue.forEach((t,i)=>{const g=el("g",{"data-tok":"b"+i,transform:`translate(${t.x} ${t.y})`},svg);
+    el("circle",{r:1.15,fill:"#1d4ed8",stroke:"#fff","stroke-width":.15},g);txt(g,0,0,String(i+1),.95,"#fff",800)});
+  const team=tGroups().g[tacTeam]||[];
+  l.red.forEach((t,i)=>{const g=el("g",{"data-tok":"r"+i,transform:`translate(${t.x} ${t.y})`},svg);
+    const p=t.kid?players.find(x=>x.id===t.kid):null;
+    el("circle",{r:1.3,fill:"#c8102e",stroke:p?"#fff":"#ffd34d","stroke-width":p?.15:.2,"stroke-dasharray":p?"none":".35 .2"},g);
+    txt(g,0,0,p?ini(p):"+",p?.85:1.3,"#fff",800);
+    if(p){const lab=txt(g,0,2.05,p.firstName,.8,"#fff",700);lab.setAttribute("stroke","#111");lab.setAttribute("stroke-width",".22");lab.setAttribute("paint-order","stroke");
+      if(!team.some(x=>x.id===p.id)){const w=txt(g,0,2.95,absSet.has(p.id)?"absent":"autre équipe",.55,"#ffd34d",700);w.setAttribute("stroke","#111");w.setAttribute("stroke-width",".18");w.setAttribute("paint-order","stroke")}}
+  });
+  // flèches au-dessus des joueurs (masquées pendant la lecture : les traînées les remplacent)
+  if(!playing)l.arrows.forEach(a=>arrowEl(svg,a));
+  paintSteps(l);
+  // ballon par-dessus
+  const bg=el("g",{"data-tok":"ball",transform:`translate(${l.ball.x} ${l.ball.y})`},svg);
+  el("circle",{r:1.15,fill:"transparent"},bg);
+  const bb=el("g",{transform:"rotate(-35)"},bg);
+  el("ellipse",{rx:.85,ry:.55,fill:"#f4efe6",stroke:"#111","stroke-width":.12},bb);
+  el("line",{x1:-.45,y1:0,x2:.45,y2:0,stroke:"#c8102e","stroke-width":.1},bb);
+  for(const x of [-.2,0,.2])el("line",{x1:x,y1:-.12,x2:x,y2:.12,stroke:"#c8102e","stroke-width":.07},bb);
+  // calque des traînées pendant la lecture (recréé si l'écran se redessine en cours de route)
+  if(playing)svg.insertBefore(el("g",{id:"trails","pointer-events":"none"}),svg.querySelector("[data-tok]"));
+}
+function svgPt(e){const svg=$("tacSvg"),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+const clampX=x=>Math.round(Math.max(.4,Math.min(19.6,x))*10)/10,clampY=y=>Math.round(Math.max(.4,Math.min(35.6,y))*10)/10;
+function tokPos(k){const l=lay();return k==="ball"?l.ball:l[k[0]==="r"?"red":"blue"][+k.slice(1)]}
+$("tacSvg").addEventListener("pointerdown",e=>{
+  if(playing)return;
+  const g=e.target.closest("[data-tok]");e.preventDefault();
+  try{$("tacSvg").setPointerCapture(e.pointerId)}catch{}
+  if(tacMode!=="move"){
+    const p=g?tokPos(g.dataset.tok):svgPt(e);
+    drawing={a:{x1:clampX(p.x),y1:clampY(p.y),x2:clampX(p.x),y2:clampY(p.y),t:tacMode},el:null};return;
+  }
+  if(!g)return;
+  drag={k:g.dataset.tok,g,sx:e.clientX,sy:e.clientY,moved:false};
+  if(drag.k==="ball"){const l=lay(),h=nearTok(l.ball.x,l.ball.y);drag.from={ball:{...l.ball},k:h&&h.d<1.9?h.k:null}}
+  // le porteur emmène le ballon avec lui
+  if(drag.k!=="ball"){const l=lay(),t=tokPos(drag.k),near=nearTok(l.ball.x,l.ball.y);
+    if(near&&near.k===drag.k&&near.d<1.9)drag.carry={dx:l.ball.x-t.x,dy:l.ball.y-t.y}}
+});
+$("tacSvg").addEventListener("pointermove",e=>{
+  if(drawing){const p=svgPt(e);drawing.a.x2=clampX(p.x);drawing.a.y2=clampY(p.y);drawing.el?.remove();drawing.el=arrowEl($("tacSvg"),drawing.a,true);return}
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;drag.moved=true;
+  const p=svgPt(e),t=tokPos(drag.k);
+  t.x=Math.round(Math.max(1.2,Math.min(18.8,p.x))*10)/10;t.y=Math.round(Math.max(1.2,Math.min(34.8,p.y))*10)/10;
+  drag.g.setAttribute("transform",`translate(${t.x} ${t.y})`);
+  if(drag.carry){const l=lay();l.ball={x:Math.round(Math.max(.8,Math.min(19.2,t.x+drag.carry.dx))*10)/10,y:Math.round(Math.max(.8,Math.min(35.2,t.y+drag.carry.dy))*10)/10};
+    $("tacSvg").querySelector('[data-tok="ball"]')?.setAttribute("transform",`translate(${l.ball.x} ${l.ball.y})`)}
+});
+function nearTok(x,y){const l=lay();let best=null;
+  for(const [arr,p] of [[l.red,"r"],[l.blue,"b"]])arr.forEach((t,i)=>{const d=Math.hypot(t.x-x,t.y-y);if(!best||d<best.d)best={k:p+i,t,d,red:p==="r"}});return best}
+// au rugby, la passe va vers l'arrière ou à plat (les rouges attaquent vers le haut, les bleus vers le bas)
+const fwd=(from,to,red)=>red?to.y<from.y-.3:to.y>from.y+.3;
+const warnFwd=()=>toast("⚠️ Passe en avant ! Au rugby, le receveur doit être derrière le porteur ou à sa hauteur");
+function magnet(){const l=lay(),n=nearTok(l.ball.x,l.ball.y);if(!n||n.d>2.6)return false;l.ball=holdPos(n.t,n.red);return true}
+const endDrag=e=>{
+  if(drawing){const d=drawing;drawing=null;d.el?.remove();
+    const l=lay(),near=[...l.red,...l.blue].map(t=>({t,d:Math.hypot(t.x-d.a.x2,t.y-d.a.y2)})).filter(o=>o.d<1.8&&!(Math.hypot(o.t.x-d.a.x1,o.t.y-d.a.y1)<.05)).sort((a,b)=>a.d-b.d)[0];
+    if(near){d.a.x2=near.t.x;d.a.y2=near.t.y}
+    if(e.type==="pointerup"&&Math.hypot(d.a.x2-d.a.x1,d.a.y2-d.a.y1)>=1.5){l.arrows.push(d.a);tacSave();
+      if(d.a.t==="pass"){const s0=nearTok(d.a.x1,d.a.y1);if(s0&&s0.d<2&&fwd({y:d.a.y1},{y:d.a.y2},s0.red))setTimeout(warnFwd,50)}}
+    drawTac();return}
+  if(!drag)return;const d=drag;drag=null;
+  if(d.moved){const l=lay();
+    if(d.carry)l.ball=holdPos(tokPos(d.k),d.k[0]==="r");
+    else if(d.k==="ball"&&magnet()&&d.from?.k){const n=nearTok(l.ball.x,l.ball.y);
+      // passe à un partenaire : on compare avec l'endroit d'où part le ballon (étape d'avant pendant une animation)
+      if(n.k!==d.from.k&&n.k[0]===d.from.k[0]&&fwd(l.cur>=1&&l.steps[l.cur-1]?l.steps[l.cur-1].ball:d.from.ball,l.ball,n.red))warnFwd()}
+    if(d.k==="ball"||d.carry){$("tacSvg").querySelector('[data-tok="ball"]')?.setAttribute("transform",`translate(${l.ball.x} ${l.ball.y})`)}
+    if(l.auto&&l.cur>=1&&(l.side==="def"?/^r\d+$/:/^b\d+$/).test(d.k)){const st=l.steps[l.cur],i=+d.k.slice(1);st.bf=[...new Set([...(st.bf||[]),i])];toast("Ce défenseur garde sa place pour cette étape")}
+    tacSave();tapK=null;return}
+  tapK=e.type==="pointerup"?d.k:null;
+};
+$("tacSvg").addEventListener("pointerup",endDrag);$("tacSvg").addEventListener("pointercancel",endDrag);
+$("tacSvg").addEventListener("click",()=>{const k=tapK;tapK=null;if(tacMode==="move"&&k&&k[0]==="r")openPick(+k.slice(1))});
+document.querySelectorAll("#tac [data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+function openPick(i){
+  pickIdx=i;const l=lay(),{g}=tGroups(),cur=l.red[i].kid;
+  const placed=id=>l.red.findIndex((t,j)=>j!==i&&t.kid===id);
+  const row=p=>{const v=avg(p.scores),k=placed(p.id);return`<button type="button" class="pick" data-pk="${esc(p.id)}" aria-current="${p.id===cur}"><span class="av" style="background:${p.color}">${esc(ini(p))}</span><span>${esc(nm(p))}${k>=0?`<small>déjà sur la pastille ${k+1} : sera échangé</small>`:""}</span>${chip(v)}</button>`};
+  const team=g[tacTeam]||[];
+  $("mpkT").textContent=`Pastille rouge ${i+1} · Équipe ${tacTeam+1}`;
+  $("pkList").innerHTML=team.length?`<div class="pickh">Équipe ${tacTeam+1}</div>`+team.map(row).join(""):`<p class="mut">Aucun enfant dans cette équipe.</p>`;
+  $("pkNone").hidden=!cur;open("mPick");
+}
+$("pkList").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;
+  const l=lay(),id=b.dataset.pk,j=l.red.findIndex((t,k)=>k!==pickIdx&&t.kid===id);
+  if(j>=0)l.red[j].kid=l.red[pickIdx].kid;l.red[pickIdx].kid=id;tacSave();close("mPick");drawTac()});
+$("pkNone").onclick=()=>{lay().red[pickIdx].kid=null;tacSave();close("mPick");drawTac()};
+$("tacTeam").addEventListener("change",e=>{tacTeam=+e.target.value;tacSave();drawTac()});
+$("sideSeg").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b||playing||b.dataset.side===tacSide)return;
+  tacSave();tacSide=b.dataset.side;tacSave();setMode(tacMode);drawTac();
+  toast(tacSide==="def"?"Défense : les bleus ont le ballon, tes joueurs défendent":"Attaque : tes joueurs ont le ballon")});
+$("tacReset").onclick=()=>{const l=lay(),d=tacDefault(l.n);l.red.forEach((t,i)=>{t.x=d.red[i].x;t.y=d.red[i].y});l.blue=d.blue;l.ball=d.ball;tacSave();drawTac()};
+$("tacClear").onclick=()=>{lay().red.forEach(t=>t.kid=null);tacSave();drawTac();toast("Pastilles vidées")};
+/* modèles d'exercices : r = rouges, b = bleus, ballon = "r0" (porté par le rouge 1) … */
+const MODELS=[
+ {name:"2 contre 1",side:"att",d:"Fixer le défenseur, puis passer à plat au partenaire qui arrive à l'extérieur.",steps:[
+  {r:[[9,26],[13,28]],b:[[10,15]],ball:"r0"},
+  {r:[[9.5,21],[13,23]],b:[[9.8,17.5]],ball:"r0"},
+  {r:[[9.6,21],[13,21]],b:[[9.6,18.7]],ball:"r1"},
+  {r:[[9.6,20.8],[14,5]],b:[[9.6,18.5]],ball:"r1"}]},
+ {name:"Passe et suis",side:"att",d:"Ligne en escalier : après sa passe, le passeur repasse derrière le receveur pour le soutenir.",steps:[
+  {r:[[5,25],[9,27],[13,29]],b:[],ball:"r0"},
+  {r:[[7,26.2],[9,25.5],[13,27.5]],b:[],ball:"r1"},
+  {r:[[9,27.2],[10.5,25.8],[13,25.5]],b:[],ball:"r2"},
+  {r:[[9.5,25.5],[11.5,24],[13.5,22]],b:[],ball:"r2"},
+  {r:[[10,23.8],[12,22.5],[14.5,22.6]],b:[],ball:"r1"}]},
+ {name:"Soutien du porteur",side:"att",d:"Les partenaires suivent derrière le porteur et arrivent lancés pour recevoir.",steps:[
+  {r:[[10,26],[7.5,28],[12.5,28]],b:[[8,15],[12,15]],ball:"r0"},
+  {r:[[10,21],[8,23],[12,23]],b:[[9.3,17.5],[11.5,17]],ball:"r0"},
+  {r:[[10,21],[8.5,22],[12.5,21]],b:[[10,18.7],[11.6,17.8]],ball:"r2"},
+  {r:[[10,20.8],[9.5,21],[15.5,8]],b:[[10,18.5],[12.8,14]],ball:"r2"}]},
+ {name:"Montée défensive",side:"def",d:"Tes joueurs montent ensemble en ligne et le défenseur en face du porteur plaque.",steps:[
+  {r:[[4,24],[8,24],[12,24],[16,24]],b:[[4.5,10.5],[8,12],[12,10.5],[16,9]],ball:"b1"},
+  {r:[[4.5,20.5],[8.5,20.5],[12,20.5],[15.5,20.5]],b:[[4.5,14],[8,15.5],[12,14],[16,12.5]],ball:"b1"},
+  {r:[[5,18.5],[8.7,18.7],[12,17.7],[15.6,18.3]],b:[[4.5,15],[8.2,15.3],[12,15.3],[15.8,13.5]],ball:"b2"},
+  {r:[[5,18.2],[8.8,18.6],[12.1,18.4],[15.4,17.6]],b:[[4.8,16],[8.5,16],[12.1,16.2],[15.8,14.5]],ball:"b2"}]}
+];
+$("models").innerHTML=MODELS.map((m,i)=>`<button type="button" class="model" data-model="${i}"><b>${m.side==="def"?"🛡️":"⚔️"} ${esc(m.name)}</b><span>${esc(m.d)}</span></button>`).join("");
+// met un exercice en étapes sur le terrain (les enfants déjà choisis restent sur les pastilles rouges)
+function loadSteps(steps,side,name,desc){
+  const kids=lay().red.map(t=>t.kid);
+  tacSave();tacSide=side;undoBase();
+  tacData.layouts[layKey()]={n:steps[0].red.length,side,name,red:steps[0].red.map((p,i)=>({...p,kid:kids[i]||null})),blue:steps[0].blue.map(p=>({...p})),ball:{...steps[0].ball},arrows:[],steps,cur:0,...(desc?{desc:String(desc).slice(0,300)}:{})};
+  tacData.n=steps[0].red.length;lay();tacSave();setMode("move");drawTac();
+}
+// nouvelle tactique : terrain de départ 5 contre 5, les enfants déjà choisis restent sur les pastilles rouges
+function newTactic(msg){
+  if(playing)stopPlay();undoBase();
+  const kids=lay().red.map(t=>t.kid);tacSave();
+  const d=tacDefault(5);d.red.forEach((t,i)=>t.kid=kids[i]||null);
+  tacData.layouts[layKey()]=d;tacData.n=5;lay();tacSave();setMode("move");drawTac();
+  if(msg){toast("Nouvelle tactique 5 contre 5 · ↶ pour revenir à la précédente");toField()}
+}
+$("tacNew").onclick=()=>newTactic(true);
+$("openAI").onclick=()=>{if(playing)stopPlay();open("mAI")};
+$("openModels").onclick=()=>{if(playing)stopPlay();open("mModels")};
+$("openSaves").onclick=()=>{if(playing)stopPlay();paintSaves($("tacSaved").value);open("mSaves")};
+const toField=()=>setTimeout(()=>$("tacTitle").hidden?$("tacSvg").scrollIntoView({behavior:"smooth",block:"start"}):$("tacTitle").scrollIntoView({behavior:"smooth",block:"start"}),60);
+$("models").addEventListener("click",e=>{const b=e.target.closest("[data-model]");if(!b||playing||!tacData)return;
+  const m=MODELS[+b.dataset.model],pt=([x,y])=>({x,y});
+  const steps=m.steps.map(s=>{const red=s.r.map(pt),blue=s.b.map(pt),own=s.ball[0]==="r",t=(own?red:blue)[+s.ball.slice(1)];return{red,blue,ball:holdPos(t,own)}});
+  loadSteps(steps,m.side,m.name,m.d);
+  close("mModels");toField();
+  toast(`« ${m.name} » sur le terrain : touche ▶ Lire`)});
+/* ---------- IA : créer un exercice à partir d'une phrase (Firebase AI Logic, Gemini) ---------- */
+const AI_SDK="https://www.gstatic.com/firebasejs/12.19.0/";
+const APPCHECK_SITE_KEY="6Lf6ykwuAAAAAIj-ED_MaFa3cpl6r9M3STailn_4";   // clé Fraud Defense / reCAPTCHA Enterprise (publique) : à remplir après la mise en place d'App Check
+const AI_MODELS=["gemini-3.6-flash","gemini-3.5-flash","gemini-3-flash","gemini-3-flash-preview","gemini-2.5-flash"];
+let aiSdk=null;
+async function aiLoad(){
+  if(aiSdk)return aiSdk;
+  // une petite appli Firebase séparée, chargée seulement à la première utilisation
+  const [A,AI,AC]=await Promise.all([import(AI_SDK+"firebase-app.js"),import(AI_SDK+"firebase-ai.js"),APPCHECK_SITE_KEY?import(AI_SDK+"firebase-app-check.js"):Promise.resolve(null)]);
+  const app=A.getApps().find(a=>a.name==="ia")||A.initializeApp(firebaseConfig,"ia");
+  if(AC)AC.initializeAppCheck(app,{provider:new AC.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),isTokenAutoRefreshEnabled:true});
+  aiSdk={AI,ai:AI.getAI(app,{backend:new AI.GoogleAIBackend()})};
+  return aiSdk;
+}
+const PT={type:"object",properties:{x:{type:"number"},y:{type:"number"}},required:["x","y"]};
+const AI_SCHEMA={type:"object",properties:{
+  nom:{type:"string"},explication:{type:"string"},mode:{type:"string",enum:["attaque","defense"]},
+  etapes:{type:"array",items:{type:"object",properties:{rouges:{type:"array",items:PT},bleus:{type:"array",items:PT},ballon:{type:"string"}},required:["rouges","bleus","ballon"]}}},
+  required:["nom","mode","etapes"]};
+function aiPrompt(txt){
+  const ages=CATS[cat]?.ages||[6,7];
+  return`Tu es éducateur dans une école de rugby (catégorie ${cat}, enfants de ${ages[0]} à ${ages[ages.length-1]} ans). Crée l'exercice demandé par le coach sous forme d'animation en étapes.
+
+DEMANDE DU COACH : ${txt}
+
+TERRAIN (coordonnées) : largeur x de 0 (gauche) à 20 (droite), longueur y de 0 (haut) à 36 (bas). En-but adverse en haut (y de 0 à 3), ligne médiane y = 18, en-but de notre club en bas (y de 33 à 36). Tous les joueurs restent entre x = 1 et 19, y = 1 et 35.
+ÉQUIPES : « rouges » = nos joueurs, « bleus » = les adversaires. Mode "attaque" : les rouges ont le ballon et avancent vers le haut (y diminue), les bleus défendent. Mode "defense" : les bleus ont le ballon et avancent vers le bas (y augmente), les rouges défendent.
+Si le coach ne précise pas le nombre de joueurs, mets ${lay().n} rouges et le nombre d'adversaires adapté à l'exercice (0 pour un exercice sans opposition).
+
+RÈGLES DU RUGBY À RESPECTER À CHAQUE ÉTAPE :
+- La passe va toujours vers l'arrière ou à plat : le receveur est derrière le passeur ou à sa hauteur (rouges : y du receveur ≥ y du passeur ; bleus : y du receveur ≤ y du passeur).
+- Les partenaires du porteur du ballon sont toujours derrière lui ou à sa hauteur, jamais devant.
+- Un défenseur qui plaque se place juste devant le porteur, à environ 2,3 d'écart, entre le porteur et son propre en-but.
+- Les joueurs restent espacés d'au moins 1,6, sauf au contact. Un enfant parcourt au maximum 6 unités entre deux étapes.
+
+FORMAT : 3 à 6 étapes (8 au maximum). L'étape 1 est la position de départ. Chaque étape donne la position de TOUS les joueurs, toujours dans le même ordre (même nombre de rouges et de bleus à chaque étape). « ballon » indique le porteur : r1 = 1er rouge, r2 = 2e rouge, b1 = 1er bleu… Pour une passe, change simplement le porteur à l'étape suivante. « nom » : titre court (4 mots au plus). « explication » : une phrase simple qu'on peut lire aux enfants. Écris « nom » et « explication » en français correct, avec les accents et les apostrophes.`}
+function aiParse(t){t=String(t||"");const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("JSON vide");return JSON.parse(t.slice(a,b+1))}
+// transforme la réponse en étapes et corrige ce qui ne respecte pas les règles
+function aiBuild(o){
+  const side=o.mode==="defense"?"def":"att",et=(Array.isArray(o.etapes)?o.etapes:[]).slice(0,10);
+  if(!et.length||!Array.isArray(et[0].rouges)||!et[0].rouges.length)throw new Error("réponse incomplète");
+  const nr=Math.min(TAC_MAX,et[0].rouges.length),nb=Math.min(TAC_MAX,Array.isArray(et[0].bleus)?et[0].bleus.length:0);
+  if(side==="def"&&!nb)throw new Error("réponse incomplète");
+  const cl=(v,a,b)=>Math.round(Math.max(a,Math.min(b,Number.isFinite(+v)?+v:(a+b)/2))*10)/10;
+  let fixes=0,prev=null;
+  const steps=et.map(e=>{
+    const conv=(arr,n,old)=>Array.from({length:n},(_,j)=>{const p=(Array.isArray(arr)?arr[j]:null)||old?.[j]||{x:10,y:18};return{x:cl(p.x,1,19),y:cl(p.y,1,35)}});
+    const red=conv(e.rouges,nr,prev?.red),blue=conv(e.bleus,nb,prev?.blue);
+    let m=/^\s*([rb])\s*(\d+)\s*$/i.exec(String(e.ballon||"")),h=m?{t:m[1].toLowerCase(),i:+m[2]-1}:null;
+    if(!h||!(h.t==="r"?red:blue)[h.i])h=prev?{...prev.h}:{t:side==="def"?"b":"r",i:0};
+    if(!(h.t==="r"?red:blue)[h.i])h={t:red.length?"r":"b",i:0};
+    const own=h.t==="r",team=own?red:blue,c=team[h.i],ahead=(y,ref)=>own?y<ref-.05:y>ref+.05;
+    // passe : le receveur ne doit pas être devant l'endroit d'où part le ballon
+    if(prev&&prev.h.t===h.t&&prev.h.i!==h.i){const ps=(own?prev.red:prev.blue)[prev.h.i];if(ps&&ahead(c.y,ps.y)){c.y=ps.y;fixes++}}
+    // partenaires du porteur : derrière lui ou à sa hauteur
+    team.forEach((q,j)=>{if(j!==h.i&&ahead(q.y,c.y)){q.y=c.y;fixes++}});
+    // joueurs trop collés : on les écarte sur le côté (sans changer leur hauteur, donc sans casser les règles)
+    const all=[...red.map((p,j)=>({p,t:"r",fix:own&&j===h.i})),...blue.map((p,j)=>({p,t:"b",fix:!own&&j===h.i}))];
+    for(let it=0;it<10;it++)for(let a=0;a<all.length;a++)for(let b=a+1;b<all.length;b++){
+      const A=all[a],B=all[b];if(A.fix&&B.fix)continue;
+      const min=A.t===B.t?(A.t==="r"?3.3:3):(A.fix||B.fix?2.3:2.9); // le plaqueur peut être au contact du porteur
+      const dy=B.p.y-A.p.y,dx=B.p.x-A.p.x,d=Math.hypot(dx,dy);if(d>=min)continue;
+      const need=Math.sqrt(Math.max(0,min*min-dy*dy))-Math.abs(dx);if(need<=0)continue;let sg=dx>=0?1:-1;if(B.p.x>=18.5)sg=-1;if(A.p.x<=1.5)sg=1;
+      if(A.fix){B.p.x+=sg*need}else if(B.fix){A.p.x-=sg*need}else{A.p.x-=sg*need/2;B.p.x+=sg*need/2}
+      A.p.x=Math.round(Math.max(1,Math.min(19,A.p.x))*10)/10;B.p.x=Math.round(Math.max(1,Math.min(19,B.p.x))*10)/10}
+    prev={red,blue,h};
+    return{red,blue,ball:holdPos(c,own)};
+  });
+  if(steps.length<2)throw new Error("réponse incomplète");
+  return{steps,side,fixes};
+}
+function aiErr(e){const s=String(e?.message||e||"");
+  if(/app.?check|attestation|recaptcha/i.test(s))return"L'IA n'est pas encore activée : il manque la protection App Check (voir la mise en place).";
+  if(/403|PERMISSION_DENIED|permission|not been used|is disabled|api.?key/i.test(s))return"L'IA n'est pas encore activée sur le projet Firebase (AI Logic).";
+  if(/429|quota|RESOURCE_EXHAUSTED/i.test(s))return"Trop de demandes pour l'instant (limite gratuite atteinte). Réessaie dans quelques minutes, ou demain.";
+  if(/JSON|incompl/i.test(s))return"L'IA a donné une réponse inutilisable. Reformule ta demande et réessaie.";
+  if(/fetch|network|import|load/i.test(s))return"Connexion à l'IA impossible. Vérifie le réseau et réessaie.";
+  return"L'IA n'a pas pu créer l'exercice. Réessaie ou reformule ta demande."}
+const aiMsg=t=>$("aiMsg").textContent=t;
+// ---- dictée : la reconnaissance vocale du téléphone, sinon un enregistrement transcrit par l'IA
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+let mic=null; // {kind:"sr"|"rec", stop()}
+$("aiMic").hidden=!(SR||canRec);
+function micUI(on,label){mic=on?mic:null;$("aiMic").classList.toggle("rec",!!on);$("aiMic").setAttribute("aria-pressed",String(!!on));$("aiMic").textContent=on?"⏹️ Arrêter":(label||"🎤 Dicter");$("aiGo").disabled=!!on}
+const micTxt=(base,t)=>((base?base+" ":"")+t).replace(/\s+/g," ").trimStart().slice(0,400);
+function micDone(){micUI(false);const t=$("aiTxt").value.trim();aiMsg(t?"Relis le texte (tu peux le corriger), puis touche ✨ Créer avec l'IA.":"Je n'ai rien entendu. Touche 🎤 et parle près du téléphone.")}
+function micSR(){
+  const r=new SR(),base=$("aiTxt").value.trim();let fin="",heard=false,failed=null;
+  r.lang="fr-FR";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onresult=e=>{if(mic?.r!==r)return;let tmp="";fin="";for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}heard=true;$("aiTxt").value=micTxt(base,fin+tmp)};
+  r.onerror=e=>{failed=e.error};
+  r.onend=()=>{if(mic?.r!==r)return;
+    if(failed==="not-allowed"&&!heard){micUI(false);aiMsg("Le micro est bloqué : autorise-le pour ce site dans les réglages du navigateur (cadenas à côté de l'adresse).");return}
+    if((failed==="service-not-allowed"||failed==="language-not-supported"||failed==="network")&&!heard&&canRec){micUI(false);micRec();return} // la dictée du navigateur ne marche pas ici : on passe par l'IA
+    if(failed&&failed!=="no-speech"&&failed!=="aborted"&&!heard){micUI(false);aiMsg("La dictée n'a pas marché. Réessaie, ou écris le texte.");return}
+    if(fin)$("aiTxt").value=micTxt(base,fin);micDone()};
+  mic={kind:"sr",r,stop:()=>r.stop()};micUI(true);aiMsg("🎙️ Je t'écoute… Décris l'exercice (sans prénoms d'enfants). La dictée s'arrête toute seule quand tu te tais.");
+  try{r.start()}catch{micUI(false);if(canRec)micRec()}
+}
+async function micRec(){
+  if(!navigator.onLine){aiMsg("Il faut du réseau pour la dictée.");return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{aiMsg("Le micro est bloqué : autorise-le pour ce site dans les réglages du navigateur (cadenas à côté de l'adresse).");return}
+  const type=["audio/ogg;codecs=opus","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported?.(t))||"";
+  const mr=new MediaRecorder(st,type?{mimeType:type}:{}),parts=[];let tm=null;
+  mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  mr.onstop=async()=>{clearTimeout(tm);st.getTracks().forEach(t=>t.stop());mic=null;$("aiMic").classList.remove("rec");$("aiMic").setAttribute("aria-pressed","false");
+    const blob=new Blob(parts,{type:(mr.mimeType||type||"audio/webm").split(";")[0]});
+    if(blob.size<2000){micDone();return}
+    $("aiMic").disabled=true;$("aiMic").textContent="✍️ J'écris…";aiMsg("L'IA met ta dictée par écrit…");
+    try{
+      const b64=await new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(",")[1]);f.onerror=ko;f.readAsDataURL(blob)});
+      const{AI,ai}=await aiLoad();let saved=null;try{saved=localStorage.getItem("rcp_ai_model")}catch{}
+      let out=null,err=null;
+      for(const name of [...new Set([saved,...AI_MODELS].filter(Boolean))]){
+        try{const r=await AI.getGenerativeModel(ai,{model:name,generationConfig:{temperature:0}}).generateContent([{text:"Transcris fidèlement en français ce que dit cet éducateur de rugby (avec les accents). Réponds uniquement par le texte transcrit, sans guillemets ni commentaire. S'il n'y a pas de parole, réponds par un texte vide."},{inlineData:{mimeType:blob.type,data:b64}}]);
+          out=r.response.text().trim().replace(/^["«\s]+|["»\s]+$/g,"");break}
+        catch(e){err=e;if(!/404|not.?found|not.?supported|429|quota|RESOURCE_EXHAUSTED/i.test(String(e?.message||e)))throw e}
+      }
+      if(out==null)throw err||new Error("pas de réponse");
+      $("aiTxt").value=micTxt($("aiTxt").value.trim(),out);$("aiMic").disabled=false;micDone();
+    }catch(e){console.warn("dictée",e);$("aiMic").disabled=false;micUI(false);aiMsg(aiErr(e).replace("créer l'exercice","comprendre la dictée"))}
+  };
+  mic={kind:"rec",stop:()=>mr.state!=="inactive"&&mr.stop()};micUI(true);
+  aiMsg("🎙️ J'enregistre… Décris l'exercice (sans prénoms d'enfants), puis touche ⏹️ Arrêter.");
+  mr.start();tm=setTimeout(()=>mic?.stop(),45000);
+}
+$("aiMic").onclick=()=>{if(mic){mic.stop();return}if(playing)stopPlay();SR?micSR():micRec()};
+// on coupe le micro si la fenêtre se ferme
+new MutationObserver(()=>{if(mic&&!$("mAI").classList.contains("open"))mic.stop()}).observe($("mAI"),{attributes:true,attributeFilter:["class","hidden","open"]});
+$("aiGo").onclick=async()=>{
+  const txt=$("aiTxt").value.trim().slice(0,400);if(!txt){$("aiTxt").focus();aiMsg("Écris d'abord ce que tu veux faire travailler.");return}
+  if(!navigator.onLine){aiMsg("Il faut du réseau pour créer avec l'IA.");return}
+  if(playing)stopPlay();
+  if(mic)return;$("aiGo").disabled=true;$("aiMic").disabled=true;$("aiGo").textContent="Création en cours…";aiMsg("L'IA prépare l'exercice, ça prend 10 à 30 secondes…");
+  try{
+    const{AI,ai}=await aiLoad();let out=null,err=null;
+    let saved=null;try{saved=localStorage.getItem("rcp_ai_model")}catch{}
+    const list=[...new Set([saved,...AI_MODELS].filter(Boolean))];
+    // d'abord avec le format imposé, puis en JSON simple si le modèle ne l'accepte pas
+    for(const strict of [true,false]){
+      for(const name of list){
+        try{
+          const gc={responseMimeType:"application/json",temperature:.4};if(strict)gc.responseJsonSchema=AI_SCHEMA;
+          const r=await AI.getGenerativeModel(ai,{model:name,generationConfig:gc}).generateContent(aiPrompt(txt));
+          out=r.response.text();try{localStorage.setItem("rcp_ai_model",name)}catch{}break;
+        }catch(e){err=e;if(!/404|not.?found|not.?supported|429|quota|RESOURCE_EXHAUSTED|400|INVALID_ARGUMENT/i.test(String(e?.message||e)))throw e}
+      }
+      if(out!=null||!/400|INVALID_ARGUMENT|schema/i.test(String(err?.message||err)))break;
+    }
+    if(out==null)throw err||new Error("pas de réponse");
+    const o=aiParse(out),{steps,side,fixes}=aiBuild(o),name=String(o.nom||"Exercice IA").trim().slice(0,40)||"Exercice IA";
+    loadSteps(steps,side,name,o.explication);
+    aiMsg(`✓ « ${name} »${o.explication?" : "+String(o.explication).slice(0,300):""}${fixes?` (${fixes} placement${fixes>1?"s":""} corrigé${fixes>1?"s":""} pour respecter les règles)`:""}. Touche ▶ Lire, modifie si besoin, puis enregistre. ↶ remet ton terrain d'avant.`);
+    toast(`« ${name} » sur le terrain : touche ▶ Lire`);close("mAI");toField();
+  }catch(e){console.warn("IA",e);aiMsg(aiErr(e))}
+  finally{$("aiGo").disabled=false;$("aiMic").disabled=false;$("aiGo").textContent="✨ Créer avec l'IA"}
+};
+// en refermant les outils avancés, le doigt revient sur « Déplacer »
+$("advFold").addEventListener("toggle",e=>{if(!e.target.open&&tacMode!=="move")setMode("move")});
+$("tacBack").onclick=()=>{if(playing||!undo.length)return;
+  const prev=undo.pop(),l=JSON.parse(prev);tacData.layouts[layKey()]=l;tacData.n=+l.n||tacData.n;uFull=prev;uCanon=canon(l);
+  tacSave();drawTac();toast(undo.length?"Annulé":"Annulé · plus rien à annuler")};
+$("tacArrows").onclick=()=>{lay().arrows=[];tacSave();drawTac();toast("Flèches effacées")};
+$("tacMinus").onclick=()=>setCount(lay().n-1);
+$("tacPlus").onclick=()=>setCount(lay().n+1);
+
+/* ---------- animation : étapes, lecture, clip vidéo ---------- */
+let playing=false,playRaf=0;
+const MOVE=1067,HOLD=457,LEAD=533,TAIL=686;
+function paintSteps(l){
+  $("steps").innerHTML=l.steps.map((_,i)=>`<button type="button" data-step="${i}" aria-pressed="${i===l.cur}" aria-label="Étape ${i+1}">${i+1}</button>`).join("")+`<button type="button" class="add" id="stepAdd">+ Étape</button>`;
+  $("stepInfo").textContent=l.steps.length>1?`Étape ${l.cur+1} sur ${l.steps.length}`:"Une seule étape";
+  $("aniGuide").hidden=l.steps.length>1;
+  $("tacTitle").hidden=!l.name;if(l.name)$("tacTitle").innerHTML=`📋 <b>${esc(l.name)}</b>${l.desc?" — "+esc(l.desc):""}`;
+  $("aniAuto").setAttribute("aria-pressed",String(!!l.auto));
+  $("aniAuto").textContent=l.side==="def"?"🔴 Défense automatique (tes joueurs)":"🔵 Défense automatique (bleus)";
+  $("autoHint").textContent=l.side==="def"?"Tes joueurs défendent tout seuls à partir de l'étape 2 : bouge les bleus et le ballon. Chacun monte sur son vis-à-vis et le plus proche du porteur va plaquer.":"Les bleus défendent tout seuls à partir de l'étape 2 : bouge tes joueurs et le ballon. Chacun monte sur son vis-à-vis et le plus proche du porteur va plaquer.";$("aniAuto").disabled=playing;$("autoHint").hidden=!l.auto;
+  $("aniDel").hidden=l.steps.length<2;$("aniDel").disabled=playing;$("aniPlay").disabled=l.steps.length<2&&!playing;$("aniClip").disabled=l.steps.length<2||playing;
+  $("steps").querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function goStep(k){const l=lay();if(k===l.cur||!l.steps[k])return;l.steps[l.cur]=snapK(l);l.cur=k;applyStep(l,l.steps[k]);tacSave();drawTac()}
+$("steps").addEventListener("click",e=>{if(playing)return;
+  if(e.target.closest("#stepAdd")){const l=lay();if(l.steps.length>=30){toast("30 étapes au maximum");return}l.steps[l.cur]=snapK(l);l.steps.splice(l.cur+1,0,snap(l));l.cur++;tacSave();drawTac();
+    toast(`Étape ${l.cur+1} : déplace les joueurs et le ballon`);return}
+  const b=e.target.closest("[data-step]");if(b)goStep(+b.dataset.step)});
+$("aniDel").onclick=()=>{const l=lay();if(l.steps.length<2||playing)return;
+  ask(`Supprimer l'étape ${l.cur+1} ?`,"Les positions de cette étape seront effacées.",()=>{l.steps.splice(l.cur,1);l.cur=Math.max(0,l.cur-1);autoRun(l);applyStep(l,l.steps[l.cur]);
+    // la sauvegarde ne doit pas recopier l'étape supprimée
+    try{localStorage.setItem(tacKey(),JSON.stringify(tacData))}catch{};pushEtat();drawTac()},"Supprimer")};
+$("aniAuto").onclick=()=>{if(playing)return;const l=lay();l.auto=!l.auto;
+  if(l.auto){l.steps.forEach(st=>delete st.bf);l.steps[l.cur]=snapK(l);autoRun(l);applyStep(l,l.steps[l.cur])}
+  tacSave();drawTac();
+  const who=l.side==="def"?"tes joueurs":"les bleus",att=l.side==="def"?"les bleus":"les rouges";
+  toast(l.auto?(l.steps.length>1?`Maintenant, ${who} défendent tout seuls`:`Ajoute une étape et bouge ${att} : ${who} vont réagir`):`Tu places de nouveau ${who} à la main`)};
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const mix=(a,b,e)=>({x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e});
+function frameAt(steps,t){
+  const segs=steps.length-1,total=LEAD+segs*(MOVE+HOLD)+TAIL;
+  if(t<LEAD)return{st:steps[0],from:null,total,idx:0};
+  const u=t-LEAD,seg=Math.floor(u/(MOVE+HOLD));
+  if(seg>=segs)return{st:steps[segs],from:steps[segs-1],to:steps[segs],total,idx:segs,done:t>=total};
+  const e=ease(Math.min(1,(u-seg*(MOVE+HOLD))/MOVE)),a=steps[seg],b=steps[seg+1];
+  return{st:{red:a.red.map((p,i)=>mix(p,b.red[i],e)),blue:a.blue.map((p,i)=>mix(p,b.blue[i],e)),ball:mix(a.ball,b.ball,e)},from:a,to:b,total,idx:e>=1?seg+1:seg};
+}
+function paintFrame(f){
+  const svg=$("tacSvg");
+  f.st.red.forEach((p,i)=>svg.querySelector(`[data-tok="r${i}"]`)?.setAttribute("transform",`translate(${p.x} ${p.y})`));
+  f.st.blue.forEach((p,i)=>svg.querySelector(`[data-tok="b${i}"]`)?.setAttribute("transform",`translate(${p.x} ${p.y})`));
+  svg.querySelector('[data-tok="ball"]')?.setAttribute("transform",`translate(${f.st.ball.x} ${f.st.ball.y})`);
+  const tr=svg.querySelector("#trails");if(!tr)return;tr.replaceChildren();
+  if(!f.from)return;
+  const line=(a,b,c,dash)=>{if(Math.hypot(b.x-a.x,b.y-a.y)<.25)return;
+    el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:"rgba(0,0,0,.35)","stroke-width":.32,"stroke-linecap":"round","stroke-dasharray":dash?".6 .4":"none"},tr);
+    el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:c,"stroke-width":.18,"stroke-linecap":"round","stroke-dasharray":dash?".6 .4":"none"},tr)};
+  f.from.red.forEach((a,i)=>line(a,f.st.red[i],"#fff"));
+  f.from.blue.forEach((a,i)=>line(a,f.st.blue[i],"#9db8ff"));
+  // pointillés jaunes seulement si le ballon change de mains (passe ou coup de pied), pas quand le porteur court avec
+  if(!carried(f.from,f.to||f.st))line(f.from.ball,f.st.ball,"#ffd34d",true);
+}
+// le ballon est porté si un même joueur l'a contre lui au début et à la fin du mouvement
+function carried(a,b){
+  for(const k of ["red","blue"])for(let i=0;i<a[k].length;i++){const p=a[k][i],q=b[k][i];if(!q)continue;
+    const ax=a.ball.x-p.x,ay=a.ball.y-p.y,bx=b.ball.x-q.x,by=b.ball.y-q.y;
+    // contre lui au début et à la fin, et le ballon garde la même place par rapport à lui (ou change juste de côté)
+    if(Math.hypot(ax,ay)<2.2&&Math.hypot(bx,by)<2.2&&(Math.hypot(bx-ax,by-ay)<1.2||Math.abs(by-ay)<.3))return true}
+  return false}
+function startPlayDraw(){
+  const l=lay();l.steps[l.cur]=snapK(l);
+  playing=true;drawTac();
+  return l.steps.map(st=>JSON.parse(JSON.stringify(st)));
+}
+function stopPlay(){cancelAnimationFrame(playRaf);if(!playing)return;playing=false;$("aniPlay").textContent="▶ Lire";$("aniPlay").setAttribute("aria-pressed","false");const l=lay();applyStep(l,l.steps[l.cur]);drawTac()}
+$("aniPlay").onclick=()=>{
+  if(playing){stopPlay();return}
+  const steps=startPlayDraw();if(steps.length<2){stopPlay();return}
+  $("aniPlay").textContent="⏹ Arrêter";$("aniPlay").setAttribute("aria-pressed","true");$("aniPlay").disabled=false;
+  const t0=performance.now();
+  const tick=now=>{if(!playing)return;const f=frameAt(steps,now-t0);paintFrame(f);$("stepInfo").textContent=`Lecture : étape ${f.idx+1} sur ${steps.length}`;
+    if(f.done){stopPlay();return}playRaf=requestAnimationFrame(tick)};
+  playRaf=requestAnimationFrame(tick);
+};
+function clipType(){const t=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];return t.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||""}
+async function svgFrameImg(){
+  const svg=$("tacSvg").cloneNode(true);
+  svg.setAttribute("xmlns",NS);svg.setAttribute("width","680");svg.setAttribute("height","1224");
+  svg.querySelectorAll("text").forEach(t=>{if(t.getAttribute("fill")==="#ffd34d")t.remove();else t.setAttribute("font-family","Arial, Helvetica, sans-serif")});
+  return loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+}
+$("aniClip").onclick=async()=>{
+  const type=clipType();
+  if(!type||!HTMLCanvasElement.prototype.captureStream){toast("Ce téléphone ne permet pas de créer une vidéo");return}
+  const l=lay();if(l.steps.length<2){toast("Ajoute au moins une étape");return}
+  const name=l.name||"Action",team=`Équipe ${tacTeam+1} · ${cat} · ${tacSide==="def"?"Défense":"Attaque"}`;
+  let logo=null;try{logo=await loadImg(document.querySelector("header img").src)}catch{}
+  const W=720,H=1374,c=document.createElement("canvas");c.width=W;c.height=H;c.id="clipCanvas";document.body.appendChild(c);
+  const ctx=c.getContext("2d");
+  const head=(idx,n)=>{ctx.fillStyle="#111";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#c8102e";ctx.beginPath();ctx.moveTo(500,0);ctx.lineTo(552,0);ctx.lineTo(486,120);ctx.lineTo(434,120);ctx.fill();
+    ctx.fillStyle="#8e0b20";ctx.beginPath();ctx.moveTo(574,0);ctx.lineTo(592,0);ctx.lineTo(526,120);ctx.lineTo(508,120);ctx.fill();
+    ctx.fillStyle="#c8102e";ctx.fillRect(0,116,W,4);
+    let tx=24;if(logo){const h=80,w=logo.width*h/logo.height;ctx.drawImage(logo,18,20,w,h);tx=32+w}
+    ctx.fillStyle="#fff";ctx.font="800 42px 'Barlow Condensed', Arial, sans-serif";ctx.fillText(name,tx,62,W-tx-24);
+    ctx.fillStyle="#d9cfcf";ctx.font="600 22px Barlow, Arial, sans-serif";ctx.fillText(`RC Pierrefeu · ${team}`,tx,96,W-tx-24);
+    ctx.fillStyle="#fff";ctx.font="700 22px Barlow, Arial, sans-serif";ctx.textAlign="right";ctx.fillText(`Étape ${idx+1}/${n}`,W-20,H-22);ctx.textAlign="left"};
+  const steps=startPlayDraw();
+  $("aniPlay").disabled=true;
+  head(0,steps.length);ctx.drawImage(await svgFrameImg(),20,130,680,1224);
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3000000}),chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(r=>rec.onstop=r);
+  rec.start(250);
+  const t0=performance.now();let f,last=-1;
+  try{
+    do{
+      f=frameAt(steps,performance.now()-t0);paintFrame(f);
+      const img=await svgFrameImg();head(f.idx,steps.length);ctx.drawImage(img,20,130,680,1224);
+      const pc=Math.min(99,Math.round((performance.now()-t0)/f.total*100));if(pc!==last&&pc%10===0){last=pc;toast(`Création du clip… ${pc} %`)}
+      await new Promise(r=>requestAnimationFrame(r));
+    }while(!f.done&&playing);
+  }catch{}
+  rec.stop();await stopped;c.remove();stopPlay();
+  if(!chunks.length){toast("La vidéo n'a pas pu être créée");return}
+  const ext=type.startsWith("video/mp4")?"mp4":"webm",blob=new Blob(chunks,{type:type.split(";")[0]});
+  const file=new File([blob],fileName(name).replace(/^tactique-/,"clip-").replace(/\.png$/,"."+ext),{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:`Clip « ${name} »`,text:`${name} · ${team} · RC Pierrefeu`});return}
+    catch(e){if(e?.name==="AbortError")return}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+  toast("Clip téléchargé : envoie-le depuis ta galerie ou tes fichiers");
+};
+
+/* image du schéma : partage et impression */
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+function wrapText(ctx,text,maxW){const out=[];let line="";for(const w of text.split(" ")){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+async function tacCanvas(){
+  drawTac();
+  const l=lay(),name=l.name||"Tactique",team=`Équipe ${tacTeam+1} · ${cat} · ${tacSide==="def"?"Défense":"Attaque"}`;
+  const svg=$("tacSvg").cloneNode(true);
+  svg.setAttribute("xmlns",NS);svg.setAttribute("width","900");svg.setAttribute("height","1620");
+  svg.querySelectorAll("text").forEach(t=>{if(t.getAttribute("fill")==="#ffd34d")t.remove();else t.setAttribute("font-family","Arial, Helvetica, sans-serif")});
+  const field=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+  let logo=null;try{logo=await loadImg($("tacLogo")?.src||document.querySelector("header img").src)}catch{}
+  const kids=l.red.map(t=>t.kid&&players.find(p=>p.id===t.kid)).filter(Boolean).map(nm);
+  const W=1000,c=document.createElement("canvas"),ctx=c.getContext("2d");
+  ctx.font="500 30px Barlow, Arial, sans-serif";
+  const roster=wrapText(ctx,kids.length?"Joueurs : "+kids.join(", "):"Joueurs : à placer",900);
+  const runs=l.arrows.filter(a=>a.t==="run").length,passes=l.arrows.length-runs;
+  const H=170+20+1620+80+roster.length*42+70;
+  c.width=W;c.height=H;
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  // bandeau du club
+  ctx.fillStyle="#111";ctx.fillRect(0,0,W,170);
+  ctx.fillStyle="#c8102e";ctx.beginPath();ctx.moveTo(690,0);ctx.lineTo(760,0);ctx.lineTo(670,170);ctx.lineTo(600,170);ctx.fill();
+  ctx.fillStyle="#8e0b20";ctx.beginPath();ctx.moveTo(790,0);ctx.lineTo(815,0);ctx.lineTo(725,170);ctx.lineTo(700,170);ctx.fill();
+  ctx.fillStyle="#c8102e";ctx.fillRect(0,164,W,6);
+  let tx=40;if(logo){const h=110,w=logo.width*h/logo.height;ctx.drawImage(logo,30,28,w,h);tx=50+w}
+  ctx.fillStyle="#fff";ctx.font="800 58px 'Barlow Condensed', Arial, sans-serif";ctx.fillText(name,tx,88,W-tx-40);
+  ctx.fillStyle="#d9cfcf";ctx.font="600 30px Barlow, Arial, sans-serif";ctx.fillText(`RC Pierrefeu · ${team}`,tx,132,W-tx-40);
+  // terrain
+  ctx.drawImage(field,50,190,900,1620);
+  // légende
+  let y=190+1620+50;ctx.font="600 28px Barlow, Arial, sans-serif";ctx.fillStyle="#333";ctx.lineWidth=6;
+  ctx.strokeStyle="#222";ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(60,y-9);ctx.lineTo(120,y-9);ctx.stroke();ctx.fillText(`Course${runs?" ("+runs+")":""}`,132,y);
+  ctx.strokeStyle="#d4a000";ctx.setLineDash([14,9]);ctx.beginPath();ctx.moveTo(330,y-9);ctx.lineTo(390,y-9);ctx.stroke();ctx.setLineDash([]);ctx.fillText(`Passe${passes?" ("+passes+")":""}`,402,y);
+  ctx.fillStyle="#c8102e";ctx.beginPath();ctx.arc(620,y-9,14,0,7);ctx.fill();ctx.fillStyle="#333";ctx.fillText("RC Pierrefeu",644,y);
+  ctx.fillStyle="#1d4ed8";ctx.beginPath();ctx.arc(840,y-9,14,0,7);ctx.fill();ctx.fillStyle="#333";ctx.fillText("Adverse",864,y);
+  // joueurs
+  ctx.font="500 30px Barlow, Arial, sans-serif";ctx.fillStyle="#111";roster.forEach((r,i)=>ctx.fillText(r,50,y+58+i*42));
+  ctx.font="500 22px Barlow, Arial, sans-serif";ctx.fillStyle="#888";
+  ctx.fillText(`RC Pierrefeu · école de rugby · ${new Date().toLocaleDateString("fr-FR")}`,50,H-28);
+  return{c,name,team};
+}
+const fileName=n=>`tactique-${String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"rc-pierrefeu"}.png`;
+$("tacShare").onclick=async()=>{
+  try{
+    toast("Préparation de l'image…");
+    const{c,name,team}=await tacCanvas();
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const file=new File([blob],fileName(name),{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:`Tactique « ${name} »`,text:`Tactique « ${name} » · ${team} · RC Pierrefeu`});return}
+      catch(e){if(e?.name==="AbortError")return}
+    }
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    toast("Image téléchargée : envoie-la depuis ta galerie ou tes fichiers");
+  }catch{toast("Impossible de créer l'image")}
+};
+$("tacPrint").onclick=async()=>{
+  try{
+    const{c,name}=await tacCanvas();
+    const img=new Image();img.alt=`Tactique ${name}`;img.src=c.toDataURL("image/png");
+    await img.decode().catch(()=>{});
+    $("printArea").replaceChildren(img);
+    setTimeout(()=>window.print(),50);
+  }catch{toast("Impression impossible")}
+};
+addEventListener("afterprint",()=>$("printArea").replaceChildren());
+
+/* tactiques enregistrées (sur le téléphone de chaque coach) */
+function getSaves(){try{const a=JSON.parse(localStorage.getItem(savesKey())||"[]");return Array.isArray(a)?a.filter(x=>x&&x.name&&x.layout):[]}catch{return[]}}
+function putSaves(a){try{localStorage.setItem(savesKey(),JSON.stringify(a.slice(0,40)));return true}catch{toast("Mémoire du téléphone pleine");return false}}
+function paintSaves(sel){
+  const a=getSaves().sort((x,y)=>x.name.localeCompare(y.name));
+  $("tacSavedRow").hidden=!a.length;$("tacNoSave").hidden=!!a.length;$("savesSum").textContent=a.length?`Mes tactiques (${a.length})`:"Mes tactiques";
+  $("tacSaved").innerHTML=a.map(x=>`<option value="${esc(x.name)}" ${x.name===sel?"selected":""}>${x.layout?.side==="def"?"🛡️ ":"⚔️ "}${esc(x.name)} · ${new Date(+x.at||0).toLocaleDateString("fr-FR")}</option>`).join("");
+}
+$("tacSave").onclick=()=>{$("tnName").value=$("tacSaved").value||"";open("mTacName")};
+$("fTacName").addEventListener("submit",e=>{e.preventDefault();
+  const name=$("tnName").value.trim().slice(0,40);if(!name)return;
+  lay().name=name;tacSave();
+  const a=getSaves(),i=a.findIndex(x=>x.name.toLowerCase()===name.toLowerCase()),item={name,at:Date.now(),layout:JSON.parse(JSON.stringify(lay()))};
+  if(i>=0)a[i]=item;else a.push(item);
+  if(putSaves(a)){sendSave(cat,item);close("mTacName");
+    // terrain remis en position de départ (mêmes enfants, même nombre de joueurs, même mode)
+    if(playing)stopPlay();
+    const l=lay(),d=tacDefault(l.n);d.red.forEach((t,i)=>t.kid=l.red[i]?.kid??null);if(l.auto)d.auto=true;
+    tacData.layouts[layKey()]=d;lay();tacSave();setMode("move");drawTac();
+    paintSaves(name);toast(`« ${name} » ${i>=0?"mise à jour":"enregistrée"} · terrain remis au départ`)}
+});
+$("tacOpen").onclick=()=>{const name=$("tacSaved").value,x=getSaves().find(t=>t.name===name);if(!x)return;
+  tacSide=x.layout.side==="def"?"def":"att";tacData.layouts[layKey()]=JSON.parse(JSON.stringify(x.layout));tacData.n=lay().n;tacSave();setMode(tacMode);drawTac();toast(`« ${name} » ouverte pour l'Équipe ${tacTeam+1} (${tacSide==="def"?"défense":"attaque"})`);close("mSaves");toField()};
+$("tacDel").onclick=()=>{const name=$("tacSaved").value;if(!name)return;
+  ask(`Supprimer « ${name} » ?`,"Cette tactique enregistrée sera effacée de ton téléphone.",()=>{putSaves(getSaves().filter(t=>t.name!==name));deleteDoc(doc(db,"coaches",me(),"tactiques",saveId(cat,name))).catch(()=>{});paintSaves();toast("Tactique supprimée")},"Supprimer")};
+
+/* ---------- réglages du coach : sur le téléphone ET dans son compte ---------- */
+const me=()=>lower(user?.email);
+const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??d}catch{return d}};
+const etatKeys=(c,e=me())=>({eq:`rcp_equipes_${e}_${c}`,ov:`rcp_equipes_modifs_${e}_${c}`,tac:`rcp_tactique_${e}_${c}`,sv:`rcp_tactiques_${e}_${c}`,at:`rcp_etat_at_${e}_${c}`,ok:`rcp_sync_${e}_${c}`});
+const hid=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const saveId=(c,name)=>c+"_"+hid(lower(name));
+function sendSave(c,x){setDoc(doc(db,"coaches",me(),"tactiques",saveId(c,x.name)),JSON.parse(JSON.stringify({cat:c,name:x.name,at:+x.at||Date.now(),layout:x.layout}))).catch(()=>{})}
+function pushEtat(){if(!cat||!user||!db)return;try{localStorage.setItem(etatKeys(cat).at,String(Date.now()))}catch{}
+  if(syncT&&syncCat!==cat)flushEtat();clearTimeout(syncT);syncCat=cat;syncEm=me();syncT=setTimeout(flushEtat,1200)}
+function flushEtat(){if(!syncT)return;clearTimeout(syncT);syncT=null;const c=syncCat,em=syncEm;if(!c||!em||!db)return;const k=etatKeys(c,em);
+  const d={at:+localStorage.getItem(k.at)||Date.now(),equipes:lsJ(k.eq,{}),modifs:lsJ(k.ov,{}),tactique:lsJ(k.tac,{})};
+  setDoc(doc(db,"coaches",em,"etat",c),JSON.parse(JSON.stringify(d))).catch(()=>{})}
+addEventListener("pagehide",flushEtat);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushEtat()});
+function watchCoach(c){
+  const k=etatKeys(c);
+  etatUnsub=onSnapshot(doc(db,"coaches",me(),"etat",c),d=>{
+    if(cat!==c||d.metadata?.hasPendingWrites)return;
+    const server=!d.metadata?.fromCache,first=!localStorage.getItem(k.ok);
+    if(server)try{localStorage.setItem(k.ok,"1")}catch{}
+    if(!d.exists()){ // première synchro : on envoie ce que le téléphone a déjà
+      if(server&&first&&[k.eq,k.ov,k.tac].some(x=>localStorage.getItem(x))){syncCat=c;syncEm=me();syncT=1;flushEtat()}return}
+    const r=d.data();if(!(+r.at>(+localStorage.getItem(k.at)||0))||(syncT&&syncCat===c))return;
+    try{localStorage.setItem(k.eq,JSON.stringify(r.equipes||{}));localStorage.setItem(k.ov,JSON.stringify(r.modifs||{}));localStorage.setItem(k.tac,JSON.stringify(r.tactique||{}));localStorage.setItem(k.at,String(+r.at))}catch{}
+    $("teams").dataset.cat="";
+    uKey=null;if(sel==="tactique"){if(!playing&&!drag&&!drawing){tacData=null;$("tac").dataset.cat="";renderTac()}}else{tacData=null;$("tac").dataset.cat=""}
+    if(sel==="equipes")renderTeams();
+  },()=>{});
+  savesUnsub=onSnapshot(collection(db,"coaches",me(),"tactiques"),s=>{
+    if(cat!==c)return;
+    const server=!s.metadata?.fromCache,first=!localStorage.getItem(k.ok+"_t");
+    if(server)try{localStorage.setItem(k.ok+"_t","1")}catch{}
+    const mine=s.docs.map(x=>x.data()).filter(x=>x&&x.cat===c&&x.name&&x.layout);
+    if(!mine.length&&server&&first&&getSaves().length){getSaves().forEach(x=>sendSave(c,x));return}
+    try{localStorage.setItem(k.sv,JSON.stringify(mine.map(x=>({name:x.name,at:x.at,layout:x.layout}))))}catch{}
+    if(sel==="tactique")paintSaves($("tacSaved").value);
+  },()=>{});
+}
+
+/* ---------- déconnexion : rien ne reste sur le téléphone ---------- */
+async function logout(){
+  flushEtat();
+  if(db){const ok=await Promise.race([waitForPendingWrites(db).then(()=>true,()=>true),new Promise(r=>setTimeout(()=>r(false),navigator.onLine?6000:300))]);
+    if(!ok){ask("Des données ne sont pas encore envoyées","Le téléphone est hors connexion ou le réseau est lent : des notes ou des tactiques n'ont pas encore été envoyées. En te déconnectant maintenant, elles seront perdues. Retrouve du réseau puis réessaie.",doLogout,"Se déconnecter quand même");return}}
+  doLogout();
+}
+async function doLogout(){
+  toast("Déconnexion…");
+  try{await signOut(auth)}catch{}
+  try{await terminate(db);await clearIndexedDbPersistence(db)}catch{}
+  try{Object.keys(localStorage).filter(k=>k.startsWith("rcp_")).forEach(k=>localStorage.removeItem(k))}catch{}
+  location.replace(location.pathname);
+}
+
+/* ---------- rappel de sauvegarde (administrateur) ---------- */
+async function loadBackup(){lastBk=null;if(member?.role==="admin"){try{const d=await getDoc(doc(db,"meta","backup"));lastBk=d.exists()?(+d.data().at||0):0}catch{lastBk=null}}paintBk()}
+function paintBk(){
+  const adm=member?.role==="admin"&&lastBk!==null,days=lastBk?Math.floor((Date.now()-lastBk)/864e5):0;
+  $("bk").hidden=!(adm&&(lastBk===0||days>=30)&&(!$("vHome").hidden||!$("vCats").hidden||!$("vAccess").hidden));
+  $("bkTxt").textContent=lastBk?`💾 Dernière sauvegarde il y a ${days} jours : pense à en refaire une.`:"💾 Aucune sauvegarde des données pour l'instant : fais-en une.";
+  $("bkInfo").textContent=lastBk?`Dernière sauvegarde : le ${new Date(lastBk).toLocaleDateString("fr-FR")}.`:adm?"Aucune sauvegarde enregistrée pour l'instant.":"";
+}
+$("bkGo").onclick=()=>$("bExport").click();
+
+/* ---------- gestion des accès ---------- */
+$("aCats").innerHTML=Object.keys(CATS).map(k=>`<label><input type="checkbox" value="${k}">${k}</label>`).join("");
+let unsubK=[];
+function roleUI(){$("aCatsF").hidden=$("aRole").value!=="coach"}
+$("aRole").addEventListener("change",roleUI);roleUI();
+function openAccess(){
+  if(unsubM)return;
+  const ur=onSnapshot(collection(db,"requests"),s=>{
+    const list=s.docs.map(d=>({email:d.id,...d.data()})).sort((a,b)=>(+a.at||0)-(+b.at||0));
+    $("reqCard").hidden=!list.length;$("reqList")._list=list;
+    $("reqList").innerHTML=list.map(r=>`<div class="req"><strong style="overflow-wrap:anywhere">${esc(r.email)}</strong>
+      <p><span class="tag ${r.role==="coach"?"c":""}">${esc(ROLES[r.role]||r.role)}</span><span class="mut">${esc(r.cat)}</span></p>
+      ${r.msg?`<p class="mut">« ${esc(r.msg)} »</p>`:""}
+      <div class="acts2"><button class="btn gold" type="button" data-rok="${esc(r.email)}">Valider</button><button class="btn bad" type="button" data-rno="${esc(r.email)}">Refuser</button></div></div>`).join("");
+  },()=>{});
+  unsubK.push(ur);
+  unsubM=onSnapshot(collection(db,"members"),s=>{
+    paintMembers(s.docs.map(d=>({email:d.id,...d.data()})).sort((a,b)=>a.email.localeCompare(b.email)));
+  },()=>toast("Lecture des accès refusée"));
+}
+function paintMembers(list){
+  $("mList")._list=list;
+  $("mList").innerHTML=list.length?list.map(m=>{
+    const what=m.role==="admin"?"Toutes les catégories":m.role==="coach"?((m.cats||[]).join(", ")||"Aucune catégorie"):"Plus d'accès : tu peux le retirer";
+    return`<div class="mrow"><span><strong style="overflow-wrap:anywhere">${esc(m.email)}</strong><br><span class="tag ${m.role==="coach"?"c":m.role==="admin"?"a":""}">${esc(ROLES[m.role]||m.role)}</span><span class="mut">${esc(what)}</span></span>
+      <span style="display:flex;gap:6px"><button class="btn" type="button" data-edit="${esc(m.email)}">Modifier</button>${lower(m.email)===lower(user.email)?"":`<button class="btn bad" type="button" data-del="${esc(m.email)}">Retirer</button>`}</span></div>`}).join(""):`<p class="mut" style="margin:0">Aucun membre.</p>`;
+}
+$("reqList").addEventListener("click",e=>{
+  const ok=e.target.closest("[data-rok]"),no=e.target.closest("[data-rno]");
+  if(no){const em=no.dataset.rno;ask(`Refuser ${em} ?`,"La demande est supprimée. Cette personne pourra en refaire une.",()=>deleteDoc(doc(db,"requests",em)).then(()=>toast("Demande refusée"),()=>toast("Action refusée")),"Supprimer");return}
+  if(!ok)return;const r=($("reqList")._list||[]).find(x=>x.email===ok.dataset.rok);if(!r)return;
+  $("aEmail").value=r.email;$("aRole").value="coach";roleUI();
+  $("aCats").querySelectorAll("input").forEach(i=>i.checked=i.value===r.cat);
+  toast("Catégorie cochée : vérifie puis touche « Ajouter / mettre à jour »");
+  $("fMember").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("mList").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]"),dl=e.target.closest("[data-del]");
+  if(ed){const m=($("mList")._list||[]).find(x=>x.email===ed.dataset.edit);if(!m)return;
+    $("aEmail").value=m.email;$("aRole").value=m.role;roleUI();
+    if(m.role!=="admin")$("aRole").value="coach";roleUI();
+    $("aCats").querySelectorAll("input").forEach(i=>i.checked=(m.cats||[]).includes(i.value));window.scrollTo({top:0,behavior:"smooth"})}
+  if(dl){const em=dl.dataset.del;ask(`Retirer ${em} ?`,"Cette personne ne pourra plus voir les évaluations. Son compte reste, mais sans accès.",()=>deleteDoc(doc(db,"members",em)).then(()=>toast("Accès retiré"),()=>toast("Action refusée")),"Supprimer")}
+});
+$("fMember").addEventListener("submit",async e=>{
+  e.preventDefault();const em=lower($("aEmail").value),role=$("aRole").value;
+  if(!em)return;
+  if(em===lower(user.email)&&role!=="admin"){toast("Tu ne peux pas retirer tes propres droits d'administrateur");return}
+  let d;
+  if(role==="admin")d={role,cats:[]};
+  else{const cats=[...$("aCats").querySelectorAll("input:checked")].map(i=>i.value);if(!cats.length){toast("Coche au moins une catégorie");return}d={role:"coach",cats}}
+  try{await setDoc(doc(db,"members",em),d);deleteDoc(doc(db,"requests",em)).catch(()=>{});toast(`${em} : ${ROLES[role]}`);$("fMember").reset();roleUI()}
+  catch{toast("Action refusée")}
+});
+
+/* ---------- sauvegarde / saison ---------- */
+async function readAll(){
+  const out={app:"rc-pierrefeu",version:3,exportedAt:new Date().toISOString(),members:{},requests:{},categories:{}};
+  for(const c of Object.keys(CATS)){out.categories[c]={players:{}};(await getDocs(collection(db,"categories",c,"players"))).forEach(d=>out.categories[c].players[d.id]=d.data())}
+  (await getDocs(collection(db,"members"))).forEach(d=>out.members[d.id]=d.data());
+  try{(await getDocs(collection(db,"requests"))).forEach(d=>out.requests[d.id]=d.data())}catch{}
+  out.coaches={};
+  for(const em of Object.keys(out.members)){try{const e=await getDocs(collection(db,"coaches",em,"etat")),t=await getDocs(collection(db,"coaches",em,"tactiques"));
+    if(e.docs.length||t.docs.length){const x=out.coaches[em]={etat:{},tactiques:{}};e.forEach(d=>x.etat[d.id]=d.data());t.forEach(d=>x.tactiques[d.id]=d.data())}}catch{}}
+  return out;
+}
+$("bExport").onclick=async()=>{
+  try{toast("Préparation de la sauvegarde…");const data=await readAll();
+    const n=Object.values(data.categories).reduce((a,c)=>a+Object.keys(c.players).length,0);
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+    a.download=`rc-pierrefeu-sauvegarde-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    setDoc(doc(db,"meta","backup"),{at:Date.now(),by:me()}).catch(()=>{});lastBk=Date.now();paintBk();
+    toast(`Sauvegarde téléchargée : ${n} enfants, ${Object.keys(data.members).length} accès`)}
+  catch{toast("Export impossible, vérifie ta connexion")}
+};
+async function commitOps(ops){for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}}
+$("fImport").addEventListener("change",e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{let data;try{data=JSON.parse(String(rd.result))}catch{toast("Fichier illisible");return}
+    if(data?.app!=="rc-pierrefeu"||!data.categories){toast("Ce fichier n'est pas une sauvegarde du site");return}
+    const n=Object.values(data.categories).reduce((a,c)=>a+Object.keys(c.players||{}).length,0);
+    ask("Restaurer cette sauvegarde ?",`Sauvegarde du ${String(data.exportedAt||"").slice(0,10)} : ${n} enfants et ${Object.keys(data.members||{}).length} accès. Les fiches présentes dans la sauvegarde remplacent celles du site. Les fiches ajoutées depuis sont gardées. Si un passage de saison a été fait après cette sauvegarde, des enfants apparaîtraient en double : utilise alors la sauvegarde faite juste après le passage.`,async()=>{
+      try{const ops=[];
+        for(const [c,v] of Object.entries(data.categories)){if(!CATS[c])continue;for(const [id,d] of Object.entries(v.players||{}))ops.push(b=>b.set(doc(db,"categories",c,"players",id),d))}
+        for(const [em,d] of Object.entries(data.members||{}))if(lower(em)!==lower(user.email))ops.push(b=>b.set(doc(db,"members",em),d));
+        for(const [em,x] of Object.entries(data.coaches||{})){for(const [id,d] of Object.entries(x.etat||{}))ops.push(b=>b.set(doc(db,"coaches",em,"etat",id),d));for(const [id,d] of Object.entries(x.tactiques||{}))ops.push(b=>b.set(doc(db,"coaches",em,"tactiques",id),d))}
+        await commitOps(ops);toast("Sauvegarde restaurée")}catch{toast("Restauration impossible")}
+    },"Confirmer")};rd.readAsText(f)});
+$("bSeason").onclick=async()=>{
+  let data;try{toast("Calcul des catégories…");data=await readAll()}catch{toast("Lecture impossible, vérifie ta connexion");return}
+  const S=seasonStart(),ops=[],left=[],into={};let up=0;
+  for(const [c,v] of Object.entries(data.categories))for(const [id,d] of Object.entries(v.players)){
+    const by=byOf(d,c),a=S-by,t=catOfAge(a),has=+d.birthYear>1990;
+    if(!t||t===c){if(a>11)left.push(nm(d));if(!has)ops.push(b=>b.set(doc(db,"categories",c,"players",id),{birthYear:by},{merge:true}));continue}
+    up++;into[t]=(into[t]||0)+1;
+    ops.push(b=>b.set(doc(db,"categories",t,"players",id),{...d,birthYear:by,age:a,updatedAt:Date.now()}));ops.push(b=>b.delete(doc(db,"categories",c,"players",id)));
+  }
+  const lv=left.length?` ${left.length} enfant${left.length>1?"s ont":" a"} fini l'école de rugby et reste${left.length>1?"nt":""} en M12 : supprime ${left.length>1?"leur fiche":"sa fiche"} à la main si besoin (${left.join(", ")}).`:"";
+  if(!up){if(ops.length)commitOps(ops).catch(()=>{});ask(`Saison ${seasonLbl()} : tout est à jour`,`Chaque enfant est déjà dans la catégorie de son année de naissance.${lv}`,null,"OK");return}
+  ask(`Mettre à jour pour la saison ${seasonLbl()} ?`,`${up} enfant${up>1?"s changent":" change"} de catégorie (${Object.entries(into).map(([k,n])=>n+" vers "+k).join(", ")}) avec tout leur historique.${lv} Fais d'abord une sauvegarde.`,async()=>{
+    try{await commitOps(ops);toast("Catégories mises à jour")}catch{toast("Mise à jour interrompue : restaure ta sauvegarde")}
+  },"Confirmer");
+};
+
+
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2600)}
+</script>
+</body>
+</html>
